@@ -63,13 +63,32 @@
   }
   iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 0.95rem; }
+  .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+  .masthead > div:first-child { min-width: 0; }
+  h1 { font-size: clamp(1.3rem, 6.5vw, 1.75rem); }
+  .blink { position: relative; flex: none; width: clamp(5.5rem, 28vw, 11rem); aspect-ratio: 620 / 325; }
+  .blink img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .blink .half, .blink .closed { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .blink .half { animation: half 3s step-end 2 both; }
+    .blink .closed { animation: closed 3s step-end 2 both; }
+  }
+  @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
+  @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>WOLFSCAIRN</h1>
-  <p class="byline">Lou Pine &mdash; Supreme Commander of Wolfscairn</p>
+<header class="masthead">
+  <div>
+    <h1>WOLFSCAIRN</h1>
+    <p class="byline">Lou Pine &mdash; Supreme Commander of Wolfscairn</p>
+  </div>
+  <div class="blink" role="img" aria-label="Ophelia&rsquo;s eyes">
+    <img src="assets/ophelia-open.png" alt="">
+    <img class="half" src="assets/ophelia-half.png" alt="">
+    <img class="closed" src="assets/ophelia-closed.png" alt="">
+  </div>
 </header>
 
 <main>

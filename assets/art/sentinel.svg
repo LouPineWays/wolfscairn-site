@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="shield">
+  <path d="M84 8h152l20 24v76l-30 48-66 38-66-38-30-48V32z" fill="#15191e" stroke="#9caab5" stroke-width="2"/>
+  <path d="M90 18h140l16 19v68l-27 43-59 35-59-35-27-43V37z" stroke="#303d46" stroke-width="2"/>
+</g>
+<g id="mantle" stroke="#9caab5" stroke-width="2">
+  <path d="M84 148l16-30 34-14 26 24 26-24 34 14 16 30-17 4-59 35-59-35z" fill="#1d242b"/>
+  <path d="M100 118l22 32M220 118l-22 32" stroke="#303d46"/>
+</g>
+<g id="hood">
+  <path d="M160 26l38 24 8 46-22 28-24 14-24-14-22-28 8-46z" fill="#303d46" stroke="#e7edf2" stroke-width="2"/>
+  <path d="M160 26v18" stroke="#e7edf2" stroke-width="2"/>
+</g>
+<g id="face">
+  <path d="M160 44l28 20 4 34-16 20-16 10-16-10-16-20 4-34z" fill="#090b0d" stroke="#9caab5" stroke-width="2"/>
+  <path d="M146 104l14 8 14-8" stroke="#303d46" stroke-width="3"/>
+</g>
+<g id="visor">
+  <path d="M136 76h48l-4 10-16 4-4-4-4 4-16-4z" fill="#00d9e8"/>
+</g>
+<g id="core">
+  <path d="M160 142l13 13-13 13-13-13z" fill="#15191e" stroke="#00d9e8" stroke-width="2"/>
+  <path d="M160 150l5 5-5 5-5-5z" fill="#e7edf2"/>
+</g>
+<g id="archive" stroke="#303d46" stroke-width="2">
+  <path d="M30 70h26M24 84h32M36 98h20M264 70h26M264 84h32M264 98h20"/>
+</g>
+</svg>

@@ -17,7 +17,7 @@
 body {
   margin: 0 auto;
   max-width: 60rem;
-  padding: 0.75rem 0.75rem 3rem;
+  padding: min(0.75rem, 3.75vw) min(0.75rem, 3.75vw) 3rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.55;
   color: var(--text);
@@ -25,18 +25,18 @@ body {
   overflow-wrap: break-word;
 }
 a { color: var(--cyan); text-underline-offset: 0.15em; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 p { margin: 0.5rem 0; }
 .note { color: var(--muted); font-size: 0.95rem; }
 
 /* Panel: clipped corners over a 1px edge */
-.panel, .cta {
+.panel {
   position: relative;
   isolation: isolate;
   background: var(--line);
   clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
 }
-.panel::before, .cta::before {
+.panel::before {
   content: "";
   position: absolute;
   inset: 1px;
@@ -44,7 +44,7 @@ p { margin: 0.5rem 0; }
   background: var(--panel);
   clip-path: inherit;
 }
-.panel { padding: 0.9rem 1.1rem; }
+.panel { padding: 0.9rem min(1.1rem, 5vw); }
 
 /* Masthead frame */
 .masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; --cut: 1.5rem; }
@@ -80,47 +80,69 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
-/* Calls to action: cyan marks what can be used */
-.start { margin-top: 0.75rem; }
-.cta { display: block; padding: 0.9rem 1.1rem; background: var(--cyan); font-weight: 700; text-decoration: none; }
-.cta::before { inset: 2px; }
-.cta:hover { text-decoration: underline; }
-.cta:focus-visible { outline: 3px solid var(--cyan); outline-offset: -7px; }
-.lead { background: var(--cyan); padding-block: 1.15rem; }
+/* Offerings: one panel each, text beside art where there is room */
+.offering { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
+.offering-text { flex: 1 1 min(100%, 22rem); min-width: 0; }
+.offering h2 { margin: 0; font-size: min(1.35rem, 11vw); line-height: 1.3; text-wrap: balance; }
+.offering h2 a { display: inline-block; padding: 0.2rem 0; text-decoration-thickness: 2px; }
+.offering h2 a:hover { text-decoration-thickness: 4px; }
+.offering p { max-width: 42rem; }
+.lead { --cut: 1.25rem; background: var(--cyan); padding-block: 1.15rem; }
 .lead::before { inset: 3px; }
-.lead h2 { margin: 0; padding: 0; background: none; font-size: 1.6rem; line-height: 1.3; }
-.lead p { max-width: 42rem; }
+.lead h2 { font-size: 1.75rem; }
 .nowrap { white-space: nowrap; }
 
 /* Illustrations: decorative, one shared 320 x 200 frame */
-.art { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto; }
-.lead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; }
-.lead > div { flex: 1 1 22rem; min-width: 0; }
-.lead > .art { flex: 0 1 17rem; min-width: 0; }
-.panel > .art:first-child { margin-bottom: 0.75rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
-.grid .cta { align-content: center; }
+.art { flex: 0 1 17rem; min-width: 0; max-width: 100%; height: auto; margin: 0 auto; }
 
-/* Sections and ornament */
-h2 { margin: 2.25rem 0 0.75rem; padding-top: 1.75rem; background: url("brand/divider.svg") left top / 15rem 0.75rem no-repeat; font-size: 1.35rem; }
-h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
-main > section > p, main > section > .panel > p { max-width: 42rem; }
+/* Disclosure: a native control, separate from the title link */
+summary { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; max-width: 100%; padding: 0.35rem min(0.8rem, 3vw); border: 1px solid var(--cyan); cursor: pointer; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 0.45rem; height: 0.45rem; border: solid var(--cyan); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+details[open] > summary::before { transform: rotate(135deg); }
+details ul { padding-left: min(1.2rem, 5vw); }
+details li { margin-bottom: 0.35rem; }
+
+/* Lists */
 ul.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.25rem 0; padding: 0; list-style: none; }
 ul.links a { display: inline-block; padding: 0.35rem 0; }
-.receipts li { margin-bottom: 0.35rem; }
 
 /* Controls and media */
 button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--cyan); background: transparent; color: var(--text); font: inherit; cursor: pointer; max-width: 100%; }
+#wb-video:not(:empty) { margin-top: 0.75rem; }
 iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-footer { margin-top: 2.5rem; font-size: 0.95rem; }
+footer { margin-top: 1.5rem; font-size: 0.95rem; }
 
 /* Policy pages */
 body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
 .doc h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.25rem; }
-.doc h2 { font-size: 1.15rem; }
+.doc h2 { margin: 2.25rem 0 0.75rem; padding-top: 1.75rem; background: url("brand/divider.svg") left top / 15rem 0.75rem no-repeat; font-size: 1.15rem; }
 .doc h3 { margin-top: 1.25rem; }
 .doc ul { padding-left: 1.25rem; }
 .doc li { margin-bottom: 0.5rem; }
 .updated { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 .back { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; }
 .doc footer { color: var(--muted); }
+
+/* More contrast on request */
+@media (prefers-contrast: more) {
+  :root { --muted: #e7edf2; --line: #9caab5; }
+}
+
+/* Forced colors: system colours replace backgrounds, so edges become real
+   borders, and the pale logo and art keep a dark plate of their own */
+@media (forced-colors: active) {
+  :root { color-scheme: light dark; }
+  body, iframe { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  a:visited { color: VisitedText; }
+  .note, .byline, .updated, .doc footer { color: CanvasText; }
+  .panel, .lead { background: Canvas; clip-path: none; border: 1px solid CanvasText; }
+  .panel::before { display: none; }
+  .lead { border-width: 3px; }
+  .lockup, .art { forced-color-adjust: none; background: #090b0d; }
+  .aperture { background: Canvas; border: 1px solid CanvasText; clip-path: none; }
+  summary, button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  summary::before { border-color: ButtonText; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: Highlight; }
+}

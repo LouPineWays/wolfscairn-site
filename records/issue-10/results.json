@@ -1,0 +1,281 @@
+{
+ "axe": {
+  "index.html 1280": {
+   "violations": [],
+   "passes": 40,
+   "incomplete": [
+    "color-contrast x29"
+   ]
+  },
+  "index.html 1280 expanded": {
+   "violations": [],
+   "passes": 40,
+   "incomplete": [
+    "color-contrast x36"
+   ]
+  },
+  "index.html 320 expanded": {
+   "violations": [],
+   "passes": 40,
+   "incomplete": [
+    "color-contrast x36"
+   ]
+  },
+  "privacy.html 1280": {
+   "violations": [],
+   "passes": 28,
+   "incomplete": [
+    "color-contrast x9"
+   ]
+  },
+  "wordburner-privacy.html 320": {
+   "violations": [],
+   "passes": 28,
+   "incomplete": [
+    "color-contrast x11"
+   ]
+  }
+ },
+ "contrast": {
+  "text on panel": 14.96,
+  "muted on panel": 7.42,
+  "cyan link on panel": 10.16,
+  "cyan control edge/focus on panel": 10.16,
+  "cyan focus on page": 11.35,
+  "decorative panel edge on page": 1.77
+ },
+ "layout": [
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 365,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 407,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 812,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [
+    "WordBurner",
+    "WordBurner"
+   ],
+   "titleBottom": 1072,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 390,
+   "viewportH": 800
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 431,
+   "viewportH": 800
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 785,
+   "viewportH": 800
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 926,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 267,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 369,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 771,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 854,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 293,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 330,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": false,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 514,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": true,
+   "overflowX": 0,
+   "outsidePanel": 0,
+   "splitWords": [],
+   "titleBottom": 586,
+   "viewportH": 800
+  }
+ ],
+ "tabOrderCollapsed": [
+  "a \"Build It How You Want It.\" outline=solid 3px",
+  "summary \"About the exercise\" outline=solid 3px",
+  "a \"Loop-Dee-Loup\" outline=solid 3px",
+  "summary \"How it works, and the evidence\" outline=solid 3px",
+  "a \"WordBurner\" outline=solid 3px",
+  "summary \"About WordBurner\" outline=solid 3px",
+  "a \"WordBurner privacy policy\" outline=solid 3px",
+  "button \"Load latest WordBurner video from YouTube\" outline=solid 3px",
+  "a \"Wolfscairn Media\" outline=solid 3px",
+  "summary \"About Wolfscairn Media\" outline=solid 3px",
+  "a \"wolfscairn@gmail.com\" outline=solid 3px",
+  "a \"YouTube\" outline=solid 3px",
+  "a \"Reddit\" outline=solid 3px",
+  "a \"GitHub\" outline=solid 3px",
+  "a \"LinkedIn\" outline=solid 3px",
+  "a \"Privacy policy\" outline=solid 3px",
+  "a \"WordBurner privacy\" outline=solid 3px"
+ ],
+ "toggle": [
+  "Enter About the exercise: open=true then open=false",
+  "Enter How it works, and the evidence: open=true then open=false",
+  "Enter About WordBurner: open=true then open=false",
+  "Enter About Wolfscairn Media: open=true then open=false",
+  "Space About the exercise: open=true then open=false",
+  "Space How it works, and the evidence: open=true then open=false",
+  "Space About WordBurner: open=true then open=false",
+  "Space About Wolfscairn Media: open=true then open=false"
+ ],
+ "urlUnchanged": true,
+ "tabAfterExpandLDL": "Case study: one small change, three fresh AI sessions",
+ "titleLinks": [
+  "https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw"
+ ],
+ "ariaCollapsed": "- banner:\n  - heading \"Wolfscairn\" [level=1]:\n    - img \"Wolfscairn\"\n  - paragraph: Lou Pine — Supreme Commander of Wolfscairn\n  - img \"Ophelia’s eyes\"\n- main:\n  - article \"Build It How You Want It.\":\n    - heading \"Build It How You Want It.\" [level=2]:\n      - link \"Build It How You Want It.\":\n        - /url: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md\n    - paragraph:\n      - strong: FREE\n      - text: — Don’t let AI decide what you’re building. Learn how to work backwards from what you want to help your agent get it right the first time.\n    - paragraph: 20–30 minutes · Works with any AI chat\n    - group: About the exercise\n  - article \"Loop-Dee-Loup\":\n    - heading \"Loop-Dee-Loup\" [level=2]:\n      - link \"Loop-Dee-Loup\":\n        - /url: https://github.com/LouPineWays/Loop-Dee-Loup-Public\n    - paragraph: Open source methods and experimental tooling to organize your code engineering. Build more, spend less.\n    - paragraph: Loop-Dee-Loup is experimental. Reliability and savings in time or tokens are goals, not demonstrated results, and no outside user has been observed. The first attempt of its three-session trial failed.\n    - paragraph:\n      - strong: Join us and let us know what you think!\n    - group: How it works, and the evidence\n  - article \"WordBurner\":\n    - heading \"WordBurner\" [level=2]:\n      - link \"WordBurner\":\n        - /url: https://play.google.com/store/apps/details?id=com.loupineways.wordburner\n    - paragraph: An Android RSVP reader that shows one word at a time.\n    - group: About WordBurner\n    - paragraph:\n      - link \"WordBurner privacy policy\":\n        - /url: wordburner-privacy.html\n    - button \"Load latest WordBurner video from YouTube\"\n  - article \"Wolfscairn Media\":\n    - heading \"Wolfscairn Media\" [level=2]:\n      - link \"Wolfscairn Media\":\n        - /url: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw\n    - paragraph: Wolfscairn works out where we’re going, teaches you about the journey, shows what we did right and what we had to throw onto the road.\n    - group: About Wolfscairn Media\n- contentinfo:\n  - paragraph:\n    - text: \"Contact:\"\n    - link \"wolfscairn@gmail.com\":\n      - /url: mailto:wolfscairn@gmail.com\n  - list:\n    - listitem:\n      - link \"YouTube\":\n        - /url: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw\n    - listitem:\n      - link \"Reddit\":\n        - /url: https://www.reddit.com/user/Wolfscairn/\n    - listitem:\n      - link \"GitHub\":\n        - /url: https://github.com/LouPineWays\n    - listitem:\n      - link \"LinkedIn\":\n        - /url: https://www.linkedin.com/in/alexander-whitaker\n    - listitem:\n      - link \"Privacy policy\":\n        - /url: privacy.html\n    - listitem:\n      - link \"WordBurner privacy\":\n        - /url: wordburner-privacy.html\n  - paragraph: Wolfscairn LLC",
+ "axCollapsed": [
+  "About the exercise expanded=false",
+  "How it works, and the evidence expanded=false",
+  "About WordBurner expanded=false",
+  "About Wolfscairn Media expanded=false"
+ ],
+ "axAfterClick": [
+  "About the exercise expanded=true",
+  "How it works, and the evidence expanded=false",
+  "About WordBurner expanded=false",
+  "About Wolfscairn Media expanded=false"
+ ],
+ "animations reduce": 0,
+ "animations no-preference": 2,
+ "requests": [
+  "",
+  "assets/site.css",
+  "assets/brand/emblem.svg",
+  "assets/brand/wordmark.svg",
+  "assets/ophelia-open.png",
+  "assets/ophelia-half.png",
+  "assets/ophelia-closed.png",
+  "assets/art/paths.svg",
+  "assets/art/loop.svg",
+  "assets/art/reader.svg",
+  "assets/art/sentinel.svg"
+ ],
+ "failed": [],
+ "noScriptDisclosureOpens": true,
+ "noScriptButtons": 0,
+ "videoFocus": "IFRAME Latest WordBurner video"
+}

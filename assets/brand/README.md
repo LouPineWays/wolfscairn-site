@@ -28,7 +28,7 @@ SVG files carry their own fills, so recolouring them means editing the file.
 - Shared 320 x 200 frame, transparent background, the colours above. Cyan marks the chosen path or live part; inside an illustration it does not mean clickable.
 - `paths.svg`: `#alternatives`, `#chosen` (with `#backward` chevrons), `#choices`, `#start`, `#outcome`.
 - `loop.svg`: `#rail`, `#loop` (`#iterate`, `#automate`, `#return`), `#direction`, `#module`, `#verify`, `#links`.
-- `sentinel.svg` (Wolfscairn Media): `#shield`, `#mantle`, `#hood`, `#face`, `#visor`, `#core` (the kept knowledge), `#archive`. A still figure; recolour or animate by group.
+- `sentinel.svg` (Wolfscairn Media): a hooded wolf guardian: `#shield`, `#mantle`, `#hood`, `#ears`, `#head`, `#visor` (the eyes), `#muzzle`, `#core` (the kept knowledge), `#archive`. A still figure; recolour or animate by group.
 - `reader.svg`: `#stream`, `#phone`, `#pivot`, `#word`, `#progress`, `#transport`. The layout follows WordBurner's reading screen: the pivot letter stays at x 160. The word is outlined from Liberation Serif Regular (SIL OFL), so no font is loaded.
 
 ## Provenance and recovery

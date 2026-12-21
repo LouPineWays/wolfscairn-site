@@ -7,7 +7,7 @@ Served locally, headless Chromium with Playwright and axe-core 4. Script: `check
 |---|---|
 | axe (WCAG 2.x A/AA and best practice): home collapsed and expanded at 1280px, expanded at 320px, both privacy pages | No violations. axe left colour contrast undetermined (layered panel backgrounds), so it is computed below |
 | Contrast on the panel colour | text 15.0:1, muted 7.4:1, cyan links, control edges and focus 10.2:1. The decorative panel edge is 1.8:1 and marks no control |
-| Tab order | follows reading order; 17 stops collapsed, each with a 3px solid outline |
+| Tab order | follows reading order; 18 stops collapsed, each with a 3px solid outline |
 | Disclosures | open and close with Enter and Space; the address does not change; exposed to the accessibility tree as disclosure controls with `expanded` true or false |
 | Title links | each of the four opens its destination without opening the disclosure first (external hosts stubbed) |
 | No script | disclosures still open; only the optional video button is absent |

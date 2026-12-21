@@ -16,7 +16,7 @@ Served locally, headless Chromium with Playwright and axe-core 4. Script: `check
 | Widths 320, 390, 768, 1280px; root text 16 and 32px; with and without WCAG 1.4.12 text spacing | no horizontal overflow, nothing outside its panel. One mid-word break: "WordBurner" at 320px with both 32px text and added spacing |
 | First title link in the first screen | yes at 16px text (320x568 and 1280x800). With 32px text at 320x568 it is below the first screen, under the enlarged masthead |
 | Forced colors (emulated, light and dark) | logo and art keep a dark plate, panels and controls have visible borders, text and links use system colours |
-| Page load | 11 requests, all to this site; none failed |
+| Page load | 12 requests, all to this site; none failed |
 
 ## Not verified
 A real screen reader (NVDA, VoiceOver, TalkBack), Windows High Contrast on real hardware, Firefox, Safari, physical devices, browser zoom, the deployed site, external destinations when signed out.

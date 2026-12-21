@@ -11,6 +11,7 @@ Excluded from the deployed site (`_config.yml`). These are the public, flattened
 | Masthead frame and panels | `../site.css`, "Panel" and "Masthead frame" | logo, blink |
 | Aperture and blink | `../site.css`, "Aperture" and "Blink"; frames `../ophelia-*.png` | logo, frame |
 | Illustrations | `../art/paths.svg`, `loop.svg`, `reader.svg`, `sentinel.svg`: one `<g id>` per part; size in `../site.css`, "Illustrations" | each other, and the logo |
+| Link mark | `link.svg` (`#upper`, `#lower`), used as a mask so it takes the link colour; `../site.css`, "Link mark" | everything else |
 | Divider ornament | `divider.svg` | everything else |
 
 ## Colours

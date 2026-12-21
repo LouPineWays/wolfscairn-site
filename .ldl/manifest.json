@@ -1,0 +1,206 @@
+{
+  "schema": 2,
+  "generation": "reboot",
+  "status": "experimental",
+  "version": "ldl-20261220-8b9710c7",
+  "sourceRevision": "8b9710c72e9c446e5583a964bdb5b2a97d3cf9ac",
+  "sourceDate": "2026-12-20T23:26:31+00:00",
+  "installedAt": "2026-12-21T21:43:18.103Z",
+  "files": [
+    {
+      "dest": ".ldl/CONSUMER.md",
+      "sha256": "7dae9125d768e220af52d35806452059304efdca34bc85f64d5f6df95fc47eda"
+    },
+    {
+      "dest": ".ldl/LDL-README.md",
+      "sha256": "63aa98aa4307ed07a6197d8a8b21007d311e3af0da1bb52ee10b7b8c2a365df5"
+    },
+    {
+      "dest": ".ldl/ldl.mjs",
+      "sha256": "0a0dd051073381cdc51d6af8d7b6a5cdcb328cbf56dd1e90e14f92956010cbda"
+    },
+    {
+      "dest": ".ldl/LICENSE",
+      "sha256": "544be08ca40f3ff27c68c5359f6625aba4fb7c09345b683ce59e66a166de035e"
+    },
+    {
+      "dest": ".ldl/outcome-proposals.md",
+      "sha256": "d79f865acf26c2521ade10fa32f4ec7242f3e3d2e00d923360ba9856e857247b"
+    },
+    {
+      "dest": ".ldl/PROCEDURES.md",
+      "sha256": "32901099559d9f810b92c123b4bbbe9af9731c20fdfa88cab91f400b27cc6909"
+    },
+    {
+      "dest": ".ldl/resource-telemetry.md",
+      "sha256": "c94af090d1f6d8fdaf6e3df23911295f217c41f4ec2585aba84398d0d4d0d499"
+    },
+    {
+      "dest": ".ldl/session-entry.md",
+      "sha256": "2ffcdb717d50ad973b9fdd30d77ea43d2da0b111e888e463efea50214c700a2e"
+    },
+    {
+      "dest": ".ldl/TUTORIAL.md",
+      "sha256": "e69daa0acf11c5cbfe309f15510cdec4f5fff4db878d04c53b10275d8fc30928"
+    },
+    {
+      "dest": "lib/attempts.mjs",
+      "sha256": "0701f8f1c39801cb60466c2fa31032067244474f1d70b75651d6de1e065d66f1"
+    },
+    {
+      "dest": "lib/autonomy.mjs",
+      "sha256": "1497cbdcf9e439cfd16afdfd7bcb7109bfd5c8a899cc7d42855922f1c92e40a7"
+    },
+    {
+      "dest": "lib/body-check.mjs",
+      "sha256": "05df1707d62ea0f765cfb95557321a90be8e94ca8c3cc6d92880f34f7dea5e49"
+    },
+    {
+      "dest": "lib/campaign-issue.mjs",
+      "sha256": "190e31af2b4e82f14b1338a6d33d4375801ce36bbb66dc1016d5731fa062a202"
+    },
+    {
+      "dest": "lib/checkpoint.mjs",
+      "sha256": "8ae4dab23c7d0184943a1e8e1b2ff8339ee5411dbb9e3200363a798a852122a0"
+    },
+    {
+      "dest": "lib/child-slots.mjs",
+      "sha256": "eb89839d7441bdb8c6b35fae807126646c63a85c7a6addb3920204b5fc984a7b"
+    },
+    {
+      "dest": "lib/claim-guard-core.mjs",
+      "sha256": "7762457c0bc54d890df0cf3dc38696d46ae5407e645a1b40598c11d8275b1884"
+    },
+    {
+      "dest": "lib/claim-guard.mjs",
+      "sha256": "7c2a9ce7ca510e31e5c7f088400cf66929bf5e0746e2d6c808593461f44415fd"
+    },
+    {
+      "dest": "lib/claim.mjs",
+      "sha256": "334954bfe56397c345df31cb19856a3c71a807146f90a259a4038d46e9861d95"
+    },
+    {
+      "dest": "lib/codex-hooks.mjs",
+      "sha256": "de82e46b87190bd9b6d0538060d12ac8befc5d3943e6de62afa4b001b73bb1e8"
+    },
+    {
+      "dest": "lib/continuity-guard.mjs",
+      "sha256": "5b3282bb1b1a648bcddd78b75454d40db75a8ca7d36951f8eaa8beafbb3f7d7f"
+    },
+    {
+      "dest": "lib/delegation.mjs",
+      "sha256": "ea1aba496b8a7335be6b994370a70618ffcd083e87183f388070511e498f85b6"
+    },
+    {
+      "dest": "lib/fault.mjs",
+      "sha256": "c7a80d39cef10c71d6924ed99cd94f761933e9f05fb6aa52e90d2032d445f427"
+    },
+    {
+      "dest": "lib/gh-pages.mjs",
+      "sha256": "018c14a62fcb15d218a4317fc8624c75a633f09042aa5fd97c0d62da89e70935"
+    },
+    {
+      "dest": "lib/guidance.mjs",
+      "sha256": "cc1ca2d80767aac0590edec4cba9854d9729acaf95a3ca6cc7abf2543dca2424"
+    },
+    {
+      "dest": "lib/implementation-entry.mjs",
+      "sha256": "4d897e679013b2b116177059371ab90cddf05e3af43533dd06649ee7867b1d9d"
+    },
+    {
+      "dest": "lib/land.mjs",
+      "sha256": "56ae5cf08c1ead968b7d1abfd5d60a7ccd38c9ab7b98190fbcc6c90f266c2790"
+    },
+    {
+      "dest": "lib/outcome-proposal.mjs",
+      "sha256": "fe2ad6332dbb0752815427ad139db1c27b4f035183c7b27c6a24cad01691354c"
+    },
+    {
+      "dest": "lib/parent-aggregate.mjs",
+      "sha256": "61d3f89b5720e7e5407f77997bd123eb47b693a9789457034066678f6e69d6fd"
+    },
+    {
+      "dest": "lib/parent-map.mjs",
+      "sha256": "901e0fedea9ef796b6dc547d40f36eb1c0cce0f52af456e96233daaad183d8e3"
+    },
+    {
+      "dest": "lib/recovery.mjs",
+      "sha256": "5ea051e331e0703500d481850f77e0a4578157922a7897e2b6f7f7ac8e1066af"
+    },
+    {
+      "dest": "lib/redact.mjs",
+      "sha256": "69cd3db6c85ff866646e2842e3d9ff6a92526205d5561ac6bd40d9617122b28f"
+    },
+    {
+      "dest": "lib/reference.mjs",
+      "sha256": "98ff5818d8157e65f3182f3c728ed45d5bff334bee521f0836d0ee2369235a76"
+    },
+    {
+      "dest": "lib/review-runtime.mjs",
+      "sha256": "91ae81784a2c21430279b2a228818b1e691e92f98db21954d25f734e1337a1b1"
+    },
+    {
+      "dest": "lib/source-capture.mjs",
+      "sha256": "c186ce447f3db1021d0846c0c194d019f47a7eb46bde28e633553203e76f3c3c"
+    },
+    {
+      "dest": "lib/source-docs.mjs",
+      "sha256": "f4e85d6a1bd9dccb40e505119f0d6e317706b60c44492f6b0b1aa22c04a29f77"
+    },
+    {
+      "dest": "lib/source-recovery.mjs",
+      "sha256": "41e7d575840638c0d7ab188c3d2305b21528eef546ea661e1201956babd40a8d"
+    },
+    {
+      "dest": "lib/stale-records.mjs",
+      "sha256": "bf1f5e8a89c8d8b5eb8c8cc19d46bc50287fa0728f4c4eb657968859b4265644"
+    },
+    {
+      "dest": "lib/telemetry.mjs",
+      "sha256": "43046f68add85edba2edffe324bcdf76270487e0019701f4eb741d3969c30327"
+    },
+    {
+      "dest": "reboot.mjs",
+      "sha256": "9dc700945e5500147a4a085815fe069a3d4c4c95be51901db6deb9791d2595b6"
+    }
+  ],
+  "supersedes": null,
+  "legacy": null,
+  "capabilities": {
+    "implementedInCode": [
+      "work N (one Issue, audited, merged, verified)",
+      "campaigns (prepare/activate/run/accept)",
+      "real subagent delegation and spawned sessions with runtime-recorded evidence (opt-in: delegate: yes)",
+      "ordinary-fault recovery",
+      "autonomy evidence records",
+      "observational resource evidence (time, tokens, estimated cost; explicit coverage gaps)"
+    ],
+    "demonstratedEndToEnd": "not for the full D1-D6 set; the earlier bounded runs are recorded in the LDL repository and are not production-readiness evidence",
+    "productionReady": false
+  },
+  "settingsHooks": {
+    "file": ".claude/settings.json",
+    "entries": [
+      {
+        "event": "PreToolUse",
+        "matcher": "mcp__github__create_pull_request|Bash|PowerShell",
+        "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
+      },
+      {
+        "event": "PreToolUse",
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
+      },
+      {
+        "event": "PostToolUse",
+        "matcher": "mcp__github__create_pull_request|Bash|PowerShell",
+        "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
+      },
+      {
+        "event": "UserPromptSubmit",
+        "matcher": null,
+        "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
+      }
+    ]
+  }
+}

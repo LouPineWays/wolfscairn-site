@@ -1,0 +1,10 @@
+# Pages builds from the repository root. Keep engineering files out of the site.
+exclude:
+  - .claude/
+  - .ldl/
+  - AGENTS.md
+  - CLAUDE.md
+  - lib/
+  - reboot.mjs
+  - tasks/
+  - campaigns/

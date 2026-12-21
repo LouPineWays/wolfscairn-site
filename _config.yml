@@ -8,3 +8,5 @@ exclude:
   - reboot.mjs
   - tasks/
   - campaigns/
+  - assets/brand/README.md
+  - records/

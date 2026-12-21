@@ -1,0 +1,28 @@
+# Public brand parts
+
+Excluded from the deployed site (`_config.yml`). These are the public, flattened web versions; no master artwork belongs here.
+
+## Parts
+| Part | Where | Change it without touching |
+|---|---|---|
+| Emblem | `emblem.svg`: `#silhouette`, and a removable `#facets` group | everything else |
+| Wordmark | `wordmark.svg` | everything else |
+| Lockup placement | `../site.css`, "Logo lockup" | the two SVG files |
+| Masthead frame and panels | `../site.css`, "Panel" and "Masthead frame" | logo, blink |
+| Aperture and blink | `../site.css`, "Aperture" and "Blink"; frames `../ophelia-*.png` | logo, frame |
+| Divider ornament | `divider.svg` | everything else |
+
+## Colours
+Background `#090b0d`, panel `#15191e`, edge `#303d46`, cyan `#00d9e8`, text `#e7edf2`, muted `#9caab5`.
+SVG files carry their own fills, so recolouring them means editing the file.
+
+## Geometry rules
+- Emblem and wordmark share one coordinate system, 1680 x 452 units, matching the source lockup. Emblem starts at x 0; wordmark at x 393, y 116.
+- Emblem edges are straight segments. Wordmark keeps its curves.
+- Panels cut the top-left and bottom-right corners. The edge colour is under 2:1 on the background, so controls use cyan edges.
+- Cyan marks only what can be used.
+
+## Provenance and recovery
+The mark was traced from the designer-supplied horizontal lockups without tagline (v5, white and dark), which the founder holds privately. Facets come from the two flat tones of the dark version.
+To rebuild: upscale the source four times; simplify emblem contours to polygons with about 1 unit tolerance; trace the wordmark with a Bezier tracer (potrace); compare by overlaying the result on the white lockup.
+The Ophelia frames are the founder-cleared flat rasters, unchanged.

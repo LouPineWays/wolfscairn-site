@@ -1,0 +1,116 @@
+/* Wolfscairn site styles. Parts and rules: assets/brand/README.md */
+
+/* Colours */
+:root {
+  color-scheme: dark;
+  --bg: #090b0d;
+  --panel: #15191e;
+  --line: #303d46;
+  --cyan: #00d9e8;
+  --text: #e7edf2;
+  --muted: #9caab5;
+  --cut: 0.9rem;
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 60rem;
+  padding: 0.75rem 0.75rem 3rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+a { color: var(--cyan); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+p { margin: 0.5rem 0; }
+.note { color: var(--muted); font-size: 0.95rem; }
+
+/* Panel: clipped corners over a 1px edge */
+.panel, .cta {
+  position: relative;
+  isolation: isolate;
+  background: var(--line);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+.panel::before, .cta::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--panel);
+  clip-path: inherit;
+}
+.panel { padding: 0.9rem 1.1rem; }
+
+/* Masthead frame */
+.masthead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; --cut: 1.5rem; }
+.brand { flex: 1 1 16rem; min-width: 0; max-width: 34rem; }
+h1 { margin: 0; line-height: 0; }
+.byline { margin: 0.5rem 0 0; color: var(--muted); }
+
+/* Logo lockup: positions match the designer's horizontal lockup */
+.lockup { display: block; position: relative; width: 100%; aspect-ratio: 1678 / 452; font-size: 1rem; line-height: 1.2; }
+.lockup img { position: absolute; height: auto; }
+.lockup .emblem { left: 0; top: 0; width: 21.33%; }
+.lockup .wordmark { left: 23.42%; top: 25.66%; width: 76.58%; }
+
+/* Aperture: recessed angular opening at the far right */
+.aperture {
+  flex: none;
+  margin-left: auto;
+  width: min(100%, clamp(8.5rem, 38vw, 15rem));
+  padding: 3px;
+  background: var(--line);
+  clip-path: polygon(18% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 30%);
+}
+
+/* Blink: three flat frames; the open frame is the resting state */
+.blink { position: relative; aspect-ratio: 620 / 325; clip-path: polygon(18% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 30%); }
+.blink img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.blink::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0.45rem 0.8rem rgba(9, 11, 13, 0.55); }
+.blink .half, .blink .closed { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .blink .half { animation: half 3s step-end 2 both; }
+  .blink .closed { animation: closed 3s step-end 2 both; }
+}
+@keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
+@keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
+
+/* Calls to action: cyan marks what can be used */
+.start { margin-top: 0.75rem; }
+.cta { display: block; padding: 0.9rem 1.1rem; background: var(--cyan); font-weight: 700; text-decoration: none; }
+.cta::before { inset: 2px; }
+.cta:hover { text-decoration: underline; }
+.cta:focus-visible { outline: 3px solid var(--cyan); outline-offset: -7px; }
+.cta-first { padding-block: 1.15rem; font-size: 1.3rem; line-height: 1.35; }
+.cta-first::before { inset: 3px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
+.grid .cta { align-content: center; }
+
+/* Sections and ornament */
+h2 { margin: 2.25rem 0 0.75rem; padding-top: 1.75rem; background: url("brand/divider.svg") left top / 15rem 0.75rem no-repeat; font-size: 1.35rem; }
+h3 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+main > section > p, main > section > .panel > p { max-width: 42rem; }
+ul.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.25rem 0; padding: 0; list-style: none; }
+ul.links a { display: inline-block; padding: 0.35rem 0; }
+.receipts li { margin-bottom: 0.35rem; }
+
+/* Controls and media */
+button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--cyan); background: transparent; color: var(--text); font: inherit; cursor: pointer; max-width: 100%; }
+iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+footer { margin-top: 2.5rem; font-size: 0.95rem; }
+
+/* Policy pages */
+body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
+.doc h1 { font-size: 1.6rem; line-height: 1.25; margin-bottom: 0.25rem; }
+.doc h2 { font-size: 1.15rem; }
+.doc h3 { margin-top: 1.25rem; }
+.doc ul { padding-left: 1.25rem; }
+.doc li { margin-bottom: 0.5rem; }
+.updated { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.back { display: inline-block; margin-bottom: 2rem; font-size: 0.95rem; }
+.doc footer { color: var(--muted); }

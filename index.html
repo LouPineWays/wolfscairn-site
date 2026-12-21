@@ -5,107 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wolfscairn</title>
 <meta name="description" content="Wolfscairn: open engineering methods, an Android reader, and original animation by Lou Pine. Start with a free backward-planning exercise.">
-<style>
-  :root {
-    color-scheme: light dark;
-    --paper: #f6f1e7;
-    --ink: #1f1b17;
-    --soft: #554d44;
-    --rule: #b9ad9b;
-    --oxblood: #6e1c22;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --paper: #171411; --ink: #ece4d6; --soft: #bdb3a4; --rule: #4d453b; --oxblood: #e59a9d; }
-  }
-  *, *::before, *::after { box-sizing: border-box; }
-  body {
-    margin: 0 auto;
-    max-width: 42rem;
-    padding: 1.5rem 1.25rem 3rem;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.55;
-    color: var(--ink);
-    background: var(--paper);
-    overflow-wrap: break-word;
-  }
-  a { color: var(--oxblood); text-underline-offset: 0.15em; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
-  header { border-bottom: 3px double var(--rule); padding-bottom: 0.75rem; }
-  h1 { margin: 0; font-size: 1.75rem; letter-spacing: 0.14em; line-height: 1.2; }
-  .byline { margin: 0.25rem 0 0; color: var(--soft); }
-  h2 {
-    margin: 2.25rem 0 0.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    font-size: 1.25rem;
-  }
-  h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
-  p { margin: 0.5rem 0; }
-  .start { margin-top: 1.25rem; }
-  .cta {
-    display: block;
-    padding: 0.85rem 1rem;
-    border: 2px solid var(--oxblood);
-    font-weight: 700;
-    font-size: 1.1rem;
-  }
-  ul.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.5rem 0; padding: 0; list-style: none; }
-  ul.links a { display: inline-block; padding: 0.35rem 0; }
-  .note { color: var(--soft); font-size: 0.95rem; }
-  button {
-    min-height: 2.75rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--rule);
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-  }
-  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 0.95rem; }
-  .masthead { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem; }
-  .masthead > div:first-child { flex: 1 1 10.5rem; min-width: 0; }
-  h1 { font-size: min(clamp(1.3rem, 6.5vw, 1.75rem), 9.5vw); }
-  .blink { position: relative; flex: none; margin-left: auto; width: clamp(5.5rem, 28vw, 11rem); aspect-ratio: 620 / 325; }
-  .blink img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .blink .half, .blink .closed { opacity: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .blink .half { animation: half 3s step-end 2 both; }
-    .blink .closed { animation: closed 3s step-end 2 both; }
-  }
-  @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
-  @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="masthead">
-  <div>
-    <h1>WOLFSCAIRN</h1>
+<header class="masthead panel">
+  <div class="brand">
+    <h1><span class="lockup"><img class="emblem" src="assets/brand/emblem.svg" alt="" width="358" height="452"><img class="wordmark" src="assets/brand/wordmark.svg" alt="Wolfscairn" width="1285" height="257"></span></h1>
     <p class="byline">Lou Pine &mdash; Supreme Commander of Wolfscairn</p>
   </div>
-  <div class="blink" role="img" aria-label="Ophelia&rsquo;s eyes">
-    <img src="assets/ophelia-open.png" alt="">
-    <img class="half" src="assets/ophelia-half.png" alt="">
-    <img class="closed" src="assets/ophelia-closed.png" alt="">
+  <div class="aperture">
+    <div class="blink" role="img" aria-label="Ophelia&rsquo;s eyes">
+      <img src="assets/ophelia-open.png" alt="">
+      <img class="half" src="assets/ophelia-half.png" alt="">
+      <img class="closed" src="assets/ophelia-closed.png" alt="">
+    </div>
   </div>
 </header>
 
 <main>
 
 <section class="start" aria-label="Start here">
-  <a class="cta" href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md">Free exercise: backward-plan one decision</a>
+  <a class="cta cta-first" href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md">Free exercise: backward-plan one decision</a>
   <p class="note">About 20 to 30 minutes, with paper or any AI chat. Nothing to install. Opens on GitHub.</p>
-  <ul class="links">
-    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public">Loop-Dee-Loup on GitHub</a></li>
-    <li><a href="https://play.google.com/store/apps/details?id=com.loupineways.wordburner">WordBurner on Google Play</a></li>
-  </ul>
-  <p>Follow along:</p>
-  <ul class="links">
-    <li><a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube</a></li>
-    <li><a href="https://www.reddit.com/user/Wolfscairn/">Reddit</a></li>
-    <li><a href="https://github.com/LouPineWays">GitHub</a></li>
-  </ul>
+  <div class="grid">
+    <a class="cta" href="https://github.com/LouPineWays/Loop-Dee-Loup-Public">Loop-Dee-Loup on GitHub</a>
+    <a class="cta" href="https://play.google.com/store/apps/details?id=com.loupineways.wordburner">WordBurner on Google Play</a>
+    <div class="panel">
+      <p>Follow along:</p>
+      <ul class="links">
+        <li><a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube</a></li>
+        <li><a href="https://www.reddit.com/user/Wolfscairn/">Reddit</a></li>
+        <li><a href="https://github.com/LouPineWays">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
   <!-- Video 001: add its verified link here. Link only; load no video automatically. -->
 </section>
 
@@ -113,31 +47,39 @@
   <h2>Build more. Spend less.</h2>
   <p>Wolfscairn works out what a job is actually for, then builds tools and stories from what gets learned along the way, including what didn&rsquo;t work.</p>
 
-  <h3>Loop-Dee-Loup</h3>
-  <p>Open methods and experimental tooling for engineering with AI. Start at the end you want and work backward to what you can do now.</p>
-
-  <h3>WordBurner</h3>
-  <p>An Android RSVP reader that shows one word at a time. It reads plain text and non-DRM EPUB books, entirely on your device.</p>
-  <p><a href="wordburner-privacy.html">WordBurner privacy policy</a></p>
-  <div id="wb-video"></div>
-
-  <h3>Wolfscairn Media</h3>
-  <p>Original animation and technical storytelling.</p>
+  <div class="grid">
+    <div class="panel">
+      <h3>Loop-Dee-Loup</h3>
+      <p>Open methods and experimental tooling for engineering with AI. Start at the end you want and work backward to what you can do now.</p>
+    </div>
+    <div class="panel">
+      <h3>WordBurner</h3>
+      <p>An Android RSVP reader that shows one word at a time. It reads plain text and non-DRM EPUB books, entirely on your device.</p>
+      <p><a href="wordburner-privacy.html">WordBurner privacy policy</a></p>
+    </div>
+    <div class="panel">
+      <h3>Wolfscairn Media</h3>
+      <p>Original animation and technical storytelling.</p>
+    </div>
+  </div>
+  <div id="wb-video" class="grid"></div>
 </section>
 
 <section>
   <h2>The Receipts</h2>
-  <p>Loop-Dee-Loup is experimental. Reliability and savings in time or tokens are goals, not demonstrated results, and no outside user has been observed. The first attempt of its three-session trial failed.</p>
-  <ul>
-    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/IN-ACTION.md">Case study: one small change, three fresh AI sessions</a></li>
-    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/EVIDENCE.md">Verification: what was tested, and what was not</a></li>
-    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/SUPPORT.md">Limitations: what is supported</a></li>
-  </ul>
+  <div class="panel receipts">
+    <p>Loop-Dee-Loup is experimental. Reliability and savings in time or tokens are goals, not demonstrated results, and no outside user has been observed. The first attempt of its three-session trial failed.</p>
+    <ul>
+      <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/IN-ACTION.md">Case study: one small change, three fresh AI sessions</a></li>
+      <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/EVIDENCE.md">Verification: what was tested, and what was not</a></li>
+      <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/SUPPORT.md">Limitations: what is supported</a></li>
+    </ul>
+  </div>
 </section>
 
 </main>
 
-<footer>
+<footer class="panel">
   <p>Contact: <a href="mailto:wolfscairn@gmail.com">wolfscairn@gmail.com</a></p>
   <ul class="links">
     <li><a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube</a></li>
@@ -163,6 +105,7 @@
       frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       frame.allowFullscreen = true;
       holder.replaceChildren(frame);
+      frame.focus();
     });
     holder.appendChild(button);
   })();

@@ -10,6 +10,7 @@ Excluded from the deployed site (`_config.yml`). These are the public, flattened
 | Lockup placement | `../site.css`, "Logo lockup" | the two SVG files |
 | Masthead frame and panels | `../site.css`, "Panel" and "Masthead frame" | logo, blink |
 | Aperture and blink | `../site.css`, "Aperture" and "Blink"; frames `../ophelia-*.png` | logo, frame |
+| Illustrations | `../art/paths.svg`, `loop.svg`, `reader.svg`: one `<g id>` per part; size in `../site.css`, "Illustrations" | each other, and the logo |
 | Divider ornament | `divider.svg` | everything else |
 
 ## Colours
@@ -21,6 +22,12 @@ SVG files carry their own fills, so recolouring them means editing the file.
 - Emblem edges are straight segments. Wordmark keeps its curves.
 - Panels cut the top-left and bottom-right corners. The edge colour is under 2:1 on the background, so controls use cyan edges.
 - Cyan marks only what can be used.
+
+## Illustrations
+- Shared 320 x 200 frame, transparent background, the colours above. Cyan marks the chosen path or live part; inside an illustration it does not mean clickable.
+- `paths.svg`: `#alternatives`, `#chosen` (with `#backward` chevrons), `#choices`, `#start`, `#outcome`.
+- `loop.svg`: `#rail`, `#loop` (`#iterate`, `#automate`, `#return`), `#direction`, `#module`, `#verify`, `#links`.
+- `reader.svg`: `#stream`, `#phone`, `#pivot`, `#word`, `#progress`, `#transport`. The layout follows WordBurner's reading screen: the pivot letter stays at x 160. The word is outlined from Liberation Serif Regular (SIL OFL), so no font is loaded.
 
 ## Provenance and recovery
 The mark was traced from the designer-supplied horizontal lockups without tagline (v5, white and dark), which the founder holds privately. Facets come from the two flat tones of the dark version.

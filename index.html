@@ -3,127 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wolfscairn LLC</title>
+<title>Wolfscairn</title>
+<meta name="description" content="Wolfscairn: open engineering methods, an Android reader, and original animation by Lou Pine. Start with a free backward-planning exercise.">
 <style>
-  :root { color-scheme: light dark; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 4rem 1.5rem;
-    line-height: 1.6;
-    color: #1a1a1a;
-    background: #ffffff;
+  :root {
+    color-scheme: light dark;
+    --paper: #f6f1e7;
+    --ink: #1f1b17;
+    --soft: #554d44;
+    --rule: #b9ad9b;
+    --oxblood: #6e1c22;
   }
   @media (prefers-color-scheme: dark) {
-    body { color: #e8e8e8; background: #121212; }
-    a { color: #7fb8ff; }
+    :root { --paper: #171411; --ink: #ece4d6; --soft: #bdb3a4; --rule: #4d453b; --oxblood: #e59a9d; }
   }
-  h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-  .tagline { color: #666; font-size: 1.05rem; margin-bottom: 2.5rem; }
-  @media (prefers-color-scheme: dark) { .tagline { color: #999; } }
-  h2 { font-size: 1.1rem; margin-top: 2.5rem; }
-  .app-card {
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
-    margin-top: 1rem;
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 42rem;
+    padding: 1.5rem 1.25rem 3rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+    overflow-wrap: break-word;
   }
-  @media (prefers-color-scheme: dark) { .app-card { border-color: #333; } }
-  .app-card h3 { margin: 0 0 0.4rem 0; }
-  .app-card p { margin: 0; color: #555; }
-  .app-card p + p { margin-top: 0.6rem; }
-  @media (prefers-color-scheme: dark) { .app-card p { color: #aaa; } }
-  .video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
-    overflow: hidden;
-    margin-top: 1rem;
-    border-radius: 8px;
+  a { color: var(--oxblood); text-underline-offset: 0.15em; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--oxblood); outline-offset: 2px; }
+  header { border-bottom: 3px double var(--rule); padding-bottom: 0.75rem; }
+  h1 { margin: 0; font-size: 1.75rem; letter-spacing: 0.14em; line-height: 1.2; }
+  .byline { margin: 0.25rem 0 0; color: var(--soft); }
+  h2 {
+    margin: 2.25rem 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 1.25rem;
   }
-  .video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
+  h3 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
+  p { margin: 0.5rem 0; }
+  .start { margin-top: 1.25rem; }
+  .cta {
+    display: block;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--oxblood);
+    font-weight: 700;
+    font-size: 1.1rem;
   }
-  .video-facade {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    padding: 0;
-    border-radius: 8px;
-    background: #15181d;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    color: #fff;
+  ul.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.5rem 0; padding: 0; list-style: none; }
+  ul.links a { display: inline-block; padding: 0.35rem 0; }
+  .note { color: var(--soft); font-size: 0.95rem; }
+  button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
     cursor: pointer;
   }
-  .video-facade:hover { background: #1f242b; }
-  .video-facade .play-icon {
-    width: 3.5rem;
-    height: 3.5rem;
-    line-height: 3.5rem;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.15);
-    font-size: 1.4rem;
-  }
-  .video-facade .play-label { font-size: 0.9rem; }
-  footer { margin-top: 3rem; color: #888; font-size: 0.9rem; }
+  iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 3px double var(--rule); font-size: 0.95rem; }
 </style>
 </head>
 <body>
 
-<h1>Wolfscairn LLC</h1>
-<p class="tagline">An independent software studio.</p>
+<header>
+  <h1>WOLFSCAIRN</h1>
+  <p class="byline">Lou Pine &mdash; Supreme Commander of Wolfscairn</p>
+</header>
 
-<h2>Apps</h2>
-<div class="app-card">
+<main>
+
+<section class="start" aria-label="Start here">
+  <a class="cta" href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md">Free exercise: backward-plan one decision</a>
+  <p class="note">About 20 to 30 minutes, with paper or any AI chat. Nothing to install. Opens on GitHub.</p>
+  <ul class="links">
+    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public">Loop-Dee-Loup on GitHub</a></li>
+    <li><a href="https://play.google.com/store/apps/details?id=com.loupineways.wordburner">WordBurner on Google Play</a></li>
+  </ul>
+  <p>Follow along:</p>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube</a></li>
+    <li><a href="https://www.reddit.com/user/Wolfscairn/">Reddit</a></li>
+    <li><a href="https://github.com/LouPineWays">GitHub</a></li>
+  </ul>
+  <!-- Video 001: add its verified link here. Link only; load no video automatically. -->
+</section>
+
+<section>
+  <h2>Build more. Spend less.</h2>
+  <p>Wolfscairn works out what a job is actually for, then builds tools and stories from what gets learned along the way, including what didn&rsquo;t work.</p>
+
+  <h3>Loop-Dee-Loup</h3>
+  <p>Open methods and experimental tooling for engineering with AI. Start at the end you want and work backward to what you can do now.</p>
+
   <h3>WordBurner</h3>
-  <p>A focused, one-word-at-a-time RSVP reader for Android, for readers who enjoy keeping
-  their attention centered on the page instead of scanning back and forth. Reads plain text
-  and non-DRM EPUB books, entirely on-device.</p>
+  <p>An Android RSVP reader that shows one word at a time. It reads plain text and non-DRM EPUB books, entirely on your device.</p>
+  <p><a href="wordburner-privacy.html">WordBurner privacy policy</a></p>
+  <div id="wb-video"></div>
 
-  <div class="video-wrapper" id="wb-video-wrapper">
-    <button type="button" class="video-facade" onclick="wbLoadVideo()"
-      aria-label="Load latest WordBurner video from YouTube">
-      <span class="play-icon" aria-hidden="true">&#9658;</span>
-      <span class="play-label">Play latest WordBurner video</span>
-    </button>
-  </div>
-  <script>
-    function wbLoadVideo() {
-      var wrapper = document.getElementById('wb-video-wrapper');
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UUnqhDxrQXtb9h2JGsg7qfEw&autoplay=1';
-      iframe.title = 'Latest WordBurner video';
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      iframe.allowFullscreen = true;
-      wrapper.replaceChildren(iframe);
-    }
-  </script>
+  <h3>Wolfscairn Media</h3>
+  <p>Original animation and technical storytelling.</p>
+</section>
 
-  <p><a href="https://play.google.com/store/apps/details?id=com.loupineways.wordburner">Get it on Google Play</a>
-  &middot; <a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube channel</a>
-  &middot; <a href="wordburner-privacy.html">Privacy policy</a></p>
-</div>
+<section>
+  <h2>The Receipts</h2>
+  <p>Loop-Dee-Loup is experimental. Reliability and savings in time or tokens are goals, not demonstrated results, and no outside user has been observed. The first attempt of its three-session trial failed.</p>
+  <ul>
+    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/IN-ACTION.md">Case study: one small change, three fresh AI sessions</a></li>
+    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/EVIDENCE.md">Verification: what was tested, and what was not</a></li>
+    <li><a href="https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/SUPPORT.md">Limitations: what is supported</a></li>
+  </ul>
+</section>
 
-<h2>Connect</h2>
-<p><a href="https://www.reddit.com/user/Wolfscairn/">Reddit</a>
-&middot; <a href="https://www.linkedin.com/in/alexander-whitaker">LinkedIn</a></p>
+</main>
 
 <footer>
-  Contact: <a href="mailto:wolfscairn@gmail.com">wolfscairn@gmail.com</a>
-  &middot; <a href="privacy.html">Privacy policy</a>
+  <p>Contact: <a href="mailto:wolfscairn@gmail.com">wolfscairn@gmail.com</a></p>
+  <ul class="links">
+    <li><a href="https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw">YouTube</a></li>
+    <li><a href="https://www.reddit.com/user/Wolfscairn/">Reddit</a></li>
+    <li><a href="https://www.linkedin.com/in/alexander-whitaker">LinkedIn</a></li>
+    <li><a href="privacy.html">Privacy policy</a></li>
+    <li><a href="wordburner-privacy.html">WordBurner privacy</a></li>
+  </ul>
+  <p class="note">Wolfscairn LLC</p>
 </footer>
+
+<script>
+  // Optional extra: nothing contacts YouTube until this button is pressed.
+  (function () {
+    var holder = document.getElementById('wb-video');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Load latest WordBurner video from YouTube';
+    button.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/videoseries?list=UUnqhDxrQXtb9h2JGsg7qfEw&autoplay=1';
+      frame.title = 'Latest WordBurner video';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      frame.allowFullscreen = true;
+      holder.replaceChildren(frame);
+    });
+    holder.appendChild(button);
+  })();
+</script>
 
 </body>
 </html>

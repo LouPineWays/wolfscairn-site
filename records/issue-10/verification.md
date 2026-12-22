@@ -18,5 +18,10 @@ Served locally, headless Chromium with Playwright and axe-core 4. Script: `check
 | Forced colors (emulated, light and dark) | logo and art keep a dark plate, panels and controls have visible borders, text and links use system colours |
 | Page load | 12 requests, all to this site; none failed |
 
+## Correction after independent review
+The review of head `00f21e1` found that the link mark's padding was not counted at line breaks, so the page scrolled sideways between the four tested widths (393-394px at 16px text, wider bands at 24 and 32px). Fixed with a word joiner in the mark's generated content, hidden from the accessibility tree where `content` alternative text is supported. The same change restores the privacy pages' `h3` and footer spacing, which the branch had altered.
+
+After the fix: every width from 280 to 1400px at 16, 24 and 32px root text, disclosures open, on the homepage and both privacy pages, has no horizontal overflow; both privacy pages are the same height as on `main` at 1280px. `check.js` was rerun and `results.json` replaced; with 32px text the first title now ends lower at 320x568 (885px, was 812px; already below the first screen). The screenshots predate this correction.
+
 ## Not verified
 A real screen reader (NVDA, VoiceOver, TalkBack), Windows High Contrast on real hardware, Firefox, Safari, physical devices, browser zoom, the deployed site, external destinations when signed out.

@@ -1,0 +1,5 @@
+{
+  "mode": "auto",
+  "prerelease": true,
+  "grant": { "repository": "LouPineWays/wolfscairn-site", "source": "LouPineWays/Loop-Dee-Loup-Public", "channel": "prerelease" }
+}

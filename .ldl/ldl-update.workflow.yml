@@ -1,0 +1,104 @@
+# LDL update workflow (template). Copy to .github/workflows/ldl-update.yml in YOUR repository to opt in; LDL never writes .github/ for you.
+# Per .ldl/update-policy.json: "off" (or no file) does nothing; "check" reports whether a qualified public release is newer; "apply" opens ONE pull
+# request and never merges; "auto" (only under your recorded grant) fast-forwards your default branch with the verified managed-files-only commit.
+# Safety: no third-party actions. The downloaded release is data; `stage` and `review` each install it on a separate runner with a read-only token and
+# must derive the same files. `land`, the only job with write access, derives them again without executing anything the release ships. All jobs run the
+# updater already on your default branch (copied to ../tool before anything changes). Docs: .ldl/UPDATING.md
+name: ldl-update
+on:
+  schedule:
+    - cron: '23 5 * * *'   # daily; change the minute/hour freely
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Stage and propose a pull request now even if the policy is "check" (a person is asking for it)'
+        type: boolean
+        default: false
+concurrency:
+  group: ldl-update
+  cancel-in-progress: false
+permissions: {}
+env:
+  MANUAL: ${{ inputs.apply && '--manual' || '' }}
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      disposition: ${{ steps.run.outputs.disposition }}
+      digest: ${{ steps.run.outputs.digest }}
+      base: ${{ steps.run.outputs.base }}
+    steps:
+      - name: Clone the default branch (the credential is not stored in the clone)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=Authorization: basic $auth" clone --quiet "https://github.com/$GITHUB_REPOSITORY" work
+      - name: Check, then stage (no credential)
+        id: run
+        working-directory: work
+        run: |
+          set +e
+          if [ -f .ldl/update.mjs ]; then mkdir ../tool && cp .ldl/update.mjs .ldl/ldl.mjs ../tool/ && node ../tool/update.mjs run $MANUAL --dest . --report ../report.json --outputs "$GITHUB_OUTPUT"; rc=$?; else echo '{"disposition":"NOT_INSTALLED","why":"no .ldl/update.mjs; install an LDL release that includes it"}' > ../report.json; rc=0; fi
+          { echo '### LDL update'; echo '```json'; cat ../report.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          # 0 nothing to do, 10 available or staged, 2 deferred (conflicts) are normal outcomes; 3 refused/unavailable and 4 rolled back fail the run so it is noticed
+          case $rc in 0|10|2) exit 0;; *) exit $rc;; esac
+  review:
+    needs: stage
+    if: needs.stage.outputs.disposition == 'UPDATE_STAGED'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Clone the default branch (the credential is not stored in the clone)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=Authorization: basic $auth" clone --quiet "https://github.com/$GITHUB_REPOSITORY" work
+      - name: Derive the update independently and require the same base and files
+        working-directory: work
+        env:
+          BASE: ${{ needs.stage.outputs.base }}
+          DIGEST: ${{ needs.stage.outputs.digest }}
+        run: |
+          set -euo pipefail
+          mkdir ../tool && cp .ldl/update.mjs .ldl/ldl.mjs ../tool/
+          rc=0; node ../tool/update.mjs run $MANUAL --dest . --report ../report.json --outputs ../out || rc=$?
+          test "$rc" = 10
+          grep -qx "base=$BASE" ../out
+          grep -qx "digest=$DIGEST" ../out
+  land:
+    needs: [stage, review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Clone the default branch (the credential is not stored in the clone)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c "http.extraheader=Authorization: basic $auth" clone --quiet "https://github.com/$GITHUB_REPOSITORY" work
+      - name: Land (runs only the installed updater, never the downloaded bundle)
+        working-directory: work
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ needs.stage.outputs.base }}
+          DIGEST: ${{ needs.stage.outputs.digest }}
+        run: |
+          set -uo pipefail
+          mkdir ../tool && cp .ldl/update.mjs .ldl/ldl.mjs ../tool/
+          node ../tool/update.mjs land $MANUAL --expect "$DIGEST" --base "$BASE" --dest . > ../land.json; rc=$?
+          { echo '### LDL update landing'; echo '```json'; cat ../land.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat ../land.json
+          case $rc in 0|2) exit 0;; *) exit $rc;; esac

@@ -1,0 +1,1657 @@
+{
+ "axe": {
+  "index.html 1280": {
+   "violations": [],
+   "passes": 39,
+   "incomplete": [
+    "color-contrast x15"
+   ]
+  },
+  "index.html 320": {
+   "violations": [],
+   "passes": 39,
+   "incomplete": [
+    "color-contrast x15"
+   ]
+  },
+  "index.html 1280 expanded": {
+   "violations": [],
+   "passes": 40,
+   "incomplete": [
+    "color-contrast x33"
+   ]
+  },
+  "index.html 320 expanded": {
+   "violations": [],
+   "passes": 40,
+   "incomplete": [
+    "color-contrast x33"
+   ]
+  },
+  "privacy.html 1280": {
+   "violations": [],
+   "passes": 28,
+   "incomplete": [
+    "color-contrast x9"
+   ]
+  },
+  "wordburner-privacy.html 320": {
+   "violations": [],
+   "passes": 28,
+   "incomplete": [
+    "color-contrast x11"
+   ]
+  }
+ },
+ "layout": [
+  {
+   "w": 280,
+   "text": 16,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    162,
+    95,
+    87,
+    87
+   ],
+   "pageHeight": 1058,
+   "leadTitleBottom": 405,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 16,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    484,
+    759,
+    358,
+    328
+   ],
+   "pageHeight": 2556,
+   "leadTitleBottom": 405,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 16,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner",
+    "Wolfscairn"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    221,
+    163,
+    87,
+    116
+   ],
+   "pageHeight": 1307,
+   "leadTitleBottom": 519,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 16,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner",
+    "Wolfscairn"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    677,
+    945,
+    492,
+    470
+   ],
+   "pageHeight": 3304,
+   "leadTitleBottom": 519,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 32,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    219,
+    206,
+    174,
+    174
+   ],
+   "pageHeight": 2308,
+   "leadTitleBottom": 708,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 32,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1356,
+    2426,
+    1110,
+    1201
+   ],
+   "pageHeight": 7627,
+   "leadTitleBottom": 708,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 32,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "Experimental",
+    "experimental.",
+    "demonstrated",
+    "Verification:",
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    236,
+    318,
+    182,
+    182
+   ],
+   "pageHeight": 2675,
+   "leadTitleBottom": 831,
+   "viewportH": 568
+  },
+  {
+   "w": 280,
+   "text": 32,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "Experimental",
+    "experimental.",
+    "demonstrated",
+    "Verification:",
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1863,
+    3032,
+    1372,
+    1418
+   ],
+   "pageHeight": 9442,
+   "leadTitleBottom": 831,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    129,
+    95,
+    87,
+    87
+   ],
+   "pageHeight": 976,
+   "leadTitleBottom": 383,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    426,
+    635,
+    358,
+    328
+   ],
+   "pageHeight": 2326,
+   "leadTitleBottom": 383,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    182,
+    133,
+    87,
+    87
+   ],
+   "pageHeight": 1196,
+   "leadTitleBottom": 467,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 16,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ],
+    [
+     44,
+     48
+    ]
+   ],
+   "rowHeights": [
+    590,
+    891,
+    444,
+    418
+   ],
+   "pageHeight": 3049,
+   "leadTitleBottom": 467,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    241,
+    222,
+    186,
+    186
+   ],
+   "pageHeight": 2350,
+   "leadTitleBottom": 758,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1279,
+    2144,
+    1072,
+    965
+   ],
+   "pageHeight": 6975,
+   "leadTitleBottom": 758,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    261,
+    294,
+    199,
+    199
+   ],
+   "pageHeight": 2690,
+   "leadTitleBottom": 835,
+   "viewportH": 568
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ],
+    [
+     44,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1650,
+    2817,
+    1341,
+    1339
+   ],
+   "pageHeight": 8884,
+   "leadTitleBottom": 835,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ]
+   ],
+   "rowHeights": [
+    102,
+    87,
+    87,
+    87
+   ],
+   "pageHeight": 966,
+   "leadTitleBottom": 377,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ]
+   ],
+   "rowHeights": [
+    352,
+    553,
+    333,
+    279
+   ],
+   "pageHeight": 2119,
+   "leadTitleBottom": 377,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ]
+   ],
+   "rowHeights": [
+    144,
+    133,
+    87,
+    87
+   ],
+   "pageHeight": 1125,
+   "leadTitleBottom": 453,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ],
+    [
+     47,
+     48
+    ]
+   ],
+   "rowHeights": [
+    504,
+    771,
+    420,
+    370
+   ],
+   "pageHeight": 2738,
+   "leadTitleBottom": 453,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ]
+   ],
+   "rowHeights": [
+    279,
+    250,
+    214,
+    214
+   ],
+   "pageHeight": 2328,
+   "leadTitleBottom": 769,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1121,
+    1874,
+    951,
+    893
+   ],
+   "pageHeight": 6212,
+   "leadTitleBottom": 769,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ]
+   ],
+   "rowHeights": [
+    303,
+    325,
+    230,
+    230
+   ],
+   "pageHeight": 2756,
+   "leadTitleBottom": 901,
+   "viewportH": 568
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [
+    "WordBurner"
+   ],
+   "arrowSizes": [
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ],
+    [
+     47,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1500,
+    2512,
+    1228,
+    1178
+   ],
+   "pageHeight": 8086,
+   "leadTitleBottom": 901,
+   "viewportH": 568
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    102,
+    87,
+    87,
+    87
+   ],
+   "pageHeight": 810,
+   "leadTitleBottom": 274,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    277,
+    404,
+    260,
+    204
+   ],
+   "pageHeight": 1592,
+   "leadTitleBottom": 274,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    102,
+    103,
+    87,
+    87
+   ],
+   "pageHeight": 958,
+   "leadTitleBottom": 332,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    368,
+    549,
+    350,
+    298
+   ],
+   "pageHeight": 2142,
+   "leadTitleBottom": 332,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "rowHeights": [
+    205,
+    174,
+    174,
+    174
+   ],
+   "pageHeight": 1925,
+   "leadTitleBottom": 746,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "rowHeights": [
+    702,
+    1105,
+    664,
+    556
+   ],
+   "pageHeight": 4224,
+   "leadTitleBottom": 746,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "rowHeights": [
+    288,
+    266,
+    174,
+    174
+   ],
+   "pageHeight": 2243,
+   "leadTitleBottom": 897,
+   "viewportH": 800
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ],
+    [
+     92,
+     96
+    ]
+   ],
+   "rowHeights": [
+    1007,
+    1541,
+    837,
+    739
+   ],
+   "pageHeight": 5463,
+   "leadTitleBottom": 897,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    102,
+    87,
+    87,
+    87
+   ],
+   "pageHeight": 837,
+   "leadTitleBottom": 301,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    277,
+    404,
+    260,
+    204
+   ],
+   "pageHeight": 1619,
+   "leadTitleBottom": 301,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    102,
+    103,
+    87,
+    87
+   ],
+   "pageHeight": 927,
+   "leadTitleBottom": 334,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "rowHeights": [
+    368,
+    549,
+    350,
+    298
+   ],
+   "pageHeight": 2111,
+   "leadTitleBottom": 334,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": false,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ]
+   ],
+   "rowHeights": [
+    205,
+    174,
+    174,
+    174
+   ],
+   "pageHeight": 1671,
+   "leadTitleBottom": 529,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": false,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ]
+   ],
+   "rowHeights": [
+    554,
+    807,
+    519,
+    457
+   ],
+   "pageHeight": 3280,
+   "leadTitleBottom": 529,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": true,
+   "exp": false,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ]
+   ],
+   "rowHeights": [
+    211,
+    206,
+    174,
+    174
+   ],
+   "pageHeight": 1854,
+   "leadTitleBottom": 636,
+   "viewportH": 800
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "spacing": true,
+   "exp": true,
+   "overflowX": 0,
+   "outside": 0,
+   "overlaps": [],
+   "splitWords": [],
+   "arrowSizes": [
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ],
+    [
+     96,
+     96
+    ]
+   ],
+   "rowHeights": [
+    741,
+    1097,
+    699,
+    595
+   ],
+   "pageHeight": 4218,
+   "leadTitleBottom": 636,
+   "viewportH": 800
+  }
+ ],
+ "tabOrderCollapsed": [
+  "a \"Build It How You Want It.\" outline=solid 3px",
+  "summary \"About Build It How You Want It\" outline=solid 3px",
+  "a \"Loop-Dee-Loup\" outline=solid 3px",
+  "summary \"About Loop-Dee-Loup\" outline=solid 3px",
+  "a \"WordBurner\" outline=solid 3px",
+  "summary \"About WordBurner\" outline=solid 3px",
+  "a \"Wolfscairn Media\" outline=solid 3px",
+  "summary \"About Wolfscairn Media\" outline=solid 3px",
+  "a \"wolfscairn@gmail.com\" outline=solid 3px",
+  "a \"YouTube\" outline=solid 3px",
+  "a \"Reddit\" outline=solid 3px",
+  "a \"GitHub\" outline=solid 3px",
+  "a \"LinkedIn\" outline=solid 3px",
+  "a \"Privacy policy\" outline=solid 3px",
+  "a \"WordBurner privacy\" outline=solid 3px"
+ ],
+ "toggle": [
+  "Enter About Build It How You Want It: open=true then open=false",
+  "Enter About Loop-Dee-Loup: open=true then open=false",
+  "Enter About WordBurner: open=true then open=false",
+  "Enter About Wolfscairn Media: open=true then open=false",
+  "Space About Build It How You Want It: open=true then open=false",
+  "Space About Loop-Dee-Loup: open=true then open=false",
+  "Space About WordBurner: open=true then open=false",
+  "Space About Wolfscairn Media: open=true then open=false"
+ ],
+ "urlUnchanged": true,
+ "tabAfterExpandLDL": "Join us and let us know what you think!",
+ "titleClick": [
+  "1280 click-text: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "1280 click-mark: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "1280 Enter: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "1280 click-text: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "1280 click-mark: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "1280 Enter: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "1280 click-text: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "1280 click-mark: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "1280 Enter: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "1280 click-text: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw",
+  "1280 click-mark: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw",
+  "1280 Enter: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw",
+  "320 click-text: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "320 click-mark: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "320 Enter: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md",
+  "320 click-text: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "320 click-mark: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "320 Enter: https://github.com/LouPineWays/Loop-Dee-Loup-Public",
+  "320 click-text: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "320 click-mark: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "320 Enter: https://play.google.com/store/apps/details?id=com.loupineways.wordburner",
+  "320 click-text: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw",
+  "320 click-mark: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw",
+  "320 Enter: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw"
+ ],
+ "arrowClick": [
+  "1280 arrow 0: 1000, closed again=true, url unchanged=true",
+  "1280 arrow 1: 0100, closed again=true, url unchanged=true",
+  "1280 arrow 2: 0010, closed again=true, url unchanged=true",
+  "1280 arrow 3: 0001, closed again=true, url unchanged=true",
+  "320 arrow 0: 1000, closed again=true, url unchanged=true",
+  "320 arrow 1: 0100, closed again=true, url unchanged=true",
+  "320 arrow 2: 0010, closed again=true, url unchanged=true",
+  "320 arrow 3: 0001, closed again=true, url unchanged=true"
+ ],
+ "ariaCollapsed": "- banner:\n  - heading \"Wolfscairn\" [level=1]:\n    - img \"Wolfscairn\"\n  - paragraph: Lou Pine — Supreme Commander of Wolfscairn\n  - img \"Ophelia’s eyes\"\n- main:\n  - article \"Build It How You Want It.\":\n    - heading \"Build It How You Want It.\" [level=2]:\n      - link \"Build It How You Want It.\":\n        - /url: https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md\n    - group: About Build It How You Want It\n  - article \"Loop-Dee-Loup\":\n    - heading \"Loop-Dee-Loup\" [level=2]:\n      - link \"Loop-Dee-Loup\":\n        - /url: https://github.com/LouPineWays/Loop-Dee-Loup-Public\n    - paragraph: Experimental\n    - group: About Loop-Dee-Loup\n  - article \"WordBurner\":\n    - heading \"WordBurner\" [level=2]:\n      - link \"WordBurner\":\n        - /url: https://play.google.com/store/apps/details?id=com.loupineways.wordburner\n    - group: About WordBurner\n  - article \"Wolfscairn Media\":\n    - heading \"Wolfscairn Media\" [level=2]:\n      - link \"Wolfscairn Media\":\n        - /url: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw\n    - group: About Wolfscairn Media\n- contentinfo:\n  - paragraph:\n    - text: \"Contact:\"\n    - link \"wolfscairn@gmail.com\":\n      - /url: mailto:wolfscairn@gmail.com\n  - list:\n    - listitem:\n      - link \"YouTube\":\n        - /url: https://www.youtube.com/channel/UCnqhDxrQXtb9h2JGsg7qfEw\n    - listitem:\n      - link \"Reddit\":\n        - /url: https://www.reddit.com/user/Wolfscairn/\n    - listitem:\n      - link \"GitHub\":\n        - /url: https://github.com/LouPineWays\n    - listitem:\n      - link \"LinkedIn\":\n        - /url: https://www.linkedin.com/in/alexander-whitaker\n    - listitem:\n      - link \"Privacy policy\":\n        - /url: privacy.html\n    - listitem:\n      - link \"WordBurner privacy\":\n        - /url: wordburner-privacy.html\n  - paragraph: Wolfscairn LLC",
+ "axCollapsed": [
+  "About Build It How You Want It expanded=false",
+  "About Loop-Dee-Loup expanded=false",
+  "About WordBurner expanded=false",
+  "About Wolfscairn Media expanded=false"
+ ],
+ "axAfterClick": [
+  "About Build It How You Want It expanded=true",
+  "About Loop-Dee-Loup expanded=false",
+  "About WordBurner expanded=false",
+  "About Wolfscairn Media expanded=false"
+ ],
+ "animations reduce": 0,
+ "animations no-preference": 2,
+ "requests": [
+  "",
+  "assets/site.css",
+  "assets/brand/emblem.svg",
+  "assets/brand/wordmark.svg",
+  "assets/ophelia-open.png",
+  "assets/ophelia-half.png",
+  "assets/ophelia-closed.png",
+  "assets/art/paths-mark.svg",
+  "assets/art/loop-mark.svg",
+  "assets/art/reader-mark.svg",
+  "assets/art/sentinel.svg",
+  "assets/brand/link.svg"
+ ],
+ "failed": [],
+ "noScriptDisclosureOpens": true,
+ "noScriptButtons": 0,
+ "video": {
+  "requestsBeforeButton": 0,
+  "focus": "IFRAME Latest WordBurner video",
+  "framesAfterClose": 0,
+  "buttonsAfterClose": 1
+ }
+}

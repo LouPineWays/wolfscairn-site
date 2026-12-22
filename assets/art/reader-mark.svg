@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="phone">
+  <path d="M116 8h88l18 18v148l-18 18h-88l-18-18V26z" fill="#15191e" stroke="#9caab5" stroke-width="12"/>
+</g>
+<g id="pivot" stroke="#00d9e8" stroke-width="10">
+  <path d="M160 56v20M160 124v20"/>
+</g>
+<g id="word">
+  <path d="M116 91h24v18h-24zM180 91h24v18h-24z" fill="#e7edf2"/>
+  <path d="M148 88h24v24h-24z" fill="#00d9e8"/>
+</g>
+</svg>

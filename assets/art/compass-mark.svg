@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="frame" stroke="#9caab5" stroke-width="12">
+  <path d="M160 12l88 88-88 88-88-88z" fill="#15191e"/>
+</g>
+<g id="marks" stroke="#e7edf2" stroke-width="10">
+  <path d="M92 100h18M210 100h18"/>
+</g>
+<g id="needle">
+  <path id="north" d="M160 42l24 58h-48z" fill="#00d9e8"/>
+  <path id="south" d="M136 100h48l-24 58z" fill="#e7edf2"/>
+  <path id="pivot" d="M160 90l10 10-10 10-10-10z" fill="#15191e"/>
+</g>
+</svg>

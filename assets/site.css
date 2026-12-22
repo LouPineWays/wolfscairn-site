@@ -84,13 +84,14 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
-/* Offerings: compact rows of art, title link and disclosure arrow. The arrow
-   is a native summary placed over the row's right end, so the link and the
+/* Offerings: compact rows of art, title link and disclosure arrow. Every row
+   uses the same art column, so the titles share one left edge. The arrow is a
+   native summary placed over the row's right end, so the link and the
    control stay separate and the content opens beneath the whole row. */
-.offering { --row: 4.25rem; --pad: 0.6rem; --side: min(1rem, 3vw); --arrow: clamp(44px, 12vw, 3rem); --tap: max(44px, 3rem); margin-top: 0.6rem; padding: var(--pad) var(--side); }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem min(1rem, 3vw); min-height: var(--row); padding-right: calc(var(--arrow) + 0.5rem); }
-.art { flex: none; width: min(7rem, 23vw); height: auto; }
-.title { flex: 1 1 7.5rem; max-width: 100%; }
+.offering { --row: 4.25rem; --pad: 0.6rem; --side: min(1rem, 3vw); --arrow: clamp(44px, 12vw, 3rem); --tap: max(44px, 3rem); margin-top: 0.6rem; padding: var(--pad) var(--side); container-type: inline-size; }
+.row { display: grid; grid-template-columns: min(6rem, 22vw) minmax(0, 1fr); align-items: center; gap: 0.25rem min(1rem, 3vw); min-height: var(--row); padding-right: calc(var(--arrow) + 0.5rem); }
+.art { width: 100%; height: auto; }
+.title { min-width: 0; }
 .offering h2 { margin: 0; font-size: min(1.25rem, 10vw); line-height: 1.3; text-wrap: balance; }
 .offering h2 a { display: inline-block; max-width: 100%; padding: 0.2rem 0; text-decoration-thickness: 2px; }
 .offering h2 a:hover { text-decoration-thickness: 4px; }
@@ -100,7 +101,11 @@ h1 { margin: 0; line-height: 0; }
 .lead { --cut: 1.25rem; --row: 5rem; --pad: 0.7rem; background: var(--cyan); }
 .lead::before { inset: 3px; }
 .lead h2 { font-size: min(1.6rem, 10.5vw); }
-.lead .art { width: min(8.5rem, 25vw); }
+/* Very large text: all four rows stack the art above the title together. */
+@container (max-width: 15em) {
+  .row { grid-template-columns: minmax(0, 1fr); align-content: center; }
+  .art { width: min(6rem, 22vw); }
+}
 .nowrap { display: inline-block; }
 
 /* Disclosure: a native control, separate from the title link */

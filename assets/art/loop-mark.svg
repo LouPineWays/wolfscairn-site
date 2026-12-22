@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="loop" stroke="#9caab5" stroke-width="14">
+  <path d="M198 37L160 15 86 58v84l74 43 74-43V92"/>
+</g>
+<g id="direction" fill="#00d9e8">
+  <path d="M234 56l25 40h-50z"/>
+</g>
+<g id="module">
+  <path d="M160 58l37 21-37 21-37-21z" fill="#e7edf2"/>
+  <path d="M123 79l37 21v43l-37-21z" fill="#9caab5"/>
+  <path d="M197 79l-37 21v43l37-21z" fill="#5b6b78"/>
+</g>
+</svg>

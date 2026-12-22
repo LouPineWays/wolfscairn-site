@@ -2,10 +2,10 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261220-8b9710c7",
-  "sourceRevision": "8b9710c72e9c446e5583a964bdb5b2a97d3cf9ac",
-  "sourceDate": "2026-12-20T23:26:31+00:00",
-  "installedAt": "2026-12-21T21:43:18.103Z",
+  "version": "ldl-20261222-954c859c",
+  "sourceRevision": "954c859ce2bb27907afff6e278fe6004fa372bfb",
+  "sourceDate": "2026-12-22T14:54:16+00:00",
+  "installedAt": "2026-12-22T15:00:13.249Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
@@ -14,6 +14,10 @@
     {
       "dest": ".ldl/LDL-README.md",
       "sha256": "63aa98aa4307ed07a6197d8a8b21007d311e3af0da1bb52ee10b7b8c2a365df5"
+    },
+    {
+      "dest": ".ldl/ldl-update.workflow.yml",
+      "sha256": "8365eebaf66f1e0058f416182352c69c3284081f1ecdcdd6efc6adbd0ddec37b"
     },
     {
       "dest": ".ldl/ldl.mjs",
@@ -42,6 +46,14 @@
     {
       "dest": ".ldl/TUTORIAL.md",
       "sha256": "e69daa0acf11c5cbfe309f15510cdec4f5fff4db878d04c53b10275d8fc30928"
+    },
+    {
+      "dest": ".ldl/update.mjs",
+      "sha256": "aa1d5a735f8176b52adaf69711e9bf61d5a98461403dfd8664e625b81f081f8e"
+    },
+    {
+      "dest": ".ldl/UPDATING.md",
+      "sha256": "2755acf76e213018e5c442d2b2b78500f22f0859b4f9f922e753992fe9cfb949"
     },
     {
       "dest": "lib/attempts.mjs",
@@ -164,7 +176,12 @@
       "sha256": "9dc700945e5500147a4a085815fe069a3d4c4c95be51901db6deb9791d2595b6"
     }
   ],
-  "supersedes": null,
+  "supersedes": {
+    "generation": "reboot",
+    "revision": "8b9710c72e9c446e5583a964bdb5b2a97d3cf9ac",
+    "manifestSha256": "1b1c41db3fb60b28f46330c564652ef5fe81c52358de8177007a893fbf0ebdad",
+    "managedFiles": 39
+  },
   "legacy": null,
   "capabilities": {
     "implementedInCode": [

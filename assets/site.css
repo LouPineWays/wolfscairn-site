@@ -84,35 +84,41 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
-/* Offerings: one panel each, text beside art where there is room */
-.offering { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
-.offering-text { flex: 1 1 min(100%, 22rem); min-width: 0; }
-.offering h2 { margin: 0; font-size: min(1.35rem, 11vw); line-height: 1.3; text-wrap: balance; }
-.offering h2 a { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: 0.2rem 0; text-decoration-thickness: 2px; }
+/* Offerings: compact rows of art, title link and disclosure arrow. The arrow
+   is a native summary placed over the row's right end, so the link and the
+   control stay separate and the content opens beneath the whole row. */
+.offering { --row: 4.25rem; --pad: 0.6rem; --side: min(1rem, 3vw); --arrow: clamp(44px, 12vw, 3rem); --tap: max(44px, 3rem); margin-top: 0.6rem; padding: var(--pad) var(--side); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem min(1rem, 3vw); min-height: var(--row); padding-right: calc(var(--arrow) + 0.5rem); }
+.art { flex: none; width: min(7rem, 23vw); height: auto; }
+.title { flex: 1 1 7.5rem; max-width: 100%; }
+.offering h2 { margin: 0; font-size: min(1.25rem, 10vw); line-height: 1.3; text-wrap: balance; }
+.offering h2 a { display: inline-block; max-width: 100%; padding: 0.2rem 0; text-decoration-thickness: 2px; }
 .offering h2 a:hover { text-decoration-thickness: 4px; }
-.offering p { max-width: 42rem; }
-.lead { --cut: 1.25rem; background: var(--cyan); padding-block: 1.15rem; }
+.tag { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.3; }
+.more { padding: 0.25rem 0; border-top: 1px solid var(--line); margin-top: var(--pad); }
+.more p { max-width: 42rem; }
+.lead { --cut: 1.25rem; --row: 5rem; --pad: 0.7rem; background: var(--cyan); }
 .lead::before { inset: 3px; }
-.lead h2 { font-size: 1.75rem; }
-.nowrap { white-space: nowrap; }
-
-/* Illustrations: decorative, one shared 320 x 200 frame */
-.art { flex: 0 1 17rem; min-width: 0; max-width: 100%; height: auto; margin: 0 auto; }
+.lead h2 { font-size: min(1.6rem, 10.5vw); }
+.lead .art { width: min(8.5rem, 25vw); }
+.nowrap { display: inline-block; }
 
 /* Disclosure: a native control, separate from the title link */
-summary { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; max-width: 100%; padding: 0.35rem min(0.8rem, 3vw); border: 1px solid var(--cyan); cursor: pointer; list-style: none; overflow-wrap: anywhere; }
+summary { position: absolute; top: calc(var(--pad) + (var(--row) - var(--tap)) / 2); right: var(--side); width: var(--arrow); height: var(--tap); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::before { content: ""; flex: none; width: 0.45rem; height: 0.45rem; border: solid var(--cyan); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-details[open] > summary::before { transform: rotate(135deg); }
-details ul { padding-left: min(1.2rem, 5vw); }
-details li { margin-bottom: 0.35rem; }
+summary::before { content: ""; width: 0.7rem; height: 0.7rem; border: solid var(--cyan); border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+details[open] > summary::before { transform: translateY(25%) rotate(225deg); }
+summary:hover { background: var(--line); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.more ul { padding-left: min(1.2rem, 5vw); }
+.more li { margin-bottom: 0.35rem; }
 
 /* Lists */
 ul.links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0.25rem 0; padding: 0; list-style: none; }
 ul.links a { display: inline-block; padding: 0.35rem 0; }
 
 /* Controls and media */
-button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--cyan); background: transparent; color: var(--text); font: inherit; cursor: pointer; max-width: 100%; }
+button { min-height: 2.75rem; padding: 0.5rem min(1rem, 3vw); border: 1px solid var(--cyan); background: transparent; color: var(--text); font: inherit; cursor: pointer; max-width: 100%; }
 #wb-video:not(:empty) { margin-top: 0.75rem; }
 iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
 footer { margin-top: 1.5rem; font-size: 0.95rem; }
@@ -141,7 +147,7 @@ body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
   a { color: LinkText; }
   a:visited { color: VisitedText; }
   body:not(.doc) a::after { forced-color-adjust: none; background-color: LinkText; }
-  .note, .byline, .updated, .doc footer { color: CanvasText; }
+  .note, .tag, .byline, .updated, .doc footer { color: CanvasText; }
   .panel, .lead { background: Canvas; clip-path: none; border: 1px solid CanvasText; }
   .panel::before { display: none; }
   .lead { border-width: 3px; }
@@ -149,5 +155,6 @@ body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
   .aperture { background: Canvas; border: 1px solid CanvasText; clip-path: none; }
   summary, button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
   summary::before { border-color: ButtonText; }
+  .more { border-color: CanvasText; }
   a:focus-visible, button:focus-visible, summary:focus-visible { outline-color: Highlight; }
 }

@@ -1,4 +1,4 @@
-# Issue #10: navigation icons and row alignment (plan `752dc7e6e353`)
+# Issue #10: navigation icons and row alignment (plan `857bcaaf52f4`)
 
 Served locally, headless Chromium with Playwright and axe-core 4. Scripts reused from `../accordion/`: `check.js OUTPUT_DIR` and `sweep.js`, site on port 8765. Raw output: `results.json`. The founder's mobile screenshot was not available to the session; "before" is `main` rendered at 390px.
 
@@ -16,4 +16,5 @@ Served locally, headless Chromium with Playwright and axe-core 4. Scripts reused
 ## Limits
 - With text-spacing overrides, "WordBurner" breaks mid-word at 320 and 390px with 32px text; at 280px a few other words do too.
 - The Sentinel file is unchanged, so it stays finer-lined than the three new icons.
+- The Build It How You Want It icon is the compass (`compass-mark.svg`), which replaced an earlier path mark on this PR; all checks above were rerun after the change.
 - Not verified: real screen readers, Windows High Contrast, Firefox, Safari, physical devices, browser zoom, the deployed site.

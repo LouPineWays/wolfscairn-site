@@ -10,7 +10,7 @@ Excluded from the deployed site (`_config.yml`). These are the public, flattened
 | Lockup placement | `../site.css`, "Logo lockup" | the two SVG files |
 | Masthead frame and panels | `../site.css`, "Panel" and "Masthead frame" | logo, blink |
 | Aperture and blink | `../site.css`, "Aperture" and "Blink"; frames `../ophelia-*.png` | logo, frame |
-| Navigation icons | `../art/paths-mark.svg`, `loop-mark.svg`, `reader-mark.svg`, `sentinel.svg`: one `<g id>` per part; size in `../site.css`, "Offerings" | each other, and the logo |
+| Navigation icons | `../art/compass-mark.svg`, `loop-mark.svg`, `reader-mark.svg`, `sentinel.svg`: one `<g id>` per part; size in `../site.css`, "Offerings" | each other, and the logo |
 | Link mark | `link.svg` (`#upper`, `#lower`), used as a mask so it takes the link colour; `../site.css`, "Link mark" | everything else |
 | Divider ornament | `divider.svg` | everything else |
 
@@ -26,7 +26,7 @@ SVG files carry their own fills, so recolouring them means editing the file.
 - Cyan marks only what can be used.
 
 ## Navigation icons
-The homepage rows use `paths-mark.svg` (`#path`, `#start`, `#outcome`), `loop-mark.svg` (`#loop`, `#direction`, `#module`), `reader-mark.svg` (`#phone`, `#pivot`, `#word`) and `sentinel.svg`. Same 320 x 200 frame, mostly gray and silver, heavy strokes so they hold at about 60px tall; cyan only as an accent.
+The homepage rows use `compass-mark.svg` (`#frame`, `#marks`, `#needle`), `loop-mark.svg` (`#loop`, `#direction`, `#module`), `reader-mark.svg` (`#phone`, `#pivot`, `#word`) and `sentinel.svg`. Same 320 x 200 frame, mostly gray and silver, heavy strokes so they hold at about 60px tall; cyan only as an accent.
 
 ## Illustrations
 The detailed `paths.svg`, `loop.svg` and `reader.svg` are not shown on the site; keep them for videos and product pages.

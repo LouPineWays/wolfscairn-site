@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="shield">
+  <path d="M84 8h152l20 24v76l-30 48-66 38-66-38-30-48V32z" fill="#15191e" stroke="#9caab5" stroke-width="2"/>
+  <path d="M90 18h140l16 19v68l-27 43-59 35-59-35-27-43V37z" stroke="#303d46" stroke-width="2"/>
+</g>
+<g id="mantle" stroke="#9caab5" stroke-width="2">
+  <path d="M84 148l16-30 34-14 26 24 26-24 34 14 16 30-17 4-59 35-59-35z" fill="#1d242b"/>
+  <path d="M100 118l22 32M220 118l-22 32" stroke="#303d46"/>
+</g>
+<g id="hood">
+  <path d="M160 20l34 14 22 30 8 46 26 40-32 8-30-14h-56l-30 14-32-8 26-40 8-46 22-30z" fill="#303d46" stroke="#e7edf2" stroke-width="2"/>
+  <path d="M160 34l34 18 16 44-6 36-22 22h-44l-22-22-6-36 16-44z" fill="#090b0d" stroke="#9caab5" stroke-width="2"/>
+  <path d="M160 20v14M116 64l-10 72M204 64l10 72" stroke="#9caab5" stroke-width="2"/>
+</g>
+<g transform="translate(22.4 14) scale(.86)">
+<g id="ears" stroke="#e7edf2" stroke-width="2">
+  <path d="M118 74l-4-52 34 34zM202 74l4-52-34 34z" fill="#303d46"/>
+  <path d="M123 62l-2-26 17 19zM197 62l2-26-17 19z" fill="#090b0d" stroke="#9caab5"/>
+</g>
+<g id="head">
+  <path d="M118 56l30-4 12 8 12-8 30 4 4 34 12 18-20 4-6 18-18 6-8 20h-12l-8-20-18-6-6-18-20-4 12-18z" fill="#15191e" stroke="#e7edf2" stroke-width="2"/>
+  <path d="M160 60l-9 16 3 36h12l3-36z" fill="#303d46"/>
+  <path d="M124 114l18 6 8 24M196 114l-18 6-8 24" stroke="#9caab5" stroke-width="2"/>
+</g>
+<g id="visor" fill="#00d9e8">
+  <path d="M124 80l27 11-4 9-17-4zM196 80l-27 11 4 9 17-4z"/>
+</g>
+<g id="muzzle">
+  <path d="M150 134h20l-4 11-6 5-6-5z" fill="#e7edf2"/>
+  <path d="M160 150v8M160 158l-10 5M160 158l10 5" stroke="#9caab5" stroke-width="2"/>
+</g>
+</g>
+<g id="core" transform="translate(0 -10)">
+  <path d="M160 169l9 9-9 9-9-9z" fill="#15191e" stroke="#00d9e8" stroke-width="2"/>
+  <path d="M160 174l4 4-4 4-4-4z" fill="#e7edf2"/>
+</g>
+<g id="archive" stroke="#303d46" stroke-width="2">
+  <path d="M30 70h26M24 84h32M36 98h20M264 70h26M264 84h32M264 98h20"/>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="rail" stroke="#303d46" stroke-width="2">
+  <path d="M124 6h72l58 58v72l-58 58h-72l-58-58V64z"/>
+</g>
+<g id="loop" stroke="#00d9e8" stroke-width="5">
+  <path id="iterate" d="M136 20h54l50 50v22"/>
+  <path id="automate" d="M240 118v12l-50 50h-60l-28-28"/>
+  <path id="return" d="M80 118V70l34-34"/>
+</g>
+<g id="direction" fill="#00d9e8">
+  <path d="M229 88h22l-11 16zM93.5 143.5l15.5 1.5-14 14zM122.5 27.5l-1.5 15.5-14-14z"/>
+</g>
+<g id="module" stroke="#e7edf2" stroke-width="2">
+  <path d="M160 58l38 22-38 22-38-22z" fill="#303d46"/>
+  <path d="M122 80l38 22v44l-38-22z" fill="#1d242b"/>
+  <path d="M198 80l-38 22v44l38-22z" fill="#15191e"/>
+  <path d="M160 69l19 11-19 11-19-11z" stroke="#00d9e8"/>
+  <path d="M132 98l18 10v20l-18-10z" stroke="#9caab5"/>
+  <path d="M170 112l18-10M170 122l18-10M170 132l12-7" stroke="#9caab5"/>
+</g>
+<g id="verify" stroke-width="2">
+  <path d="M71 90h18l10 10v12l-10 10H71l-10-10v-12z" fill="#15191e" stroke="#e7edf2"/>
+  <path d="M71 105l7 8 13-14" stroke="#00d9e8" stroke-width="4"/>
+</g>
+<g id="links" stroke="#9caab5" stroke-width="2">
+  <path d="M99 106h23M198 106h24M160 146v22"/>
+  <path d="M222 101h10v10h-10zM155 168h10v8h-10z" fill="#15191e"/>
+</g>
+</svg>

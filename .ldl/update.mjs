@@ -314,7 +314,7 @@ export async function land({ root, report, patch, token = process.env.GH_TOKEN |
   if (auto) return integrate({ root, report, token, api, remote, dflt });
   const remoteTip = remoteGit(root, token, 'ls-remote', remote, `refs/heads/${branch}`).split(/\s/)[0];
   let unchanged = false;
-  if (remoteTip) { try { remoteGit(root, token, 'fetch', '-q', remote, branch); unchanged = paths.every((p) => sameContent(root, 'FETCH_HEAD', 'HEAD', p)); } catch { /* push decides */ } }
+  if (remoteTip) { try { remoteGit(root, token, 'fetch', '-q', remote, branch); unchanged = git(root, 'rev-parse', 'FETCH_HEAD^') === report.baseSha && paths.every((p) => sameContent(root, 'FETCH_HEAD', 'HEAD', p)); } catch { /* push decides */ } }
   if (!unchanged) remoteGit(root, token, 'push', '-q', remote, `${branch}:${branch}`, ...(remoteTip ? [`--force-with-lease=${branch}:${remoteTip}`] : []));
   let pr = mine?.number ?? null;
   if (!mine && api && owner) {
@@ -381,7 +381,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (cmd === 'land') {
       const r = a.includes('--expect')
         ? await landDerived({ root, expect: flag('--expect'), base: flag('--base'), manual: a.includes('--manual') })
-        : await land({ root, report: JSON.parse(readFileSync(flag('--report'), 'utf8')), patch: readFileSync(flag('--patch')), api: githubApi() });
+        : await land({ root, report: { ...JSON.parse(readFileSync(flag('--report'), 'utf8')), derived: false }, patch: readFileSync(flag('--patch')), api: githubApi() });
       console.log(JSON.stringify(r, null, 1)); process.exitCode = ['LANDED', 'PROPOSED', 'NO_CHANGE', 'NOTHING_TO_LAND', 'PENDING_OTHER'].includes(r.disposition) ? 0 : r.disposition.startsWith('DEFERRED') ? 2 : 3; return;
     }
     if (!['check', 'apply', 'run'].includes(cmd)) throw new Error('usage: node .ldl/update.mjs status | check | apply [--manual] | run [--manual] | land (--report F --patch F | --expect DIGEST --base SHA)   [--dest DIR] [--report F] [--patch F] [--outputs F]');

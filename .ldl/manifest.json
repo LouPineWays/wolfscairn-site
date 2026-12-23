@@ -2,10 +2,10 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261222-954c859c",
-  "sourceRevision": "954c859ce2bb27907afff6e278fe6004fa372bfb",
-  "sourceDate": "2026-12-22T14:54:16+00:00",
-  "installedAt": "2026-12-22T15:00:13.249Z",
+  "version": "ldl-20261222-9d90ad2d",
+  "sourceRevision": "9d90ad2dd38707e87c68ad5befae55a135430046",
+  "sourceDate": "2026-12-22T15:28:50+00:00",
+  "installedAt": "2026-12-23T05:25:39.296Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
@@ -49,7 +49,7 @@
     },
     {
       "dest": ".ldl/update.mjs",
-      "sha256": "aa1d5a735f8176b52adaf69711e9bf61d5a98461403dfd8664e625b81f081f8e"
+      "sha256": "1765b73cc2c126054febb8ada8669173a799d3f7c2c7abc51c2fd7db45bff5b2"
     },
     {
       "dest": ".ldl/UPDATING.md",
@@ -178,9 +178,9 @@
   ],
   "supersedes": {
     "generation": "reboot",
-    "revision": "8b9710c72e9c446e5583a964bdb5b2a97d3cf9ac",
-    "manifestSha256": "1b1c41db3fb60b28f46330c564652ef5fe81c52358de8177007a893fbf0ebdad",
-    "managedFiles": 39
+    "revision": "954c859ce2bb27907afff6e278fe6004fa372bfb",
+    "manifestSha256": "c392b7c79fe42906b4b6bc7ec6e5eafb8bf8aa0e9d7a4f94148aa267d04514bd",
+    "managedFiles": 42
   },
   "legacy": null,
   "capabilities": {

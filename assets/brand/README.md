@@ -30,7 +30,7 @@ SVG files carry their own fills, so recolouring them means editing the file.
 The homepage rows use `compass-mark.svg` (`#frame`, `#marks`, `#needle`), `loop-mark.svg` (`#loop`, `#direction`, `#module`), `reader-mark.svg` (`#phone`, `#pivot`, `#word`) and `sentinel-mark.svg` (`#hood`, `#head`, `#visor`). Same 320 x 200 frame, mostly gray and silver, heavy strokes so they hold at about 60px tall; cyan only as an accent.
 
 ## Illustrations
-The detailed `paths.svg`, `loop.svg`, `reader.svg` and `sentinel.svg` are not shown on the site; keep them for videos and product pages.
+The homepage video row uses the detailed `sentinel.svg`. The detailed `paths.svg`, `loop.svg` and `reader.svg` are not shown on the site; keep them for videos and product pages.
 
 - Shared 320 x 200 frame, transparent background, the colours above. Cyan marks the chosen path or live part; inside an illustration it does not mean clickable.
 - `paths.svg`: `#alternatives`, `#chosen` (with `#backward` chevrons), `#choices`, `#start`, `#outcome`.

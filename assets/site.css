@@ -96,6 +96,8 @@ h1 { margin: 0; line-height: 0; }
 .offering h2 a { display: inline-block; max-width: 100%; padding: 0.2rem 0; text-decoration-thickness: 2px; }
 .offering h2 a:hover { text-decoration-thickness: 4px; }
 .tag { margin: 0; color: var(--muted); font-size: 0.85rem; line-height: 1.3; }
+/* A video link shown under its row, lined up with the title. */
+.video { margin: 0.25rem 0 0; padding-left: calc(min(6rem, 22vw) + min(1rem, 3vw)); }
 .more { padding: 0.25rem 0; border-top: 1px solid var(--line); margin-top: var(--pad); }
 .more p { max-width: 42rem; }
 .lead { --cut: 1.25rem; --row: 5rem; --pad: 0.7rem; background: var(--cyan); }
@@ -105,6 +107,7 @@ h1 { margin: 0; line-height: 0; }
 @container (max-width: 15em) {
   .row { grid-template-columns: minmax(0, 1fr); align-content: center; }
   .art { width: min(6rem, 22vw); }
+  .video { padding-left: 0; }
 }
 .nowrap { display: inline-block; }
 

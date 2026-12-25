@@ -27,7 +27,7 @@ SVG files carry their own fills, so recolouring them means editing the file.
 - Cyan marks only what can be used.
 
 ## Navigation icons
-The homepage rows use `compass-mark.svg` (`#frame`, `#marks`, `#needle`), `loop-mark.svg` (`#loop`, `#direction`, `#module`), `reader-mark.svg` (`#phone`, `#pivot`, `#word`) and `sentinel-mark.svg` (`#hood`, `#head`, `#visor`). Same 320 x 200 frame, mostly gray and silver, heavy strokes so they hold at about 60px tall; cyan only as an accent.
+The homepage rows use `compass-mark.svg` (`#frame`, `#marks`, `#needle`), `loop-mark.svg` (`#loop`, `#direction`, `#module`), `reader-mark.svg` (`#phone`, `#pivot`, `#word`) and `sentinel-mark.svg` (`#hood`, `#head`, `#visor`). The Work With Me link uses `briefcase-mark.svg` (`#handle`, `#case`, `#seam`, `#latch`). Same 320 x 200 frame, mostly gray and silver, heavy strokes so they hold at about 60px tall; cyan only as an accent.
 
 ## Illustrations
 The detailed `paths.svg`, `loop.svg`, `reader.svg` and `sentinel.svg` are not shown on the site; keep them for videos and product pages.

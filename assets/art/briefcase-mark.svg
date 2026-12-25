@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="handle" stroke="#9caab5" stroke-width="12">
+  <path d="M120 58V34l14-14h52l14 14v24"/>
+</g>
+<g id="case">
+  <path d="M84 58h152l18 18v96l-18 18H84l-18-18V76z" fill="#15191e" stroke="#9caab5" stroke-width="12"/>
+</g>
+<g id="seam" stroke="#e7edf2" stroke-width="10">
+  <path d="M72 112h64M184 112h64"/>
+</g>
+<g id="latch">
+  <path d="M142 98h36v28h-36z" fill="#00d9e8"/>
+</g>
+</svg>

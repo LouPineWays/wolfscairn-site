@@ -31,7 +31,7 @@ p { margin: 0.5rem 0; }
 
 /* Link mark: a chain after each homepage link, in the link's colour. Inline
    padding keeps it on the same line as the last word. */
-body:not(.doc) a::after { content: "\2060"; content: "\2060" / ""; padding-left: 1.15em; background-color: currentColor; -webkit-mask: url("brand/link.svg") right center / 0.85em 0.85em no-repeat; mask: url("brand/link.svg") right center / 0.85em 0.85em no-repeat; }
+body:not(.doc) a::after, .work h2::after { content: "\2060"; content: "\2060" / "";padding-left: 1.15em; background-color: currentColor; -webkit-mask: url("brand/link.svg") right center / 0.85em 0.85em no-repeat; mask: url("brand/link.svg") right center / 0.85em 0.85em no-repeat; }
 
 /* Panel: clipped corners over a 1px edge */
 .panel {
@@ -84,6 +84,26 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
+/* Work With Me: one link for professional work, under the masthead, with the
+   full cyan frame. The corner cut is fixed so the inset focus outline is never
+   clipped. It uses the same art column and left inset as the rows below, so
+   the icon and title line up with theirs. */
+.work { --cut: 14px; margin-top: 0.6rem; padding: 0; background: var(--cyan); container-type: inline-size; }
+.work::before { inset: 3px; }
+.work a { display: grid; grid-template-columns: min(6rem, 22vw) minmax(0, 1fr); align-items: center; gap: min(1rem, 3vw); padding: 0.75rem min(1rem, 3vw); }
+body:not(.doc) .work a::after { content: none; }
+.work a:focus-visible { outline-offset: -10px; }
+.work-text { min-width: 0; }
+.work h2 { margin: 0; font-size: min(1.2rem, 9vw); line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.work a:hover h2 { text-decoration-thickness: 4px; }
+.work a { text-decoration: none; }
+.work p { margin: 0; color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+/* Very large text: art above the text, as in the rows below. */
+@container (max-width: 15em) {
+  .work a { grid-template-columns: minmax(0, 1fr); }
+  .work .art { width: min(6rem, 22vw); }
+}
+
 /* Offerings: compact rows of art, title link and disclosure arrow. Every row
    uses the same art column, so the titles share one left edge. The arrow is a
    native summary placed over the row's right end, so the link and the
@@ -100,8 +120,10 @@ h1 { margin: 0; line-height: 0; }
 .video { margin: 0.25rem 0 0; padding-left: calc(min(6rem, 22vw) + min(1rem, 3vw)); }
 .more { padding: 0.25rem 0; border-top: 1px solid var(--line); margin-top: var(--pad); }
 .more p { max-width: 42rem; }
-.lead { --cut: 1.25rem; --row: 5rem; --pad: 0.7rem; background: var(--cyan); }
-.lead::before { inset: 3px; }
+/* The lead offering: a cyan bar and mirrored corners. */
+.lead { --cut: 14px; --row: 5rem; --pad: 0.7rem; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+/* The bar is drawn on the inner face, so both share one clipped outline. */
+.lead::before { left: 0; border-left: 6px solid var(--cyan); }
 .lead h2 { font-size: min(1.6rem, 10.5vw); }
 /* Very large text: all four rows stack the art above the title together. */
 @container (max-width: 15em) {
@@ -154,11 +176,13 @@ body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
   body, iframe { background: Canvas; color: CanvasText; }
   a { color: LinkText; }
   a:visited { color: VisitedText; }
-  body:not(.doc) a::after { forced-color-adjust: none; background-color: LinkText; }
+  body:not(.doc) a::after, .work h2::after { forced-color-adjust: none; background-color: LinkText; }
   .note, .tag, .byline, .updated, .doc footer { color: CanvasText; }
   .panel, .lead { background: Canvas; clip-path: none; border: 1px solid CanvasText; }
   .panel::before { display: none; }
-  .lead { border-width: 3px; }
+  .work { border-width: 3px; }
+  .lead { border-left: 6px solid LinkText; padding-left: calc(var(--side) - 6px); }
+  .work p { color: CanvasText; }
   .lockup, .art { forced-color-adjust: none; background: #090b0d; }
   .aperture { background: Canvas; border: 1px solid CanvasText; clip-path: none; }
   summary, button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }

@@ -4,7 +4,7 @@ Headless Chromium against the working tree served locally. `check.js` reproduces
 
 | Criterion | Result |
 |---|---|
-| 1. First screen | CTA and the exercise title are both fully visible at 320x568 (title ends at 496px), 390x844 (470px) and 1280x800 (388px). The CTA is 104px high at 320px, 84px at 390px and 78px at 1280px; the exercise panel is 129px, 102px and 102px. |
+| 1. First screen | CTA and the exercise title are both fully visible at 320x568 (title ends at 482px), 390x844 (477px) and 1280x800 (394px). The CTA is 90px high at 320 and 390px and 84px at 1280px; the exercise panel is 129px, 102px and 102px. |
 | 2. Address | `href` equals the founder-supplied Services page address. Click at either end and Enter all go to it (external page stubbed). |
 | 3. Signed out | Not rechecked here. An automated fetch on 25 December got LinkedIn's login page. What a person sees in a private window is for the founder. |
 | 4. Keyboard | First tab stop, followed by the exercise title. 3px focus outline, inset, visible on all sides in `focus-1280.png`. Accessible name begins "Work With Me". |
@@ -12,7 +12,7 @@ Headless Chromium against the working tree served locally. `check.js` reproduces
 | 6. Existing paths | All four disclosures open, the video button is present, the footer profile link is unchanged, both privacy pages load. No third-party request on page load. |
 | 7. Review and live check | Owed: independent review at the final head, then a check of the live page. |
 
-Founder correction at Checkpoint 2, same day: a briefcase icon (`assets/art/briefcase-mark.svg`) in the same art column as the rows below. The figures above are from the rerun with it.
+Founder correction at Checkpoint 2, same day: a briefcase icon (`assets/art/briefcase-mark.svg`) in the same art column as the rows below. Two later corrections the same day: the full cyan frame moved to Work With Me and the side bar to the exercise (superseding the plan's hierarchy, which had the exercise most prominent), and Work With Me took the chain link mark in place of its arrow. The figures above are from the rerun with all of these.
 
 Contrast was not measured separately; axe-core's contrast rule raised no violation.
 

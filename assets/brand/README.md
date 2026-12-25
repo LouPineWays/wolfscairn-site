@@ -15,6 +15,9 @@ Excluded from the deployed site (`_config.yml`). These are the public, flattened
 | Divider ornament | `divider.svg` | everything else |
 | Favicon | `../../favicon.svg`: `emblem.svg`'s two groups unchanged, moved by `translate(77 30)` onto a 512 square of background colour; `favicon.ico` (16, 32, 48) and `apple-touch-icon.png` (180) are Chromium screenshots of it at those sizes, the ICO holding the PNGs | redo all three after an emblem change |
 
+## Changing the stylesheet
+Every page links `assets/site.css?v=N`. Raise `N` on all of them in the same change as any edit to `site.css`; otherwise a browser can show new page markup with its saved copy of the old styles.
+
 ## Colours
 Background `#090b0d`, panel `#15191e`, edge `#303d46`, cyan `#00d9e8`, text `#e7edf2`, muted `#9caab5`.
 SVG files carry their own fills, so recolouring them means editing the file.

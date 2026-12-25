@@ -3,9 +3,9 @@
   {
    "w": 320,
    "h": 568,
-   "ctaBottom": 349,
-   "leadTitleBottom": 476,
-   "ctaHeight": 84,
+   "ctaBottom": 369,
+   "leadTitleBottom": 496,
+   "ctaHeight": 104,
    "leadHeight": 129
   },
   {
@@ -19,9 +19,9 @@
   {
    "w": 1280,
    "h": 800,
-   "ctaBottom": 293,
-   "leadTitleBottom": 373,
-   "ctaHeight": 63,
+   "ctaBottom": 307,
+   "leadTitleBottom": 388,
+   "ctaHeight": 78,
    "leadHeight": 102
   }
  ],
@@ -110,6 +110,7 @@
   "assets/ophelia-open.png",
   "assets/ophelia-half.png",
   "assets/ophelia-closed.png",
+  "assets/art/briefcase-mark.svg",
   "assets/art/compass-mark.svg",
   "assets/art/loop-mark.svg",
   "assets/art/sentinel-mark.svg",

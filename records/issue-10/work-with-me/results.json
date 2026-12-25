@@ -1,0 +1,125 @@
+{
+ "firstScreen": [
+  {
+   "w": 320,
+   "h": 568,
+   "ctaBottom": 349,
+   "leadTitleBottom": 476,
+   "ctaHeight": 84,
+   "leadHeight": 129
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "ctaBottom": 373,
+   "leadTitleBottom": 470,
+   "ctaHeight": 84,
+   "leadHeight": 102
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "ctaBottom": 293,
+   "leadTitleBottom": 373,
+   "ctaHeight": 63,
+   "leadHeight": 102
+  }
+ ],
+ "layout": [
+  {
+   "w": 320,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  }
+ ],
+ "axe": {
+  "320": [],
+  "1280": []
+ },
+ "href": "https://www.linkedin.com/services/page/5945a1349575993b87/",
+ "hrefExact": true,
+ "tab": [
+  "Work With Me AI engineering, workflow automation & consulting. | outline solid 3px offset -8px",
+  "Build It How You Want It. | outline solid 3px offset 2px",
+  "About Build It How You Want It | outline solid 3px offset 2px"
+ ],
+ "aria": "- link \"Work With Me AI engineering, workflow automation & consulting.\":\n  - /url: https://www.linkedin.com/services/page/5945a1349575993b87/\n  - heading \"Work With Me\" [level=2]\n  - paragraph: AI engineering, workflow automation & consulting.",
+ "orderOfTitles": [
+  "Work With Me",
+  "Build It How You Want It.",
+  "Loop-Dee-Loup",
+  "Wolfscairn Media",
+  "WordBurner"
+ ],
+ "footerProfileLink": [
+  "https://www.linkedin.com/in/alexander-whitaker"
+ ],
+ "activate": [
+  "click-left: https://www.linkedin.com/services/page/5945a1349575993b87/",
+  "click-right: https://www.linkedin.com/services/page/5945a1349575993b87/",
+  "Enter: https://www.linkedin.com/services/page/5945a1349575993b87/"
+ ],
+ "requests": [
+  "",
+  "assets/site.css",
+  "assets/brand/emblem.svg",
+  "assets/brand/wordmark.svg",
+  "assets/ophelia-open.png",
+  "assets/ophelia-half.png",
+  "assets/ophelia-closed.png",
+  "assets/art/compass-mark.svg",
+  "assets/art/loop-mark.svg",
+  "assets/art/sentinel-mark.svg",
+  "assets/art/reader-mark.svg",
+  "assets/brand/link.svg"
+ ],
+ "disclosuresOpen": 4,
+ "videoButton": 1,
+ "privacy": [
+  "privacy.html: Privacy Policy, Wolfscairn LLC",
+  "wordburner-privacy.html: WordBurner Privacy Policy, Wolfscairn LLC"
+ ]
+}

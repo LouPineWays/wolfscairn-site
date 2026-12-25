@@ -84,6 +84,20 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
+/* Work With Me: one link for professional work, under the masthead. Cyan bar
+   and mirrored corners set it apart; it stays smaller than the lead panel. The
+   corner cut is fixed so the inset focus outline is never clipped. */
+.work { --cut: 14px; margin-top: 0.6rem; padding: 0; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+.work a { display: flex; align-items: center; justify-content: space-between; gap: min(1rem, 3vw); padding: 0.55rem min(1rem, 3vw); border-left: 6px solid var(--cyan); }
+body:not(.doc) .work a::after { content: none; }
+.work a:focus-visible { outline-offset: -8px; }
+.work-text { min-width: 0; }
+.work h2 { margin: 0; font-size: min(1.2rem, 9vw); line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.work a:hover h2 { text-decoration-thickness: 4px; }
+.work a { text-decoration: none; }
+.work p { margin: 0; color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+.work svg { flex: none; }
+
 /* Offerings: compact rows of art, title link and disclosure arrow. Every row
    uses the same art column, so the titles share one left edge. The arrow is a
    native summary placed over the row's right end, so the link and the
@@ -159,6 +173,9 @@ body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
   .panel, .lead { background: Canvas; clip-path: none; border: 1px solid CanvasText; }
   .panel::before { display: none; }
   .lead { border-width: 3px; }
+  .work { clip-path: none; }
+  .work a { border-left-color: LinkText; }
+  .work p { color: CanvasText; }
   .lockup, .art { forced-color-adjust: none; background: #090b0d; }
   .aperture { background: Canvas; border: 1px solid CanvasText; clip-path: none; }
   summary, button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }

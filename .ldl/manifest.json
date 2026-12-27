@@ -2,10 +2,10 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261222-9d90ad2d",
-  "sourceRevision": "9d90ad2dd38707e87c68ad5befae55a135430046",
-  "sourceDate": "2026-12-22T15:28:50+00:00",
-  "installedAt": "2026-12-23T05:25:39.296Z",
+  "version": "ldl-20261225-761ee21e",
+  "sourceRevision": "761ee21ef04900ff9c66679af507a7286a873d5d",
+  "sourceDate": "2026-12-25T01:35:23+00:00",
+  "installedAt": "2026-12-27T05:25:33.312Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
@@ -33,7 +33,7 @@
     },
     {
       "dest": ".ldl/PROCEDURES.md",
-      "sha256": "32901099559d9f810b92c123b4bbbe9af9731c20fdfa88cab91f400b27cc6909"
+      "sha256": "3cd2721ace44d11be70736a53ad6ef9b51f9b31e06ac346c278228c79eff6c39"
     },
     {
       "dest": ".ldl/resource-telemetry.md",
@@ -73,11 +73,11 @@
     },
     {
       "dest": "lib/checkpoint.mjs",
-      "sha256": "8ae4dab23c7d0184943a1e8e1b2ff8339ee5411dbb9e3200363a798a852122a0"
+      "sha256": "058a1e85111481856fa9e1778c68a90e4afd697ec6ab1f4835208063b1f3d654"
     },
     {
       "dest": "lib/child-slots.mjs",
-      "sha256": "eb89839d7441bdb8c6b35fae807126646c63a85c7a6addb3920204b5fc984a7b"
+      "sha256": "0886882f3fb96fdac08ebbe71fe52fc28d643e366eaf343021cd7bdb289fb26f"
     },
     {
       "dest": "lib/claim-guard-core.mjs",
@@ -128,12 +128,16 @@
       "sha256": "fe2ad6332dbb0752815427ad139db1c27b4f035183c7b27c6a24cad01691354c"
     },
     {
+      "dest": "lib/outcome-tree.mjs",
+      "sha256": "f1d4d652ea5ec9068ef6c2ddc0c9a6c6113fe674966d201fc210ba468fdf0dd2"
+    },
+    {
       "dest": "lib/parent-aggregate.mjs",
-      "sha256": "61d3f89b5720e7e5407f77997bd123eb47b693a9789457034066678f6e69d6fd"
+      "sha256": "b52b0e414a7f44dee56f80130d7d03beb68a6a35fa39f99e3e5221a937f73611"
     },
     {
       "dest": "lib/parent-map.mjs",
-      "sha256": "901e0fedea9ef796b6dc547d40f36eb1c0cce0f52af456e96233daaad183d8e3"
+      "sha256": "390c3f1a4ff470dcbce932d58050ce710e8fdf17383009d0218bb77f886ebd2a"
     },
     {
       "dest": "lib/recovery.mjs",
@@ -173,13 +177,13 @@
     },
     {
       "dest": "reboot.mjs",
-      "sha256": "9dc700945e5500147a4a085815fe069a3d4c4c95be51901db6deb9791d2595b6"
+      "sha256": "2d56ebad00a27b3ab86cb54570057662c0562485380bb2193d3a56ad13e618cd"
     }
   ],
   "supersedes": {
     "generation": "reboot",
-    "revision": "954c859ce2bb27907afff6e278fe6004fa372bfb",
-    "manifestSha256": "c392b7c79fe42906b4b6bc7ec6e5eafb8bf8aa0e9d7a4f94148aa267d04514bd",
+    "revision": "9d90ad2dd38707e87c68ad5befae55a135430046",
+    "manifestSha256": "3454f56df7600dd075deee53711c96f7c8efb0f72dc3f7e954dd6ac702d2d6e3",
     "managedFiles": 42
   },
   "legacy": null,

@@ -84,8 +84,8 @@ h1 { margin: 0; line-height: 0; }
 @keyframes half { 0% { opacity: 0; } 50% { opacity: 1; } 53% { opacity: 0; } 57% { opacity: 1; } 60%, 100% { opacity: 0; } }
 @keyframes closed { 0% { opacity: 0; } 53% { opacity: 1; } 57%, 100% { opacity: 0; } }
 
-/* Work With Me: one link for professional work, under the masthead, with the
-   full cyan frame. The corner cut is fixed so the inset focus outline is never
+/* Work With Me and Email Me: two separate links for professional work, under
+   the masthead, inside one full cyan frame. The corner cut is fixed so the inset focus outline is never
    clipped. It uses the same art column and left inset as the rows below, so
    the icon and title line up with theirs. */
 .work { --cut: 14px; margin-top: 0.6rem; padding: 0; background: var(--cyan); container-type: inline-size; }
@@ -98,10 +98,22 @@ body:not(.doc) .work a::after { content: none; }
 .work a:hover h2 { text-decoration-thickness: 4px; }
 .work a { text-decoration: none; }
 .work p { margin: 0; color: var(--text); font-size: 0.95rem; line-height: 1.35; }
+/* Email Me: the envelope sits in the same art column, so the two titles share
+   one left edge. Below Work With Me, or beside it where there is room. */
+.work .email { min-height: 3.5rem; padding-block: 0.5rem; border-top: 1px solid var(--line); }
+.work .email .art { width: min(3rem, 100%); justify-self: center; }
+.email span { min-width: 0; font-size: min(1.2rem, 9vw); font-weight: bold; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
+.email:hover span { text-decoration-thickness: 4px; }
+body:not(.doc) main { container: page / inline-size; }
+@container page (min-width: 38rem) {
+  .work { display: flex; }
+  .work .linkedin { flex: 1; }
+  .work .email { grid-template-columns: 3rem auto; padding-inline: 1.5rem; border-top: 0; border-left: 1px solid var(--line); }
+}
 /* Very large text: art above the text, as in the rows below. */
 @container (max-width: 15em) {
   .work a { grid-template-columns: minmax(0, 1fr); }
-  .work .art { width: min(6rem, 22vw); }
+  .work .art, .work .email .art { width: min(6rem, 22vw); justify-self: start; }
 }
 
 /* Offerings: compact rows of art, title link and disclosure arrow. Every row
@@ -183,6 +195,7 @@ body.doc { max-width: 42rem; padding: 2.5rem 1.25rem; line-height: 1.6; }
   .work { border-width: 3px; }
   .lead { border-left: 6px solid LinkText; padding-left: calc(var(--side) - 6px); }
   .work p { color: CanvasText; }
+  .work .email { border-color: CanvasText; }
   .lockup, .art { forced-color-adjust: none; background: #090b0d; }
   .aperture { background: Canvas; border: 1px solid CanvasText; clip-path: none; }
   summary, button { background: ButtonFace; color: ButtonText; border-color: ButtonText; }

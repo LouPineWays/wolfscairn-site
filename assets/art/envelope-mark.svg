@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200" fill="none" stroke-linejoin="miter">
+<g id="body">
+  <path d="M48 28h224l18 18v108l-18 18H48l-18-18V46z" fill="#15191e" stroke="#9caab5" stroke-width="14"/>
+</g>
+<g id="flap" stroke="#00d9e8" stroke-width="16">
+  <path d="M44 46l116 70 116-70"/>
+</g>
+</svg>

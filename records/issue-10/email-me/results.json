@@ -1,0 +1,305 @@
+{
+ "firstScreen": [
+  {
+   "w": 320,
+   "h": 568,
+   "workLink": {
+    "bottom": 355,
+    "height": 90
+   },
+   "email": {
+    "bottom": 411,
+    "height": 56
+   },
+   "leadTitle": {
+    "bottom": 538,
+    "height": 106
+   },
+   "titleLefts": [
+    102,
+    102,
+    102
+   ]
+  },
+  {
+   "w": 390,
+   "h": 844,
+   "workLink": {
+    "bottom": 380,
+    "height": 90
+   },
+   "email": {
+    "bottom": 436,
+    "height": 56
+   },
+   "leadTitle": {
+    "bottom": 533,
+    "height": 73
+   },
+   "titleLefts": [
+    121,
+    121,
+    121
+   ]
+  },
+  {
+   "w": 1280,
+   "h": 800,
+   "workLink": {
+    "bottom": 314,
+    "height": 84
+   },
+   "email": {
+    "bottom": 314,
+    "height": 84
+   },
+   "leadTitle": {
+    "bottom": 394,
+    "height": 40
+   },
+   "titleLefts": [
+    300,
+    999,
+    300
+   ]
+  }
+ ],
+ "layout": [
+  {
+   "w": 320,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "overflowX": 0,
+   "outside": []
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "overflowX": 0,
+   "outside": []
+  }
+ ],
+ "splitWords": [
+  {
+   "w": 320,
+   "text": 16,
+   "layout": "stacked",
+   "height": 146,
+   "split": []
+  },
+  {
+   "w": 320,
+   "text": 32,
+   "layout": "stacked",
+   "height": 427,
+   "split": []
+  },
+  {
+   "w": 390,
+   "text": 16,
+   "layout": "stacked",
+   "height": 146,
+   "split": []
+  },
+  {
+   "w": 390,
+   "text": 32,
+   "layout": "stacked",
+   "height": 426,
+   "split": []
+  },
+  {
+   "w": 640,
+   "text": 16,
+   "layout": "beside",
+   "height": 90,
+   "split": []
+  },
+  {
+   "w": 640,
+   "text": 32,
+   "layout": "stacked",
+   "height": 292,
+   "split": []
+  },
+  {
+   "w": 700,
+   "text": 16,
+   "layout": "beside",
+   "height": 90,
+   "split": []
+  },
+  {
+   "w": 700,
+   "text": 32,
+   "layout": "stacked",
+   "height": 292,
+   "split": []
+  },
+  {
+   "w": 768,
+   "text": 16,
+   "layout": "beside",
+   "height": 84,
+   "split": []
+  },
+  {
+   "w": 768,
+   "text": 32,
+   "layout": "stacked",
+   "height": 292,
+   "split": []
+  },
+  {
+   "w": 800,
+   "text": 16,
+   "layout": "beside",
+   "height": 84,
+   "split": []
+  },
+  {
+   "w": 800,
+   "text": 32,
+   "layout": "stacked",
+   "height": 292,
+   "split": []
+  },
+  {
+   "w": 1024,
+   "text": 16,
+   "layout": "beside",
+   "height": 84,
+   "split": []
+  },
+  {
+   "w": 1024,
+   "text": 32,
+   "layout": "stacked",
+   "height": 292,
+   "split": []
+  },
+  {
+   "w": 1280,
+   "text": 16,
+   "layout": "beside",
+   "height": 84,
+   "split": []
+  },
+  {
+   "w": 1280,
+   "text": 32,
+   "layout": "beside",
+   "height": 180,
+   "split": []
+  }
+ ],
+ "axe": {
+  "index.html@1280": [],
+  "index.html@320": [],
+  "privacy.html@390": [],
+  "wordburner-privacy.html@390": []
+ },
+ "tab": {
+  "320": [
+   "Work With Me AI engineering, workflow automation & consulting. | https://www.linkedin.com/services/page/5945a1349575993b87/ | outline solid 3px offset -10px",
+   "Email Me | mailto:lou@wolfscairn.com | outline solid 3px offset -10px",
+   "Build It How You Want It. | https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md | outline solid 3px offset 2px"
+  ],
+  "1280": [
+   "Work With Me AI engineering, workflow automation & consulting. | https://www.linkedin.com/services/page/5945a1349575993b87/ | outline solid 3px offset -10px",
+   "Email Me | mailto:lou@wolfscairn.com | outline solid 3px offset -10px",
+   "Build It How You Want It. | https://github.com/LouPineWays/Loop-Dee-Loup-Public/blob/main/backward-plan-exercise.md | outline solid 3px offset 2px"
+  ]
+ },
+ "aria": "- link \"Work With Me AI engineering, workflow automation & consulting.\":\n  - /url: https://www.linkedin.com/services/page/5945a1349575993b87/\n  - heading \"Work With Me\" [level=2]\n  - paragraph: AI engineering, workflow automation & consulting.\n- link \"Email Me\":\n  - /url: mailto:lou@wolfscairn.com",
+ "activate": [
+  ".work .linkedin click: https://www.linkedin.com/services/page/5945a1349575993b87/",
+  ".work .linkedin Enter: https://www.linkedin.com/services/page/5945a1349575993b87/",
+  ".work .email click: mailto:lou@wolfscairn.com",
+  ".work .email Enter: mailto:lou@wolfscairn.com"
+ ],
+ "addresses": {
+  "index.html": {
+   "mail": [
+    "Email Me -> mailto:lou@wolfscairn.com",
+    "contact@wolfscairn.com -> mailto:contact@wolfscairn.com"
+   ],
+   "oldAddress": false
+  },
+  "privacy.html": {
+   "mail": [
+    "contact@wolfscairn.com -> mailto:contact@wolfscairn.com",
+    "contact@wolfscairn.com -> mailto:contact@wolfscairn.com"
+   ],
+   "oldAddress": false
+  },
+  "wordburner-privacy.html": {
+   "mail": [
+    "support@wolfscairn.com -> mailto:support@wolfscairn.com"
+   ],
+   "oldAddress": false
+  }
+ },
+ "requests": [
+  "",
+  "assets/site.css?v=3",
+  "assets/brand/emblem.svg",
+  "assets/brand/wordmark.svg",
+  "assets/ophelia-open.png",
+  "assets/ophelia-half.png",
+  "assets/ophelia-closed.png",
+  "assets/art/briefcase-mark.svg",
+  "assets/art/envelope-mark.svg",
+  "assets/art/compass-mark.svg",
+  "assets/art/loop-mark.svg",
+  "assets/art/sentinel-mark.svg",
+  "assets/art/reader-mark.svg",
+  "assets/brand/link.svg"
+ ],
+ "disclosuresOpen": 4,
+ "videoButton": 1,
+ "footerLinks": [
+  "mailto:contact@wolfscairn.com",
+  "https://www.youtube.com/channel/UC-D5tIijY7x6JyONDoqFSoQ",
+  "https://www.reddit.com/user/Wolfscairn/",
+  "https://github.com/LouPineWays",
+  "https://www.linkedin.com/in/alexander-whitaker",
+  "privacy.html",
+  "wordburner-privacy.html"
+ ]
+}

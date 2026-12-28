@@ -104,7 +104,7 @@ body:not(.doc) .work a::after { content: none; }
 .work .email .art { width: min(3rem, 100%); justify-self: center; }
 .email span { min-width: 0; font-size: min(1.2rem, 9vw); font-weight: bold; line-height: 1.3; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.15em; }
 .email:hover span { text-decoration-thickness: 4px; }
-main { container: page / inline-size; }
+body:not(.doc) main { container: page / inline-size; }
 @container page (min-width: 38rem) {
   .work { display: flex; }
   .work .linkedin { flex: 1; }

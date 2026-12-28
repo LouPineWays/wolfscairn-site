@@ -1,6 +1,6 @@
 # Email Me and Wolfscairn addresses: preliminary verification (28 December 2026)
 
-Tested revision: `2d6e6d2bac21cc7c4858a7145dda2a57f67ab2b2`. Headless Chromium against that tree served locally. `check.js` reproduces it; `results.json` holds the output. Plan criteria are Issue #10, "Email Me and Wolfscairn contact addresses".
+Tested revision: `858e09d5df27f91f39f20073cf05544ddb924408`. Headless Chromium against that tree served locally. `check.js` reproduces it; `results.json` holds the output. Plan criteria are Issue #10, "Email Me and Wolfscairn contact addresses".
 
 | Criterion | Result |
 |---|---|

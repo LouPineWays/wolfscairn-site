@@ -88,7 +88,9 @@ export function plan({ payload, manifest, disk, retireLegacy, problem = () => nu
 }
 
 // Add one discoverable pointer, never a second set of operating rules. Project bytes stay intact.
-export const AGENTS_POINTER = '<!-- ldl-operating-rules -->\nBefore working in this repository, read `.ldl/CONSUMER.md` for LDL operating rules.\nRead `.ldl/PROCEDURES.md` when a trigger in those rules applies.\n<!-- /ldl-operating-rules -->';
+export const AGENTS_POINTER = '<!-- ldl-operating-rules -->\nBefore working in this repository, read `.ldl/CONSUMER.md` for LDL operating rules.\nRead `.ldl/PROCEDURES.md` when a trigger in those rules applies.\nA revised plan or requirement is not done while it is only a local file or chat text: publish and verify it on its Issue first (`.ldl/PROCEDURES.md`, "Publishing a revision").\n<!-- /ldl-operating-rules -->';
+// Pointer blocks earlier distributions wrote. An exact one is replaced in place on upgrade (Issue #518); an edited one is still a conflict.
+export const EARLIER_POINTERS = ['<!-- ldl-operating-rules -->\nBefore working in this repository, read `.ldl/CONSUMER.md` for LDL operating rules.\nRead `.ldl/PROCEDURES.md` when a trigger in those rules applies.\n<!-- /ldl-operating-rules -->'];
 export function planAgents(cur) {
   if (cur === null) return { changed: true, text: AGENTS_POINTER + '\n', result: 'CREATE_POINTER' };
   const text = cur.toString('utf8');
@@ -96,6 +98,10 @@ export function planAgents(cur) {
   const normalized = text.replaceAll('\r\n', '\n');
   const exact = normalized.split(AGENTS_POINTER);
   if (exact.length === 2 && !/ldl-operating-rules|\.ldl\/(?:CONSUMER|PROCEDURES)\.md/i.test(exact.join(''))) return { changed: false, result: 'POINTER_PRESENT' };
+  for (const old of EARLIER_POINTERS) for (const nl of ['\n', '\r\n']) {
+    const parts = text.split(old.replaceAll('\n', nl));
+    if (parts.length === 2 && !/ldl-operating-rules|\.ldl\/(?:CONSUMER|PROCEDURES)\.md/i.test(parts.join(''))) return { changed: true, text: parts.join(AGENTS_POINTER.replaceAll('\n', nl)), result: 'UPDATE_POINTER' };
+  }
   if (/ldl-operating-rules|\.ldl\/(?:CONSUMER|PROCEDURES)\.md/i.test(text)) return { problem: 'conflicting or incomplete LDL pointer; review AGENTS.md before installing' };
   const eol = text.includes('\r\n') ? '\r\n' : '\n';
   return { changed: true, text: text + (text.length && !text.endsWith('\n') ? eol : '') + (text.length ? eol : '') + AGENTS_POINTER.replaceAll('\n', eol) + eol, result: 'APPEND_POINTER' };

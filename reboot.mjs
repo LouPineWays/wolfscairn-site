@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { redactSecrets } from './lib/redact.mjs';
 import { ghPages } from './lib/gh-pages.mjs';
-import { parseChildField, checkMapping, recheckMapping, readFacts, readDone, prChild, childStates, dependsOn, parentAuthority, parentReleaseAuthority, childAuthority, rootRelease, coverage, branchHolds, branchIds } from './lib/parent-map.mjs';
+import { parseChildField, checkMapping, recheckMapping, readFacts, readDone, prChild, childStates, dependsOn, parentAuthority, parentReleaseAuthority, childAuthority, rootRelease, coverage, branchHolds, branchIds, replacementStanding, standingStates } from './lib/parent-map.mjs';
 import { ancestorPrHolds, decideSlot, reserveSlot, closeSlot, slotTip, slotPrs, slotSummary, EXIT_SLOT_HELD } from './lib/child-slots.mjs';
 import { classifyFailure, escalationClass } from './lib/fault.mjs';
 import { recoveryDecision } from './lib/recovery.mjs';
@@ -23,6 +23,7 @@ import { reviewMarker, reviewState, authorIds, land, closeMerged, reentryKind, i
 import { staleClaims, fetchStates } from './lib/body-check.mjs';
 import { autonomyGaps, autonomyLedger } from './lib/autonomy.mjs';
 import { renderCampaignBody, withChecklist, outcomeWithoutCriteria } from './lib/campaign-issue.mjs';
+import { loadRevision, repoOf, unpublishedRevision } from './lib/revision-check.mjs';
 import { EXIT_HELD, presentedScope, recordableScope, effectiveScope, scopeForRelease, recordRefs, recordPrsFor, isRecordIssue, recordAssoc, prIssues, kickoff2Scope, pickCheckpoint, repairCheck, readBack, issueRefs, cpState, shouldHold, activationPlanReason, parsePlan, planSection, withPlanSection, composePlan, releaseCheck, isBareKickoff, kickoffScope, kickoffIssue, disclosesProtected, awaitingRecord, releasedRecord, reportN1, reportN2, noMergeNotice, landGate, outstanding, CHAIN_PREFIX, mergeRecords, parseChain, withStatus, stripStatus, CORRECTION_SCOPE, correctionOnly, releaseCarries, dependencyReadiness, conventionBranchVeto, planHeadingReasons, recoveryCheck, parseExtras, recordedDeps, DEP_TYPE, ATTEMPT_TYPE, SCOPE_TYPE, scopeReasons, scopeRecoveryCheck, readScopeParagraph, } from './lib/checkpoint.mjs';
 import { claimTip, branchTipTime, acquireClaim, peekClaim, liveDuplicates, findDuplicates, duplicateText, landDuplicateReasons, sessionId, EXIT_EXISTING } from './lib/claim.mjs';
 import { traceDelegation, parseLedger, delegationRecord, delegationGaps, delegationLedger, ORCHESTRATION } from './lib/delegation.mjs';
@@ -1673,6 +1674,7 @@ function checkpoint1(n, flags, { draft }) {
   if (cp.state === 'awaiting' && cp.rec.plan === pp.hash && (cp.rec.mapping ? mappedStatus(cp.rec.mapping, n).ok : mapField.state === 'none')) { // idempotent: re-report, write nothing
     autoRecoverScope(Number(n), cp, pp); // Issue #444: ready means a bare instruction would release this plan, so an absent scope is reconciled first (same hash, no new presentation)
     try { assertReady(() => issueRecords(n), 1, { plan: pp.hash }); out.ready = true; out.report = reportN1({ issue: n, plan: pp.hash, planText: pp.text, scope: effectiveScope({ cp, planHash: pp.hash, planText: pp.text, recovered: recoveredScopeFor(n, pp.hash) }), mapping: cp.rec.mapping ?? null, amendment: amendmentOf(issueRecords(n), pp), ready: true }); } catch { /* not read back: no report, no ready claim */ }
+    out.unchanged = `Nothing new was presented: the live plan ${pp.hash} is the one already recorded. If you revised this plan, the revision is not on the Issue; check it with \`node lib/revision-check.mjs verify ${n}\` before reporting it.`; // Issue #518
     return out;
   }
   git('fetch', '--quiet', 'origin', defaultBranch());
@@ -1817,8 +1819,14 @@ function checkpointCmd(arg, flags) {
     const v = conventionBranchVeto({ branch: branchOf(`issue-${arg}`), tip, prs, ancestor: (a, b) => descendsOnGitHub(a, b) });
     if (v.veto) throw new Error(`implementation already exists for Issue #${arg} (task issue-${arg}: ${v.reason}); Checkpoint 1 is past and is not retroactive`);
   }
+  // Issue #518: a plan is never presented over a local revision that has not reached the Issue; the founder would review the older text. The extra read happens only when such a local record exists.
+  const owner = repoOf(git('remote', 'get-url', 'origin'));
+  if (loadRevision(owner, arg)) {
+    const why = unpublishedRevision(owner, arg, JSON.parse(api(`issues/${arg}`)).body);
+    if (why) throw new Error(`NOT READY: Checkpoint 1 for Issue #${arg} was not recorded or presented. A local revision of this Issue is not published (${why}). Publish it with \`node lib/revision-check.mjs publish ${arg}\`, or record why it stays local with \`hold ${arg} --reason "..."\`, then run \`checkpoint ${arg}\` again.`);
+  }
   const held = checkpoint1(arg, flags, { draft: false });
-  if (!held) { console.log(JSON.stringify({ state: 'RELEASED', checkpoint: 1, issue: Number(arg) })); return 0; }
+  if (!held) { console.log(JSON.stringify({ state: 'RELEASED', checkpoint: 1, issue: Number(arg), unchanged: 'Nothing new was presented: the live plan is the released one. A revision made only locally is not on the Issue (`node lib/revision-check.mjs verify ' + arg + '`).' })); return 0; }
   heldJson(held); return EXIT_HELD;
 }
 
@@ -1866,7 +1874,9 @@ function parentMappingContext(issue, c1) {
   try { facts = readFacts(io, issue, mapping.items.map((x) => x.issue)); done = readDone(io, mapping.items); } catch (e) { facts = { sub: null, children: {} }; done = new Set(); readError = `the Child evidence for the Parent mapping could not be read (${String(e?.message || e).slice(0, 120)})`; }
   // The current wave (#464 disposition 6-7): every unfinished Child whose prerequisites are all verified, derived from the verified mapping and never from the PRs found.
   // A leaf the changed plan no longer covers STAYS a member (it then refuses the wave): dropping it would release the rest as a subset under a plan edit nobody presented.
-  const openReady = childStates(mapping.items, done).filter((x) => x.ready && facts.children?.[x.issue]?.state === 'open').map((x) => x.issue);
+  let standing = { waits: {}, uses: {}, unreadable: [] }; // Issue #514: a replaced result is not a prerequisite result
+  try { standing = replacementStanding(io, mapping); } catch { standing.failed = [Number(issue)]; }
+  const openReady = standingStates(mapping.items, done, standing).filter((x) => x.ready && facts.children?.[x.issue]?.state === 'open').map((x) => x.issue);
   // A ready Child whose implementing PR is already merged while its Issue is still open (closure pending, owned by engineering) has nothing left to review or release: it must not block the wave
   // as "no presented PR" (#476 reviewer note 4). It is not verified complete, so Children that wait on it stay held. An unreadable merged-PR list refuses (unknown is not passing).
   let closurePending = [];
@@ -1875,7 +1885,7 @@ function parentMappingContext(issue, c1) {
     catch (e) { readError = `the merged pull requests could not be read to tell whether a wave member is already merged (${String(e?.message || e).slice(0, 120)})`; }
   }
   const wave = openReady.filter((k) => !closurePending.includes(k));
-  return { mapping, cov, facts, done, plan: c1.rec.plan, wave, closurePending, readError };
+  return { mapping, cov, facts, done, standing, plan: c1.rec.plan, wave, closurePending, readError };
 }
 function mappedChildEvidence(m, pc) {
   const invalid = [...pc.reasons];
@@ -1886,7 +1896,7 @@ function mappedChildEvidence(m, pc) {
     invalid.push(...live.reasons);
     if (m.facts.children?.[pc.child]?.state !== 'open') invalid.push(`Child #${pc.child} is not an open assignment`);
   }
-  const st = pc.child === null || pc.child === undefined ? null : childStates(m.mapping.items, m.done).find((x) => x.issue === pc.child);
+  const st = pc.child === null || pc.child === undefined ? null : standingStates(m.mapping.items, m.done, m.standing).find((x) => x.issue === pc.child);
   return { invalid: [...new Set(invalid)], waiting: st?.waiting ?? [] };
 }
 // Open checkpoints a bare kickoff naming Issue `issue` could mean: its Checkpoint 1 (awaiting, or intake-prepared with no record yet), each open PR that

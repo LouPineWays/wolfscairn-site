@@ -42,6 +42,24 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js', {paths: [proc
     if (text === 32 && w === 320) await p.screenshot({path: `${S}/text32-320.png`, fullPage: true});
   }
 
+  // Words broken across lines inside the panel, at widths around the point
+  // where the two links sit side by side.
+  R.splitWords = [];
+  for (const w of [320, 390, 640, 700, 768, 800, 1024, 1280]) for (const text of [16, 32]) {
+    const p = await open(vp(w));
+    await p.addStyleTag({content: `html{font-size:${text}px}`});
+    R.splitWords.push(await p.evaluate(a => {
+      const cta = document.querySelector('.work'), split = [];
+      const walk = document.createTreeWalker(cta, NodeFilter.SHOW_TEXT);
+      for (let n; (n = walk.nextNode());) for (const m of n.data.matchAll(/\S+/g)) {
+        const r = document.createRange();
+        r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        if (new Set([...r.getClientRects()].map(c => Math.round(c.top))).size > 1) split.push(m[0]);
+      }
+      return {...a, layout: getComputedStyle(cta).display === 'flex' ? 'beside' : 'stacked', height: Math.round(cta.getBoundingClientRect().height), split};
+    }, {w, text}));
+  }
+
   R.axe = {};
   for (const [page, w] of [['index.html', 1280], ['index.html', 320], ['privacy.html', 390], ['wordburner-privacy.html', 390]]) {
     const p = await open(vp(w), page);

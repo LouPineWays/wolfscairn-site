@@ -1,6 +1,7 @@
 <!-- ldl-operating-rules -->
 Before working in this repository, read `.ldl/CONSUMER.md` for LDL operating rules.
 Read `.ldl/PROCEDURES.md` when a trigger in those rules applies.
+A revised plan or requirement is not done while it is only a local file or chat text: publish and verify it on its Issue first (`.ldl/PROCEDURES.md`, "Publishing a revision").
 <!-- /ldl-operating-rules -->
 
 ## Publication boundaries for this site

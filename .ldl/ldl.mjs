@@ -162,6 +162,7 @@ export const WANTED_HOOKS = [
   { event: 'PreToolUse', matcher: 'Edit|Write|MultiEdit|NotebookEdit', command: HOOK_CMD },
   { event: 'PostToolUse', matcher: 'mcp__github__create_pull_request|Bash|PowerShell', command: HOOK_CMD },
   { event: 'UserPromptSubmit', matcher: null, command: HOOK_CMD },
+  { event: 'Stop', matcher: null, command: HOOK_CMD }, // Issue #357: records that a plan version was shown to the founder; never blocks
 ];
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 const indentOf = (text) => { const m = /^([ \t]+)"/m.exec(text); return m ? (m[1][0] === '\t' ? '\t' : m[1].length) : 2; };
@@ -170,7 +171,7 @@ const coversTools = (matcher) => { const t = String(matcher ?? '').split('|').ma
 const runsGuard = (h) => isObj(h) && h.type === 'command' && /^\s*node\s+["']?(\$CLAUDE_PROJECT_DIR\/|\$\{CLAUDE_PROJECT_DIR\}\/|\.\/)?lib\/claim-guard\.mjs["']?\s*$/.test(String(h.command));
 const coversWanted = (matcher, wanted) => { const tokens = String(matcher ?? '').split('|').map((s) => s.trim()); return String(wanted).split('|').every((t) => tokens.includes(t)); };
 const equivalent = (group, w) => isObj(group) && Array.isArray(group.hooks) && group.hooks.some(runsGuard)
-  && (w.event === 'UserPromptSubmit' || coversWanted(group.matcher, w.matcher));
+  && (!w.matcher || coversWanted(group.matcher, w.matcher));
 
 // Pure. text: current settings.json text or null. recorded: the entries LDL previously added. Returns what registering would do; writes nothing.
 //   { problem } = cannot be merged safely (nothing to write)  |  { text, added, present, restored, changed }

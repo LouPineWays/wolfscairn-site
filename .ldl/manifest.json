@@ -2,18 +2,18 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261227-5624942c",
-  "sourceRevision": "5624942c42a0b375a52dbaecbe30c8bfecbff29d",
-  "sourceDate": "2026-12-27T04:09:25+00:00",
-  "installedAt": "2026-12-28T05:28:16.969Z",
+  "version": "ldl-20261228-76eaea3a",
+  "sourceRevision": "76eaea3a814356c4bb8f97e46914da268f20d181",
+  "sourceDate": "2026-12-28T01:25:00+00:00",
+  "installedAt": "2026-12-29T05:33:43.966Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
-      "sha256": "d4bfeb315ef6c7d415d586446c0eb6fe107b08a43a05cae5ae055546eaa752ee"
+      "sha256": "03ffe2c95f5fe87db4576375d36faf9e3708e8b1e0bd703d971e588c40698d9f"
     },
     {
       "dest": ".ldl/LDL-README.md",
-      "sha256": "94240895875d680aaea31778ddf244161bacec7b09c06f0749c696e9611085bd"
+      "sha256": "e467521a0d3e59efed578483e900b8d42346f09648e2d05c39546696d99a938f"
     },
     {
       "dest": ".ldl/ldl-update.workflow.yml",
@@ -21,7 +21,7 @@
     },
     {
       "dest": ".ldl/ldl.mjs",
-      "sha256": "2c1f73cae17403ace1e3633a84b371cdd4ff9917ac0a2bf39bae4e67812e3b51"
+      "sha256": "621d82c8e4019a11cc44754af463b644375b3b92053a829cb15381bcace8211e"
     },
     {
       "dest": ".ldl/LICENSE",
@@ -33,7 +33,7 @@
     },
     {
       "dest": ".ldl/PROCEDURES.md",
-      "sha256": "13bb7c9a3a53cf5d362eabc7a117c3eef6d3f6ec61682e89ad9f6eaa60a19aa2"
+      "sha256": "0103f36763d5b4069f0d858b48ff89832875e686f343d8774f236c9502151f8a"
     },
     {
       "dest": ".ldl/resource-telemetry.md",
@@ -41,7 +41,7 @@
     },
     {
       "dest": ".ldl/session-entry.md",
-      "sha256": "4216b6ef2c050ae58d2c88a96a7e7ae4ea4968541da9bdbac4bd54093823abdf"
+      "sha256": "050d867e57fc5c0e79aa09387befae36d7bb18d323acd85b6797eb4734ec1a01"
     },
     {
       "dest": ".ldl/TUTORIAL.md",
@@ -73,7 +73,7 @@
     },
     {
       "dest": "lib/checkpoint.mjs",
-      "sha256": "058a1e85111481856fa9e1778c68a90e4afd697ec6ab1f4835208063b1f3d654"
+      "sha256": "b8fb9254cc088a044567497d7ca949a420e9c8b0310b614dbd2cc4178511334b"
     },
     {
       "dest": "lib/child-slots.mjs",
@@ -81,7 +81,7 @@
     },
     {
       "dest": "lib/claim-guard-core.mjs",
-      "sha256": "7762457c0bc54d890df0cf3dc38696d46ae5407e645a1b40598c11d8275b1884"
+      "sha256": "beacec9fd2c2c811d4d04f8a0cee45f05d212e80e878514de96fea91a1321424"
     },
     {
       "dest": "lib/claim-guard.mjs",
@@ -97,7 +97,7 @@
     },
     {
       "dest": "lib/continuity-guard.mjs",
-      "sha256": "23ce7426fe8d7f40a367ef8194b092df1070f5c9a64466e5f78b7dd098a81be0"
+      "sha256": "1342571b9a59779405165de4fae124b9d9e49a38a84eec19fdcdc32b3a8ac3f8"
     },
     {
       "dest": "lib/delegation.mjs",
@@ -117,11 +117,11 @@
     },
     {
       "dest": "lib/implementation-entry.mjs",
-      "sha256": "7a3ebeb01f14cc5f37ddf4dd1eef684995a4fe692093180cec60e21f2fea1841"
+      "sha256": "11e2a3e81a21f784ee38ddd4170e8e9d7de8f7ec01d5543c87338e50aed614e6"
     },
     {
       "dest": "lib/land.mjs",
-      "sha256": "56ae5cf08c1ead968b7d1abfd5d60a7ccd38c9ab7b98190fbcc6c90f266c2790"
+      "sha256": "b0ed4c7d1b75ac1c98d23073048d1173d2cd568e005cb789209231e8a05a3610"
     },
     {
       "dest": "lib/outcome-proposal.mjs",
@@ -138,6 +138,10 @@
     {
       "dest": "lib/parent-map.mjs",
       "sha256": "c583eea4c0805544cff8f80f62239984fefe72d4ede33a95a3fb1cfa8c8b6028"
+    },
+    {
+      "dest": "lib/presentation.mjs",
+      "sha256": "88050fa5248bc326966c04d716ed4998918878b239a050d648b583c55fa05b73"
     },
     {
       "dest": "lib/recovery.mjs",
@@ -181,14 +185,14 @@
     },
     {
       "dest": "reboot.mjs",
-      "sha256": "9111667e49d1d8b67fcce7d48239a04a5a5fbb0cfb5c324d9191718c4862e6e8"
+      "sha256": "e9205109db9c8586c64b799bd521a315f9707c863ac5da4a50688e2b534f4ec7"
     }
   ],
   "supersedes": {
     "generation": "reboot",
-    "revision": "761ee21ef04900ff9c66679af507a7286a873d5d",
-    "manifestSha256": "f76b740cbdd7bba3d592565317d83005752e29cafc97890d524328f0dc4e56e9",
-    "managedFiles": 43
+    "revision": "5624942c42a0b375a52dbaecbe30c8bfecbff29d",
+    "manifestSha256": "47094553cd418c9062ec2ee2b96ecf3ec15de1cf6cacb77d802bb211f6e0948e",
+    "managedFiles": 44
   },
   "legacy": null,
   "capabilities": {

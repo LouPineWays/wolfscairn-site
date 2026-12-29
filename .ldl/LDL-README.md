@@ -170,6 +170,7 @@ node reboot.mjs run <id>                              # dispatch, audit, integra
 node reboot.mjs accept|reject <id> --by "<decision>"  # founder act; accept merges only if `merge: yes`
 node reboot.mjs report <id>                           # phase, next step, per-task state, cost, per-call tokens, outstanding checkpoints
 node reboot.mjs release <id|issue|pr> --by "<founder instruction>"   # records the founder's release of a checkpoint (exit 7 = stopped at a checkpoint)
+node reboot.mjs recover-instruction <issue>                        # applies a refused instruction once, only when records show it answered this same plan (Issue #357)
 node reboot.mjs conclude <id> --by "<decision>"         # founder act; ends a campaign unmerged (closes PR and Issue, withdraws stale labels)
 ```
 - **Authority** = `campaigns/<id>.md` on `campaign/<id>` (header: `id, base, check, allow, merge, maxtasks, kind`; a legacy `budget` line is read as provenance and never enforced, then benefit + criteria `A1: ...`). `campaigns/` is protected from workers. Activation is a committed record holding a code over the authority text *and the prepared plan*, so it covers exactly what the founder reviewed.

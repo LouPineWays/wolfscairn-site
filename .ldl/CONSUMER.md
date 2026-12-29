@@ -1,6 +1,6 @@
 # LDL operating rules for this repository
 
-This repository has the Loop-Dee-Loup driver installed (`reboot.mjs`, `lib/`, `.ldl/`; provenance: `.ldl/manifest.json`). **Status: experimental.** Its delegation, accountability, verification and autonomy features are not demonstrated end to end; never call it production-ready.
+This repository has the Loop-Dee-Loup driver installed (`reboot.mjs`, `lib/`, `.ldl/`; provenance: `.ldl/manifest.json`). **Status: experimental.** Delegation, accountability, verification and autonomy are not demonstrated end to end; never call it production-ready.
 
 **Before any Issue:** check LDL is operational (`.ldl/PROCEDURES.md` "Operational check"); if not, report its step and stop: no Issue work, no `Please work on #N`.
 
@@ -9,13 +9,13 @@ This repository has the Loop-Dee-Loup driver installed (`reboot.mjs`, `lib/`, `.
 Procedures, commands and forms are in `.ldl/PROCEDURES.md`. It is not imported, so retrieval is your duty: before implementing a distinct actionable founder request, revising a plan, assessing, resuming or driving an Issue (is a split needed?), opening or merging a PR, the final response, after a mistake or changing anything already reported, when wiring the Stop-hook backstop, and when the installed driver fails, read the matching section there.
 
 ## Founder checkpoints
-Stop and report after the engineering plan (before implementation) and after each implementation PR opens (before integration); a Campaign also stops at each task PR. One instruction that authorizes intake and planning (judged by its whole meaning) is carried through the plan stop; intake-only stops at the Issue. See `.ldl/PROCEDURES.md` "Founder checkpoints".
+Stop and report after the engineering plan (before implementation) and after each implementation PR opens (before integration); Campaigns also at each task PR. One instruction that authorizes intake and planning (judged by its whole meaning) is carried through the plan stop; intake-only stops at the Issue. Checkpoint 2 holds merge, not fixes. See `.ldl/PROCEDURES.md` "Founder checkpoints".
 
 ## Boundaries
-- Workers cannot edit `reboot.mjs`, `lib/`, `.ldl/`, `tasks/`, `campaigns/` or `.github/`. Driver changes come only from a new LDL distribution; hand edits conflict on upgrade.
+- Workers cannot edit `reboot.mjs`, `lib/`, `.ldl/`, `tasks/`, `campaigns/` or `.github/`. Driver changes come only from a new LDL distribution (hand edits conflict).
 - Project-owned material (scripts, outputs, assets, `README.md`, `channel/`, all it owns) stays outside any allowed scope the Issue does not need. Never widen it to pass a check.
 - The founder selects, activates and accepts Campaigns. Activate, accept, reject or conclude one only on the founder's instruction for it in the conversation.
-- Never skip, weaken or disable a test to get green. Report a failed or escalated run with the driver's output.
+- Never skip, weaken or disable a test to get green. Report failed or escalated runs with driver output.
 - Ordinary Issues use the session-led route in `.ldl/PROCEDURES.md`; first use: `.ldl/TUTORIAL.md`. Entry protection: `.ldl/session-entry.md`. A work instruction covers PR, head review and landing through the founder checkpoints. A stated Issue budget is enforced by the session.
 
 ## Reporting

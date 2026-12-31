@@ -2,18 +2,18 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261228-76eaea3a",
-  "sourceRevision": "76eaea3a814356c4bb8f97e46914da268f20d181",
-  "sourceDate": "2026-12-28T01:25:00+00:00",
-  "installedAt": "2026-12-29T05:33:43.966Z",
+  "version": "ldl-20261229-4cf01d77",
+  "sourceRevision": "4cf01d77751287d623ef0eb09d53708af6a2bcaf",
+  "sourceDate": "2026-12-29T19:06:53+00:00",
+  "installedAt": "2026-12-31T05:26:17.464Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
-      "sha256": "03ffe2c95f5fe87db4576375d36faf9e3708e8b1e0bd703d971e588c40698d9f"
+      "sha256": "ad57c701d4d40b765b9aebcc7b3139ce58a79178ec0bf8cad783b157a4d0eb93"
     },
     {
       "dest": ".ldl/LDL-README.md",
-      "sha256": "e467521a0d3e59efed578483e900b8d42346f09648e2d05c39546696d99a938f"
+      "sha256": "2bd4b84e8d74ece7c93a4a2f5229231599ffd481b6bedb4bd51bfe2483168a80"
     },
     {
       "dest": ".ldl/ldl-update.workflow.yml",
@@ -33,19 +33,19 @@
     },
     {
       "dest": ".ldl/PROCEDURES.md",
-      "sha256": "0103f36763d5b4069f0d858b48ff89832875e686f343d8774f236c9502151f8a"
+      "sha256": "f572c28ec3ca8d1f2c2e4274182dd429aea3acd82f039324014b7ddd2694dbe0"
     },
     {
       "dest": ".ldl/resource-telemetry.md",
-      "sha256": "c94af090d1f6d8fdaf6e3df23911295f217c41f4ec2585aba84398d0d4d0d499"
+      "sha256": "6820894223e2d962c467f999c0f940f930631f16ac807e5f98413f1634db2658"
     },
     {
       "dest": ".ldl/session-entry.md",
-      "sha256": "050d867e57fc5c0e79aa09387befae36d7bb18d323acd85b6797eb4734ec1a01"
+      "sha256": "cc046206a9d5b2257ea958b6cced39f8c2dc98fa929766a49f7a0c7a3d00dedf"
     },
     {
       "dest": ".ldl/TUTORIAL.md",
-      "sha256": "e69daa0acf11c5cbfe309f15510cdec4f5fff4db878d04c53b10275d8fc30928"
+      "sha256": "dc5e78f548e83fdd72a2b801176cbd702284a322e1e4c4bc3835da6c825dfc61"
     },
     {
       "dest": ".ldl/update.mjs",
@@ -73,7 +73,7 @@
     },
     {
       "dest": "lib/checkpoint.mjs",
-      "sha256": "b8fb9254cc088a044567497d7ca949a420e9c8b0310b614dbd2cc4178511334b"
+      "sha256": "aa04b8363503f0958aa919a79b1b6649346168491687e12b8987b91b3356778a"
     },
     {
       "dest": "lib/child-slots.mjs",
@@ -81,7 +81,7 @@
     },
     {
       "dest": "lib/claim-guard-core.mjs",
-      "sha256": "beacec9fd2c2c811d4d04f8a0cee45f05d212e80e878514de96fea91a1321424"
+      "sha256": "314bdc68450e3d5f6345112682e5aeccaa0d1d9976e989aa0a42effd23b2dd3a"
     },
     {
       "dest": "lib/claim-guard.mjs",
@@ -117,11 +117,11 @@
     },
     {
       "dest": "lib/implementation-entry.mjs",
-      "sha256": "11e2a3e81a21f784ee38ddd4170e8e9d7de8f7ec01d5543c87338e50aed614e6"
+      "sha256": "656be9a6f526a1041a9ffbbb365fb91b58de260dad4780a23bc9ad2acea634a8"
     },
     {
       "dest": "lib/land.mjs",
-      "sha256": "b0ed4c7d1b75ac1c98d23073048d1173d2cd568e005cb789209231e8a05a3610"
+      "sha256": "e3fb3db4b9a545d59a71e546b50aca3c52de6e16b3d3d604b24602afca927f18"
     },
     {
       "dest": "lib/outcome-proposal.mjs",
@@ -141,7 +141,7 @@
     },
     {
       "dest": "lib/presentation.mjs",
-      "sha256": "88050fa5248bc326966c04d716ed4998918878b239a050d648b583c55fa05b73"
+      "sha256": "38e76737735545fc76605ca438e11017d1123ba61727ea31e9f1531834b2855b"
     },
     {
       "dest": "lib/recovery.mjs",
@@ -153,7 +153,7 @@
     },
     {
       "dest": "lib/reference.mjs",
-      "sha256": "98ff5818d8157e65f3182f3c728ed45d5bff334bee521f0836d0ee2369235a76"
+      "sha256": "e902be8d459c8272e7a54a43048686ca6e060a915fed318c81000c07e7217ae9"
     },
     {
       "dest": "lib/review-runtime.mjs",
@@ -162,6 +162,10 @@
     {
       "dest": "lib/revision-check.mjs",
       "sha256": "65e1f688beed354617423c1b89e1e7e9d2b65455d9300ac0aff104f3c20e8c05"
+    },
+    {
+      "dest": "lib/semantic-review.mjs",
+      "sha256": "388bc4b2dd9f729e69f428c39b06b1296fb596fe83ab2af14dd908b0639c6ef9"
     },
     {
       "dest": "lib/source-capture.mjs",
@@ -181,18 +185,18 @@
     },
     {
       "dest": "lib/telemetry.mjs",
-      "sha256": "43046f68add85edba2edffe324bcdf76270487e0019701f4eb741d3969c30327"
+      "sha256": "df217f1492e9795b1ac9af6d804f9c8bdc225200a571e96ede5842560c20093b"
     },
     {
       "dest": "reboot.mjs",
-      "sha256": "e9205109db9c8586c64b799bd521a315f9707c863ac5da4a50688e2b534f4ec7"
+      "sha256": "71c62bcb095245e630bde15b2d03f7a79c2f21ba6a1b00cfd191740570183299"
     }
   ],
   "supersedes": {
     "generation": "reboot",
-    "revision": "5624942c42a0b375a52dbaecbe30c8bfecbff29d",
-    "manifestSha256": "47094553cd418c9062ec2ee2b96ecf3ec15de1cf6cacb77d802bb211f6e0948e",
-    "managedFiles": 44
+    "revision": "76eaea3a814356c4bb8f97e46914da268f20d181",
+    "manifestSha256": "60ef2c9a74299bfb2da227c78b9891f5eece41c90e686d4f41af96115c0f0a73",
+    "managedFiles": 45
   },
   "legacy": null,
   "capabilities": {
@@ -227,6 +231,11 @@
       },
       {
         "event": "UserPromptSubmit",
+        "matcher": null,
+        "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
+      },
+      {
+        "event": "Stop",
         "matcher": null,
         "command": "node \"$CLAUDE_PROJECT_DIR/lib/claim-guard.mjs\""
       }

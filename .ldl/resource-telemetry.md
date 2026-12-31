@@ -15,7 +15,7 @@ Read time and tokens together, alongside retry/rework and verified completion. A
 | Phase attribution | observed, record type/kind: plan → discovery/retrieval, work → implement, correction → retry/rework, audit/verification → review/audit | Discovery means the planning call only. Retrieval inside implementation/review and standalone test/coordination phases are unavailable. A phase row measures attributable calls, not every activity in that phase. |
 | Retry/rework | observed count of recorded step failures plus correction work records | Counts events, not unique incidents; failures without results may consume unmeasured resources. |
 | Verified useful completion | observed only with final `merged` and `postCheckOk` booleans | Bounded proxy: merge and check passed, not proof of all usefulness. Absence is unavailable. |
-| Founder interventions | observed checkpoint release count where records are supplied | Partial evidence, not all founder contacts. No release record means unavailable, not zero. |
+| Founder interventions | observed checkpoint release count (a delegated clearance is not one) where records are supplied | Partial evidence, not all founder contacts. No release record means unavailable, not zero. |
 | Founder minutes / wait | unavailable | Elapsed checkpoint gaps do not measure active founder minutes. |
 | Provider allowance | unavailable | No verified allowance-consumption field. A `rate_limit_event` type alone is not a quota measurement. |
 | Interactive work | unavailable by default | Optionally state a by-hand figure as estimated, with method and coverage; never mix it with observed driver results. |

@@ -9,7 +9,7 @@ This repository has the Loop-Dee-Loup driver installed (`reboot.mjs`, `lib/`, `.
 Procedures, commands and forms are in `.ldl/PROCEDURES.md`. It is not imported, so retrieval is your duty: before implementing a distinct actionable founder request, revising a plan, assessing, resuming or driving an Issue (is a split needed?), opening or merging a PR, the final response, after a mistake or changing anything already reported, when wiring the Stop-hook backstop, and when the installed driver fails, read the matching section there.
 
 ## Founder checkpoints
-Stop and report after the engineering plan (before implementation) and after each implementation PR opens (before integration); Campaigns also at each task PR. One instruction that authorizes intake and planning (judged by its whole meaning) is carried through the plan stop; intake-only stops at the Issue. Checkpoint 2 holds merge, not fixes. See `.ldl/PROCEDURES.md` "Founder checkpoints".
+Two mandatory reviews against the original request: the plan before implementation; each implementation or task PR before merge. An independent reviewer (`semantic`) or the founder clears each, never you; fix findings. One instruction that authorizes intake and planning ends at the plan; intake-only stops at the Issue. Finish: show proof and limits per requirement. See `.ldl/PROCEDURES.md`.
 
 ## Boundaries
 - Workers cannot edit `reboot.mjs`, `lib/`, `.ldl/`, `tasks/`, `campaigns/` or `.github/`. Driver changes come only from a new LDL distribution (hand edits conflict).

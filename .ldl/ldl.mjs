@@ -531,7 +531,7 @@ export async function verify({ root, out = console.log, probes, route = 'driver'
     loadable, loadError, mayNameConsumerFiles: loadError ? ['loadError'] : [], prerequisites: pre, capabilities: rec.capabilities,
     ...(readConfig(root).state === 'absent' ? {} : { updateCheck: checkForUpdates({ root }) }),
     ...(() => { const c = readConfig(root); if (c.state !== 'ok' || !c.methodology) return {}; return { methodology: c.methodology === 'repo' ? { choice: 'repo', folder: METHODOLOGY_DIR, present: existsSync(join(root, METHODOLOGY_DIR)), note: 'presence only; these files are yours and are never checked or updated' } : { choice: c.methodology, note: c.methodology === 'external' ? 'documents were written outside this repository; nothing here to check' : 'no methodology documents requested' } }; })(),
-    note: 'Integrity and loadability say the files are right; "operational" says whether a session started on the default branch would have them. Neither shows that a task runs end to end (running one does) or that a fresh session discovers the rules. Do not prepare or work an Issue while "operational" is not YES. The protection block is a configuration check (E2), not an observed session (E3).' }, null, 1));
+    note: 'Integrity and loadability say the files are right; "operational" says whether a session started on the default branch would have them. Neither shows that a task runs end to end (running one does) or that a fresh session discovers the rules. Do not prepare or work an Issue while "operational" is not YES. Do the step named in "next" where your authority allows it, then verify again and continue the assignment. The protection block is a configuration check (E2), not an observed session (E3).' }, null, 1));
   return ok ? 0 : 1;
 }
 

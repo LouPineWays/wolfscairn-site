@@ -591,7 +591,7 @@ function holdTask(f, { quiet = false } = {}) {
   if (chk.spawnError) throw new Error(`environment fault: sh could not be launched to run the task check (${cut(chk.spawnError, 200)})`);
   const last = [...f.records].reverse().find((r) => r.type === 'work' && r.summary);
   const protectedPaths = git('diff', '--no-renames', '--name-only', `${f.spec}..${head}`).split('\n').filter(Boolean).filter(isProtected);
-  const text = reportN2({ noMerge: noMergeNotice(pr), pr: f.pr.number, head, task: f.id, campaign: f.task.campaign, issue: f.task.issue, protectedPaths, diffStat: cut(git('diff', '--stat', '--no-renames', `${f.spec}..${head}`).split('\n').slice(-12).join(' | '), 600),
+  const text = reportN2({ inactive: !delegatedAdopted(), noMerge: noMergeNotice(pr), pr: f.pr.number, head, task: f.id, campaign: f.task.campaign, issue: f.task.issue, protectedPaths, diffStat: cut(git('diff', '--stat', '--no-renames', `${f.spec}..${head}`).split('\n').slice(-12).join(' | '), 600),
     checkCmd: f.task.check, checkOk: chk.ok, checkWhy: chk.why, checkRuns: checkRunsAt(head), cost: f.cost,
     limitations: last ? `worker's own summary: ${last.summary}. Not yet independently audited.` : 'no worker summary recorded; not yet independently audited',
     obligations: ['independent audit not yet run', 'corrections, if any', ...(noMergeNotice(pr) ? ['preserve the no-merge hold'] : ['head-pinned merge', 're-verification on the base']), ...(f.task.issue ? [`Issue #${f.task.issue} reconciliation`] : []), ...(f.task.campaign ? ['remaining Campaign tasks, Campaign verification and report, founder acceptance'] : [])] });
@@ -1704,7 +1704,7 @@ function checkpoint1(n, flags, { draft }) {
   const mapField = pp.ok ? parseChildField(pp.text) : { state: 'none' };
   if (cp.state === 'awaiting' && cp.rec.plan === pp.hash && (cp.rec.mapping ? mappedStatus(cp.rec.mapping, n).ok : mapField.state === 'none')) { // idempotent: re-report, write nothing
     autoRecoverScope(Number(n), cp, pp); // Issue #444: ready means a bare instruction would release this plan, so an absent scope is reconciled first (same hash, no new presentation)
-    try { assertReady(() => issueRecords(n), 1, { plan: pp.hash }); out.ready = true; out.report = reportN1({ issue: n, plan: pp.hash, planText: pp.text, scope: effectiveScope({ cp, planHash: pp.hash, planText: pp.text, recovered: recoveredScopeFor(n, pp.hash) }), mapping: cp.rec.mapping ?? null, amendment: amendmentOf(issueRecords(n), pp), ready: true }); } catch { /* not read back: no report, no ready claim */ }
+    try { assertReady(() => issueRecords(n), 1, { plan: pp.hash }); out.ready = true; out.report = reportN1({ inactive: !delegatedAdopted(), issue: n, plan: pp.hash, planText: pp.text, scope: effectiveScope({ cp, planHash: pp.hash, planText: pp.text, recovered: recoveredScopeFor(n, pp.hash) }), mapping: cp.rec.mapping ?? null, amendment: amendmentOf(issueRecords(n), pp), ready: true }); } catch { /* not read back: no report, no ready claim */ }
     out.unchanged = `Nothing new was presented: the live plan ${pp.hash} is the one already recorded. If you revised this plan, the revision is not on the Issue; check it with \`node lib/revision-check.mjs verify ${n}\` before reporting it.`; // Issue #518
     return out;
   }
@@ -1737,7 +1737,7 @@ function checkpoint1(n, flags, { draft }) {
   assertReady(() => issueRecords(n), 1, { plan: pp.hash, ...(mapping ? { mapping: mapping.digest } : {}) }); // read back before anything reports it as awaiting review (Issue #264; with the Child mapping, Issue #252)
   out.ready = true;
   out.dependencies = { selectsCheckpoint: ready.selects, heldPrs: ready.heldPrs };
-  out.report = reportN1({ issue: n, plan: pp.hash, planText: pp.text, scope: { ...scope, source: 'presented' }, mapping, since, ready: true, dependencies: out.dependencies, amendment: amendmentOf(issueRecords(n), pp) }); // the exit report, not an Issue comment (Issue #258)
+  out.report = reportN1({ inactive: !delegatedAdopted(), issue: n, plan: pp.hash, planText: pp.text, scope: { ...scope, source: 'presented' }, mapping, since, ready: true, dependencies: out.dependencies, amendment: amendmentOf(issueRecords(n), pp) }); // the exit report, not an Issue comment (Issue #258)
   setLabel(n, 'awaiting-founder');
   return out;
 }
@@ -1763,7 +1763,7 @@ function campaignC1(g) {
   if (cp.state === 'awaiting' && cp.rec.plan === pp.hash && cp.rec.code === g.code) return out;
   issueRecord(n, awaitingRecord(1, { plan: pp.hash, code: g.code, head: g.head, issue: n, campaign: c.id }));
   assertReady(() => issueRecords(n), 1, { plan: pp.hash });
-  out.report = reportN1({ issue: n, campaign: c.id, plan: pp.hash, expectedPrs: g.plan.tasks.length, ready: true });
+  out.report = reportN1({ inactive: !delegatedAdopted(), issue: n, campaign: c.id, plan: pp.hash, expectedPrs: g.plan.tasks.length, ready: true });
   setLabel(n, 'awaiting-founder');
   return out;
 }
@@ -1813,7 +1813,8 @@ function holdSessionPr(num, { quiet = false, flags = {}, extra = {} } = {}) {
   // A released PR continues only if the report the founder released listed every protected path it changes now; otherwise it is held again for review.
   // Issue #342: a release the founder limited to corrections carries only to the head it released; a revised head is held again here, by the driver.
   if (cp.state === 'released' && cp.rec.head && releaseCarries(cp.rec, head) && descendsOnGitHub(cp.rec.head, head) && disclosesProtected(cp.rec, protectedPaths) && !(cp.rec.delegated && delegatedStanding(num).length)) { if (!quiet) console.log(redact(JSON.stringify({ state: 'RELEASED', ...out, releasedHead: cp.rec.head }))); return 0; }
-  const act = { action: noMergeNotice(pr) ? 'DO NOT MERGE. Keep this PR held.' : `Review PR #${num} at ${head.slice(0, 8)}: proceed, correct, reject or redirect`, ...(issue && !noMergeNotice(pr) ? { next: semanticNext(issue, num) } : {}) };
+  const inactive = !delegatedAdopted();
+  const act = { action: noMergeNotice(pr) ? 'DO NOT MERGE. Keep this PR held.' : `Review PR #${num} at ${head.slice(0, 8)}: proceed, correct, reject or redirect`, ...(issue && !noMergeNotice(pr) ? { next: semanticNext(issue, num, inactive) } : {}) };
   if (cp.state === 'awaiting' && cp.rec.head === head) { confirmAwaiting(awaitingContext(pr, issue, records), cp.rec); if (!quiet) heldJson({ ...out, ...act, ready: true }); return EXIT_HELD; }
   // A head that replaces one already reviewed is a revision: disclose what changed (diffstat from GitHub's compare, and newly affected protected paths); the earlier
   // approval does not carry to it (Issue #264).
@@ -1831,7 +1832,7 @@ function holdSessionPr(num, { quiet = false, flags = {}, extra = {} } = {}) {
   if (issue && issueRefs(pr.body).length === 1 && !(extra && extra.parent)) {
     try { const pa = parentAuthority({ child: issue, io: pmIo() }); if (pa.applies && pa.parent) parent = { issue: pa.parent, child: issue, plan: pa.plan, verified: pa.ok, ...(pa.ok ? { mappingDigest: pa.mapping.digest } : { reasons: pa.reasons.slice(0, 4) }) }; } catch { /* unreadable: no Parent evidence is claimed */ }
   }
-  const text = reportN2({ noMerge: noMergeNotice(pr), pr: num, head, issue, parent: parent ?? extra?.parent ?? null, since: since && correctionOnly(cp.rec) ? { ...since, correctionOnly: true } : since, protectedPaths, diffStat: `${files.length} file(s): ${cut(files.slice(0, 15).join(', '), 400)}`, checkRuns: checkRunsAt(head),
+  const text = reportN2({ inactive, noMerge: noMergeNotice(pr), pr: num, head, issue, parent: parent ?? extra?.parent ?? null, since: since && correctionOnly(cp.rec) ? { ...since, correctionOnly: true } : since, protectedPaths, diffStat: `${files.length} file(s): ${cut(files.slice(0, 15).join(', '), 400)}`, checkRuns: checkRunsAt(head),
     limitations: `checks run by the session are described in the PR description; the driver did not re-run them. Not yet independently reviewed.${dupNote}`,
     obligations: ['independent review at the head', 'corrections, if any', ...(noMergeNotice(pr) ? ['preserve the no-merge hold'] : ['head-pinned landing (`land`)']), ...(issue ? [`Issue #${issue} reconciliation`] : [])] });
   writeAwaiting(awaitingContext(pr, issue, records), text, awaitingRecord(2, { pr: num, head, protectedPaths, issue, ...(parent ? { parent } : {}), ...(since ? { supersedes: since.head } : {}), ...extra }));
@@ -1868,7 +1869,7 @@ function checkpointCmd(arg, flags) {
   const held = prepareC1(arg, flags);
   if (!held) { console.log(JSON.stringify({ state: 'RELEASED', checkpoint: 1, issue: Number(arg), unchanged: 'Nothing new was presented: the live plan is the released one. A revision made only locally is not on the Issue (`node lib/revision-check.mjs verify ' + arg + '`).' })); return 0; }
   const unapplied = unappliedHint(Number(arg), chainExtras(Number(arg)));
-  heldJson({ ...held, next: semanticNext(arg), ...(unapplied ? { unapplied } : {}) }); return EXIT_HELD;
+  heldJson({ ...held, next: semanticNext(arg, null, !delegatedAdopted()), ...(unapplied ? { unapplied } : {}) }); return EXIT_HELD;
 }
 
 // ---------- delegated Semantic Fidelity review of either checkpoint (Issue #535; decisions, prompts and record shapes in lib/semantic-review.mjs) ----------
@@ -1976,6 +1977,10 @@ function semanticAsk(s, open, question, model) {
   } finally { wt?.done(); rmSync(dir, { recursive: true, force: true }); }
 }
 
+// Issue #535 (founder 2026-12-30): routine independent AI review stays inactive until the founder explicitly authorizes adoption. Adoption is read from the remote default branch,
+// never from the working tree or an unmerged branch, and while it is absent no reviewer is started: the checkpoint waits for the founder, as before the reviewer existed.
+export const ADOPTION_FILE = '.ldl/delegated-review.json';
+function delegatedAdopted() { try { git('fetch', '--quiet', 'origin', 'HEAD'); return JSON.parse(git('show', `FETCH_HEAD:${ADOPTION_FILE}`)).adopted === true; } catch { return false; } } // unreadable is not adopted
 const reviewerModel = (m) => /^(claude-)?(sonnet|opus|fable)\b[\w.-]*$/.test(m || ''); // a task's cheaper auditor does not judge Semantic Fidelity; the model used is on the record
 // `semantic <issue>` | `semantic --pr <pr>`: hold the current artifact, have an independent reviewer judge it, record the result, and clear the checkpoint only when it is faithful. Returns {code, out}.
 // Idempotent: a recorded review of this artifact and these originals is reused, so an interrupted run finishes its write without another model call, and unchanged work is not reviewed twice.
@@ -1986,6 +1991,7 @@ export function semanticReview({ issue = null, pr = null }, flags = {}, { held =
     if (n === 1) { const c = cpState(issueRecords(num), 1).rec; held = c?.campaign ? campaignC1(gatherCampaign(c.campaign)) : prepareC1(num, flags); if (!held) return stop('RELEASED', 0, { note: 'Checkpoint 1 is already cleared for the live plan' }); }
     else if (holdSessionPr(num, { quiet: true, flags }) === 0) return stop('RELEASED', 0, { note: 'Checkpoint 2 is already cleared for this head' });
   }
+  if (!delegatedAdopted()) return stop('AWAITING_FOUNDER', EXIT_HELD, { delegatedReview: 'inactive', reasons: [`delegated independent review is not adopted for this repository (no ${ADOPTION_FILE} on the default branch); no reviewer was started and nothing was cleared`], action: n === 1 ? `the founder releases or changes the plan on #${num}` : `the founder reviews PR #${num}` });
   const s = semanticSubject(n, num, flags), said1 = (x) => scrub(redact(String(x || ''))).replace(/\s+/g, ' ').trim();
   s.answer = said1(flags.direction); s.direction = [said1(flags.by), s.answer].filter((x) => x && x !== s.assignment); // everything the digest covers is recorded, so it can be read back
   const bound = (x) => x.cp.state === 'awaiting' && (n === 1 ? x.cp.rec.plan : x.cp.rec.head) === x.artifact; // the hold is of the very plan or head that is judged

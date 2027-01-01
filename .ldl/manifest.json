@@ -2,18 +2,18 @@
   "schema": 2,
   "generation": "reboot",
   "status": "experimental",
-  "version": "ldl-20261229-4cf01d77",
-  "sourceRevision": "4cf01d77751287d623ef0eb09d53708af6a2bcaf",
-  "sourceDate": "2026-12-29T19:06:53+00:00",
-  "installedAt": "2026-12-31T05:26:17.464Z",
+  "version": "ldl-20261230-79fa88e0",
+  "sourceRevision": "79fa88e06469a114b150a42d4d19181e4e23a8c2",
+  "sourceDate": "2026-12-30T19:35:17+00:00",
+  "installedAt": "2027-01-01T05:27:59.636Z",
   "files": [
     {
       "dest": ".ldl/CONSUMER.md",
-      "sha256": "ad57c701d4d40b765b9aebcc7b3139ce58a79178ec0bf8cad783b157a4d0eb93"
+      "sha256": "de6730484cd46bd55ee9f4bce0c93e8285adb3d51a23dfebb07a691a938806bc"
     },
     {
       "dest": ".ldl/LDL-README.md",
-      "sha256": "2bd4b84e8d74ece7c93a4a2f5229231599ffd481b6bedb4bd51bfe2483168a80"
+      "sha256": "534996e392d80953be044ecc142ffc9941027e5038cbb22e9ec5a5542fbea89b"
     },
     {
       "dest": ".ldl/ldl-update.workflow.yml",
@@ -21,7 +21,7 @@
     },
     {
       "dest": ".ldl/ldl.mjs",
-      "sha256": "621d82c8e4019a11cc44754af463b644375b3b92053a829cb15381bcace8211e"
+      "sha256": "603953c56cd4d136b5de17bc2a925fef3b74ef6efb2f168c4e01293e1cb18f6b"
     },
     {
       "dest": ".ldl/LICENSE",
@@ -33,7 +33,7 @@
     },
     {
       "dest": ".ldl/PROCEDURES.md",
-      "sha256": "f572c28ec3ca8d1f2c2e4274182dd429aea3acd82f039324014b7ddd2694dbe0"
+      "sha256": "39c6fd56050b16b01c28092eddcb5b4f12d40910e40c1341c349db6c360e6778"
     },
     {
       "dest": ".ldl/resource-telemetry.md",
@@ -45,7 +45,7 @@
     },
     {
       "dest": ".ldl/TUTORIAL.md",
-      "sha256": "dc5e78f548e83fdd72a2b801176cbd702284a322e1e4c4bc3835da6c825dfc61"
+      "sha256": "be6b5ea243064d905982dd0f5918f5903a93a05e8c55504408d02a016406d79c"
     },
     {
       "dest": ".ldl/update.mjs",
@@ -73,7 +73,7 @@
     },
     {
       "dest": "lib/checkpoint.mjs",
-      "sha256": "aa04b8363503f0958aa919a79b1b6649346168491687e12b8987b91b3356778a"
+      "sha256": "aea163d056fa942ac6f9a293d0b110a88f94d79139c988c44b266082ab2f12eb"
     },
     {
       "dest": "lib/child-slots.mjs",
@@ -117,7 +117,7 @@
     },
     {
       "dest": "lib/implementation-entry.mjs",
-      "sha256": "656be9a6f526a1041a9ffbbb365fb91b58de260dad4780a23bc9ad2acea634a8"
+      "sha256": "b6ccd337456bb5361cdb45c1b084e52b6ac625b8a64ef2bab953b74c73a6b05e"
     },
     {
       "dest": "lib/land.mjs",
@@ -189,14 +189,14 @@
     },
     {
       "dest": "reboot.mjs",
-      "sha256": "71c62bcb095245e630bde15b2d03f7a79c2f21ba6a1b00cfd191740570183299"
+      "sha256": "42109eb99188463b67f8d3ff7b1c7e1c3cfed8a3eadf1f08ae45fa2a3ee6084c"
     }
   ],
   "supersedes": {
     "generation": "reboot",
-    "revision": "76eaea3a814356c4bb8f97e46914da268f20d181",
-    "manifestSha256": "60ef2c9a74299bfb2da227c78b9891f5eece41c90e686d4f41af96115c0f0a73",
-    "managedFiles": 45
+    "revision": "4cf01d77751287d623ef0eb09d53708af6a2bcaf",
+    "manifestSha256": "37b0eb8051066d6af27036697e65399299a477ef4db70fb5d20429f9c013ced4",
+    "managedFiles": 46
   },
   "legacy": null,
   "capabilities": {

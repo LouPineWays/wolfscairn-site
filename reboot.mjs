@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { checkEntry, saveAssignment, entryIO, localContext } from './lib/implementation-entry.mjs';
+import { actionGuidance, affectedPaths, mergedFor } from './lib/action-guidance.mjs';
 import { digest, sourceOf, inventory, validateProposal, revalidateProposal } from './lib/outcome-proposal.mjs';
 import { captureTelemetry, resourceReport } from './lib/telemetry.mjs';
 import { installReviewRuntime } from './lib/review-runtime.mjs';
@@ -2398,6 +2399,11 @@ function inapplicable(n, cp, instruction) {
 }
 
 // Issue #357: the one diagnosis every surface reports (lib/checkpoint.mjs planState), read live.
+// Issue #544: the action and rules for the state just decided. Advisory beside the decision, never part of it.
+function guidanceFor(d, io, root) {
+  if (d.unavailable || d.owners || !d.repo) return {};
+  try { return { guidance: actionGuidance(d, { root, merged: !d.pr && d.preCodeAuthorized && mergedFor(io, d.repo, d.issue), paths: affectedPaths(root) }) }; } catch { return {}; }
+}
 function diagnose(n) { try { const d = planState({ issue: n, body: JSON.parse(api(`issues/${n}`)).body, records: issueRecords(n) }), rv = d.state === 'awaiting' ? reviewsOf(chainEntries(n), 1).filter((r) => r.artifact === d.plan).at(-1) : null; if (rv) d.semantic = { disposition: rv.disposition, findings: rv.findings, escalation: rv.escalation }; const hint = d.state === 'released' ? null : unappliedHint(n, chainExtras(n)); return hint ? { ...d, next: `${d.next}; ${hint}` } : d; } catch (e) { return { checkpoint: 1, state: 'unreadable', summary: cut(redact(String(e.message || e)), 160), next: 'retry; unknown is never ready' }; } }
 
 // Issue #357: apply a previously refused instruction, once, only when durable records show all of: the version was presented to the founder, the plan now recorded has the same
@@ -2452,7 +2458,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       const sessionNote = host && flags.session && supplied !== me ? `--session "${supplied}" differs from this host's hook session id; assignment saved under the hook's id "${me}" (decision unchanged, no authority granted)` : !host ? 'host session id not exposed (CLAUDE_CODE_SESSION_ID and CODEX_SESSION_ID unset): assignment saved under the supplied/default id; the hook can only see it if that id equals the hook session id, which cannot be verified here' : undefined;
       // Issue #349 (H2): ENTRY_ALLOWED for `--branch B` does not move the checkout; say so, with the steps the guard allows. Advisory only: never changes `allowed` or the exit code.
       const next = d.allowed && d.branch && local.branch && d.branch !== local.branch ? `the checkout is on ${local.branch}, not on the entered branch ${d.branch}; to continue that work: \`git fetch origin ${d.branch}:${d.branch}\`, then \`git switch --no-guess ${d.branch}\`` : undefined;
-      console.log(redact(JSON.stringify({ ...d, ...(sessionNote ? { sessionNote } : {}), ...(next ? { next } : {}) }))); process.exitCode = d.allowed ? 0 : EXIT_HELD;
+      console.log(redact(JSON.stringify({ ...d, ...(sessionNote ? { sessionNote } : {}), ...(next ? { next } : {}), ...guidanceFor(d, io, local.root) }))); process.exitCode = d.allowed ? 0 : EXIT_HELD;
     }
     else if (cmd === 'checkpoint') process.exitCode = checkpointCmd(arg, flags);
     else if (cmd === 'semantic') process.exitCode = await semanticCmd(arg, flags);

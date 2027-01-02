@@ -14,7 +14,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 // In an LDL checkout the installer is dist/installer.mjs; installed it is .ldl/ldl.mjs, next to this file.
-const { install, readManifest, verify } = await import(existsSync(new URL('./installer.mjs', import.meta.url)) ? './installer.mjs' : './ldl.mjs');
+const { install, readManifest, verify, codexOwed, registerCodexHooks } = await import(existsSync(new URL('./installer.mjs', import.meta.url)) ? './installer.mjs' : './ldl.mjs');
 
 export const MANIFEST = '.ldl/manifest.json';
 export const POLICY = '.ldl/update-policy.json';
@@ -22,7 +22,7 @@ export const DEFAULT_REPO = 'LouPineWays/Loop-Dee-Loup-Public';
 export const BRANCH_PREFIX = 'ldl-update/';
 const TAG = /^ldl-(\d{8})-([0-9a-f]{8})$/;
 const MAX_ASSET = 64 << 20;
-const PATCH_PATHS = /^(?:reboot\.mjs|lib\/[\w-]+\.mjs|\.ldl\/(?!update-policy\.json$|config\.json$)[\w.-]+|CLAUDE\.md|AGENTS\.md|\.claude\/settings\.json)$/;
+const PATCH_PATHS = /^(?:reboot\.mjs|lib\/[\w-]+\.mjs|\.ldl\/(?!update-policy\.json$|config\.json$)[\w.-]+|CLAUDE\.md|AGENTS\.md|\.claude\/settings\.json|\.codex\/hooks\.json)$/;
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const gitBlob = (b) => createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${b.length}\0`), b])).digest('hex');
 const git = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 28 }).trim();
@@ -45,7 +45,15 @@ async function updateConsumerRaw({ bundle, root, apply, execute = true }) {
   if (m.kind !== 'reboot') return { code: 3, report: { result: 'REFUSED', why: `installed manifest is ${m.kind}; a first or legacy install is a reviewed manual act (node <bundle> install --retire-legacy)`, to } };
   const rec = JSON.parse(text);
   const from = { version: rec.version, revision: rec.sourceRevision };
-  if (rec.sourceRevision === meta.sourceRevision) return { code: 0, report: { result: 'CURRENT', from, to } };
+  if (rec.sourceRevision === meta.sourceRevision) {
+    // Issue #544: an update is applied by the installer already installed, so one that introduces Codex hooks cannot register them itself. The installed version finishes that here, once.
+    if (!codexOwed?.(root)) return { code: 0, report: { result: 'CURRENT', from, to } };
+    const changed = ['add:.codex/hooks.json'];
+    if (!apply) return { code: 10, report: { result: 'UPDATE_READY', note: 'Codex hook registration is missing; re-run with --apply', from, to, changed } };
+    const done = registerCodexHooks({ root, apply: true });
+    if (!done.wrote) return { code: 0, report: { result: 'CURRENT', from, to, why: done.result } };
+    return { code: 10, report: { result: 'UPDATED', note: 'Codex hooks registered; working tree changed, not committed', from, to, changed, codex: done } };
+  }
   const had = Date.parse(rec.sourceDate); const want = Date.parse(meta.sourceDate);
   if (!(had <= want)) return { code: 3, report: { result: 'REFUSED', why: `target ${meta.sourceDate} is not newer than installed ${rec.sourceDate} (or a date is unreadable); not downgrading`, from, to } };
 
@@ -58,7 +66,7 @@ async function updateConsumerRaw({ bundle, root, apply, execute = true }) {
   if (ran.code !== 0) return { code: 3, report: { result: 'REFUSED', why: ran.text.trim(), ...base } };
   if (!apply) return { code: 10, report: { result: 'UPDATE_READY', note: 'nothing written; re-run with --apply', ...base } };
 
-  const allowed = new Set([...Object.keys(bundle.files), MANIFEST, 'CLAUDE.md', 'AGENTS.md', '.claude/settings.json']);
+  const allowed = new Set([...Object.keys(bundle.files), MANIFEST, 'CLAUDE.md', 'AGENTS.md', '.claude/settings.json', '.codex/hooks.json']);
   const stray = [...dirty(root)].filter((p) => !before.has(p) && !allowed.has(p));
   // verify() loads the newly installed reboot.mjs; a caller that holds a write credential passes execute: false and gets files only.
   const v = execute ? await collect((out) => verify({ root, out })) : { code: 0, text: '{}' };
@@ -232,7 +240,7 @@ export async function run({ root, command, manual = false, api = githubApi(), re
   let found; try { found = await discover({ policy, installed, api }); } catch (e) { return done({ code: 3, report: { disposition: 'UNAVAILABLE', reason: 'DISCOVERY_FAILED', why: e.message } }); }
   if (found.state === 'REFUSED') return done(refuse(found, { skipped: found.skipped }));
   if (found.state === 'NONE') return done({ code: 0, report: { disposition: 'NO_QUALIFIED_RELEASE', why: found.why, skipped: found.skipped } });
-  if (found.state === 'CURRENT') return done({ code: 0, report: { disposition: 'CURRENT', release: found.candidate.tag } });
+  if (found.state === 'CURRENT' && !codexOwed?.(root)) return done({ code: 0, report: { disposition: 'CURRENT', release: found.candidate.tag } });
   if (found.state === 'NOT_NEWER') return done({ code: 0, report: { disposition: 'NOT_NEWER', why: found.why } });
   let got; try { got = await fetchVerified({ policy, candidate: found.candidate, api }); } catch (e) { return done({ code: 3, report: { disposition: 'UNAVAILABLE', reason: 'DOWNLOAD_FAILED', why: e.message } }); }
   if (!got.ok) return done(refuse(got, { release: found.candidate.tag }));
@@ -253,7 +261,7 @@ const recoveryNote = (d) => ({
 
 // A patch (managed paths only) of what `apply` staged, for a separately credentialed step to land. Staging never commits.
 export function stagePatch(root, report) {
-  const paths = [...new Set([MANIFEST, 'CLAUDE.md', 'AGENTS.md', '.claude/settings.json', 'reboot.mjs', ...(report.changed || []).map((c) => c.slice(c.indexOf(':') + 1))])];
+  const paths = [...new Set([MANIFEST, 'CLAUDE.md', 'AGENTS.md', '.claude/settings.json', '.codex/hooks.json', 'reboot.mjs', ...(report.changed || []).map((c) => c.slice(c.indexOf(':') + 1))])];
   const exists = paths.filter((p) => existsSync(join(root, p)) || git(root, 'ls-files', '--', p));
   if (!exists.length) return Buffer.alloc(0);
   git(root, 'add', '-A', '--', ...exists);

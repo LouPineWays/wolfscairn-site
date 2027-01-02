@@ -118,7 +118,7 @@ Easiest: double-click this file (Install-LDL.bat on Windows; sh Install-LDL.bat 
 In your repository root, on a throwaway branch, with the files LDL will touch (AGENTS.md and CLAUDE.md) committed:
   1. git checkout -b ldl-install
   2. node <this file> install --dest .          dry run, writes nothing; read "conflicts" and "prerequisites.missing"
-  3. node <this file> install --dest . --apply  writes reboot.mjs, lib/, .ldl/, adds an AGENTS.md pointer to the shared operating rules, appends one import line to CLAUDE.md and merges the duplicate-PR hook entries into .claude/settings.json (or reports NOT PROTECTED: <reason> and leaves it alone)
+  3. node <this file> install --dest . --apply  writes reboot.mjs, lib/, .ldl/, adds an AGENTS.md pointer to the shared operating rules, appends one import line to CLAUDE.md and merges the LDL hook entries into .claude/settings.json (Claude Code) and .codex/hooks.json (Codex), keeping your own (or reports NOT PROTECTED: <reason> and leaves that file alone). Codex also needs your one-time trust: see the apply output
   4. node .ldl/ldl.mjs verify --dest .          want INSTALLED_AND_LOADABLE (or ..._PREREQUISITES_MISSING); "operational" will say NO until step 7
   5. stage only LDL's files by exact name (never git add -A, . or a directory): run the "stage" command the apply step printed (one literal git add -- <names>)
   6. git status --short, review, commit, push the branch and open a pull request into the default branch. The repository owner merges it: LDL is NOT operational until then, and no Issue should be prepared before.
@@ -164,18 +164,33 @@ export const WANTED_HOOKS = [
   { event: 'UserPromptSubmit', matcher: null, command: HOOK_CMD },
   { event: 'Stop', matcher: null, command: HOOK_CMD }, // Issue #357: records that a plan version was shown to the founder; never blocks
 ];
+// Issue #544: Codex reads `.codex/hooks.json`. It is consumer-owned and merged exactly like the Claude settings file, so both hosts get the same guard.
+export const CODEX_HOOKS = '.codex/hooks.json';
+export const CODEX_CMD = 'node "$(git rev-parse --show-toplevel)/lib/claim-guard.mjs"';
+// Codex on Windows does not run hooks in a POSIX shell, so `$(...)` would not expand there. This form has nothing a Windows shell expands.
+export const CODEX_CMD_WINDOWS = `node -e "const c=require('child_process'),r=c.execFileSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'}).trim();process.exit(c.spawnSync(process.execPath,[r+'/lib/claim-guard.mjs'],{stdio:'inherit'}).status??1)"`;
+export const CODEX_WANTED = [
+  { event: 'PreToolUse', matcher: 'Bash|apply_patch|Edit|Write|MultiEdit|NotebookEdit|mcp__github__create_pull_request', command: CODEX_CMD },
+  { event: 'PostToolUse', matcher: 'Bash|apply_patch', command: CODEX_CMD },
+  { event: 'UserPromptSubmit', matcher: null, command: CODEX_CMD },
+  { event: 'Stop', matcher: null, command: CODEX_CMD },
+];
+export const CODEX_TRUST_NOTE = 'Codex runs project hooks only after you trust this project and its hooks: start `codex` here, accept the trust prompt, review them with /hooks, then check with `node lib/codex-hooks.mjs check` (want state ACTIVE). Until then Codex gets no LDL guidance or holds. LDL cannot grant that trust, and a changed hook definition must be trusted again.';
 const isObj = (x) => x && typeof x === 'object' && !Array.isArray(x);
 const indentOf = (text) => { const m = /^([ \t]+)"/m.exec(text); return m ? (m[1][0] === '\t' ? '\t' : m[1].length) : 2; };
 const coversTools = (matcher) => { const t = String(matcher ?? '').split('|').map((x) => x.trim()); return t.includes('mcp__github__create_pull_request') && t.includes('Bash'); };
 // An existing hand-written entry is equivalent when its command runs `node` on lib/claim-guard.mjs (a no-op that merely mentions it is not) for the event and (for tool events) its matcher covers both PR-creating tools.
 const runsGuard = (h) => isObj(h) && h.type === 'command' && /^\s*node\s+["']?(\$CLAUDE_PROJECT_DIR\/|\$\{CLAUDE_PROJECT_DIR\}\/|\.\/)?lib\/claim-guard\.mjs["']?\s*$/.test(String(h.command));
 const coversWanted = (matcher, wanted) => { const tokens = String(matcher ?? '').split('|').map((s) => s.trim()); return String(wanted).split('|').every((t) => tokens.includes(t)); };
-const equivalent = (group, w) => isObj(group) && Array.isArray(group.hooks) && group.hooks.some(runsGuard)
-  && (!w.matcher || coversWanted(group.matcher, w.matcher));
+const runsCodexGuard = (h) => isObj(h) && h.type === 'command' && /^\s*node\s+["']?(\$\(git rev-parse --show-toplevel\)\/|\.\/)?lib\/claim-guard\.mjs["']?\s*$/.test(String(h.command)) && (h.commandWindows === undefined || h.commandWindows === CODEX_CMD_WINDOWS);
+const CLAUDE_HOST = { file: SETTINGS, wanted: WANTED_HOOKS, runs: runsGuard, entry: (command) => ({ type: 'command', command }) };
+export const CODEX_HOST = { file: CODEX_HOOKS, wanted: CODEX_WANTED, runs: runsCodexGuard, entry: (command) => ({ type: 'command', command, commandWindows: CODEX_CMD_WINDOWS }) };
 
 // Pure. text: current settings.json text or null. recorded: the entries LDL previously added. Returns what registering would do; writes nothing.
 //   { problem } = cannot be merged safely (nothing to write)  |  { text, added, present, restored, changed }
-export function planSettings(text, recorded = []) {
+export function planSettings(text, recorded = [], host = CLAUDE_HOST) {
+  const { file: SETTINGS, wanted: WANTED_HOOKS, runs: runsGuard } = host;
+  const equivalent = (group, w) => isObj(group) && Array.isArray(group.hooks) && group.hooks.some(runsGuard) && (!w.matcher || coversWanted(group.matcher, w.matcher));
   let obj = {};
   if (text != null) {
     try { obj = JSON.parse(text); } catch { return { problem: `${SETTINGS} is not valid JSON; LDL did not touch it` }; }
@@ -193,7 +208,7 @@ export function planSettings(text, recorded = []) {
     const missing = w.matcher ? w.matcher.split('|').filter((t) => !covered.has(t)) : [];
     if (w.matcher ? !missing.length : groups.some((g) => equivalent(g, w))) { if (!present.includes(w.event)) present.push(w.event); continue; }
     const entry = { ...w, matcher: w.matcher ? missing.join('|') : null };
-    groups.push({ ...(entry.matcher ? { matcher: entry.matcher } : {}), hooks: [{ type: 'command', command: w.command }] });
+    groups.push({ ...(entry.matcher ? { matcher: entry.matcher } : {}), hooks: [host.entry(w.command)] });
     entries.push(entry); next.hooks[w.event] = groups; if (!added.includes(w.event)) added.push(w.event);
     if (recorded.some((r) => r.event === w.event)) restored.push(w.event);
   }
@@ -204,8 +219,8 @@ export function planSettings(text, recorded = []) {
 }
 
 // Pure. Removes exactly the entries LDL recorded as its own (event + command), leaving a hand-written entry, unrelated hooks and every other key as they are.
-export function removeRecordedHooks(text, recorded = []) {
-  let obj; try { obj = JSON.parse(text); } catch { return { problem: `${SETTINGS} is not valid JSON; LDL did not touch it` }; }
+export function removeRecordedHooks(text, recorded = [], SETTINGS_FILE = SETTINGS) {
+  let obj; try { obj = JSON.parse(text); } catch { return { problem: `${SETTINGS_FILE} is not valid JSON; LDL did not touch it` }; }
   if (!isObj(obj) || !isObj(obj.hooks)) return { text, removed: [], changed: false };
   const removed = [];
   for (const r of recorded) {
@@ -220,9 +235,10 @@ export function removeRecordedHooks(text, recorded = []) {
 }
 
 // Reads the registration state for verify. Never writes.
-export function registrationState(text, recorded = []) {
+export function registrationState(text, recorded = [], host = CLAUDE_HOST) {
+  const { file: SETTINGS, wanted: WANTED_HOOKS } = host;
   if (text == null) return { state: 'absent', missing: WANTED_HOOKS.map((w) => w.event), reason: `${SETTINGS} does not exist, so no claim-guard hook is registered` };
-  const p = planSettings(text, recorded);
+  const p = planSettings(text, recorded, host);
   if (p.problem) return { state: 'blocked', missing: [], reason: p.problem };
   if (p.added.length) return { state: 'missing', missing: p.added, reason: `${SETTINGS} lacks the claim-guard hook for ${p.added.join(', ')}`, lostRecorded: p.restored };
   return { state: 'registered', missing: [], present: p.present };
@@ -249,10 +265,11 @@ export function findHookShell({ platform = process.platform, env = process.env, 
   return null;
 }
 
-export function probeRegisteredCommand(root, text, { shell = findHookShell() } = {}) {
+export function probeRegisteredCommand(root, text, { shell = findHookShell(), host = CLAUDE_HOST } = {}) {
+  const runsGuard = host.runs, codex = host === CODEX_HOST;
   if (!shell) return { ok: false, skipped: true, state: 'NOT_VERIFIED_HERE', why: 'NOT VERIFIED HERE: no shell to run the hook; protection not confirmed' };
-  let groups; try { groups = JSON.parse(text).hooks; } catch { return { ok: false, why: 'settings.json could not be read' }; }
-  const cmds = (ev) => (Array.isArray(groups?.[ev]) ? groups[ev] : []).filter((g) => isObj(g) && (ev === 'UserPromptSubmit' || coversTools(g.matcher))).flatMap((g) => (Array.isArray(g.hooks) ? g.hooks : [])).filter(runsGuard).map((h) => String(h.command));
+  let groups; try { groups = JSON.parse(text).hooks; } catch { return { ok: false, why: `${host.file} could not be read` }; }
+  const cmds = (ev) => (Array.isArray(groups?.[ev]) ? groups[ev] : []).filter((g) => isObj(g) && (ev === 'UserPromptSubmit' || (codex && ev === 'PostToolUse' ? coversWanted(g.matcher, 'Bash') : coversTools(g.matcher)))).flatMap((g) => (Array.isArray(g.hooks) ? g.hooks : [])).filter(runsGuard).map((h) => String(h.command));
   const dir = mkdtempSync(join(tmpdir(), 'ldl-verify-probe-'));
   try {
     const g = (cwd, ...a) => { const r = spawnSync('git', a, { cwd, encoding: 'utf8', timeout: 20000 }); if (r.status !== 0) throw new Error(`git ${a[0]} failed`); };
@@ -261,7 +278,9 @@ export function probeRegisteredCommand(root, text, { shell = findHookShell() } =
     g(clone, '-c', 'user.name=ldl', '-c', 'user.email=ldl@invalid', 'commit', '-q', '--allow-empty', '-m', 'init'); g(clone, 'push', '-q', 'origin', 'HEAD:refs/heads/main');
     symlinkSync(join(root, 'lib'), join(clone, 'lib'), process.platform === 'win32' ? 'junction' : 'dir'); // the synthetic project dir runs the consumer's own guard files
     writeFileSync(prs, JSON.stringify([{ number: FIXTURE.pr, body: `Implements #${FIXTURE.issue}`, headRef: FIXTURE.head, head: '0'.repeat(40), createdAt: new Date().toISOString() }]));
-    const fire = (cmd, payload) => spawnSync(shell, ['-c', cmd], { cwd: clone, encoding: 'utf8', timeout: 20000, input: JSON.stringify(payload), env: { ...process.env, CLAUDE_PROJECT_DIR: clone, LDL_CLAIM_PRS_FILE: prs, TMPDIR: dir } });
+    // Claude Code passes the project directory in the environment; Codex passes only the session's `cwd` in the payload.
+    const env = { ...process.env, CLAUDE_PROJECT_DIR: clone, LDL_CLAIM_PRS_FILE: prs, TMPDIR: dir }; if (codex) delete env.CLAUDE_PROJECT_DIR;
+    const fire = (cmd, payload) => spawnSync(shell, ['-c', cmd], { cwd: clone, encoding: 'utf8', timeout: 20000, input: JSON.stringify(codex ? { ...payload, cwd: clone } : payload), env });
     const jsonOf = (r) => { try { return JSON.parse(r.stdout || ''); } catch { return null; } };
     const named = (s) => new RegExp(`(PR\\s*#?|\\b)${FIXTURE.pr}\\b`).test(String(s));
     const checks = [
@@ -337,7 +356,40 @@ export function protectionReport(root, { probes = { command: probeRegisteredComm
   states.liveReads = states.files.ok ? { ...probes.reads(root) } : { ok: false, skipped: true, why: 'not run: guard files are missing' };
   const bad = Object.entries(states).filter(([, v]) => !v.ok);
   const result = bad.length ? `NOT PROTECTED: ${bad.map(([k, v]) => `${k}: ${v.why || 'failed'}`).join('; ')}` : 'PROTECTION CONFIGURED';
-  return { result, states, evidenceLevel: 'E2 (configuration checked on this machine)', e3: E3_NOTE };
+  return { result, states, evidenceLevel: 'E2 (configuration checked on this machine)', e3: E3_NOTE, codex: codexReport(root, states.files, probes) };
+}
+
+function codexReport(root, files, probes) {
+  const bad = pathProblem(root, CODEX_HOOKS), text = bad ? null : readIf(root, CODEX_HOOKS)?.toString('utf8') ?? null;
+  const reg = bad ? { state: 'blocked', reason: `${CODEX_HOOKS}: ${bad}` } : registrationState(text, [], CODEX_HOST);
+  const command = files.ok && reg.state === 'registered' ? probes.command(root, text, { host: CODEX_HOST }) : null;
+  const why = !files.ok ? files.why : reg.state !== 'registered' ? reg.reason : command.ok ? null : command.why;
+  return { result: why ? `NOT PROTECTED: ${why}` : 'PROTECTION CONFIGURED (trust not checked here)', trust: CODEX_TRUST_NOTE };
+}
+
+// ---- Codex registration. `.codex/hooks.json` must be committable, or no other clone gets it. ----
+function codexPlan(root, recorded) {
+  const why = pathProblem(root, CODEX_HOOKS) || (() => { try { return lstatSync(join(root, CODEX_HOOKS)).isFile() ? null : 'exists and is not a regular file'; } catch { return null; } })()
+    || (spawnSync('git', ['check-ignore', '-q', CODEX_HOOKS], { cwd: root }).status === 0 ? 'is ignored by git, so it could not be committed; un-ignore it and install again' : null);
+  return why ? { problem: `${CODEX_HOOKS}: ${why}; LDL did not touch it` } : planSettings(readIf(root, CODEX_HOOKS)?.toString('utf8') ?? null, recorded, CODEX_HOST);
+}
+const ownedEntries = (recorded, added) => [...recorded, ...added.filter((w) => !recorded.some((r) => r.event === w.event && r.matcher === w.matcher && r.command === w.command))].map(({ event, matcher, command }) => ({ event, matcher, command }));
+
+// An install made by an installer that predates Codex hooks has no `codexHooks` record. That is "never offered", not "removed by the owner", so only then is it completed.
+export function codexOwed(root) {
+  try { const rec = JSON.parse(readIf(root, MANIFEST).toString('utf8')); if (rec.generation !== 'reboot' || 'codexHooks' in rec) return false; const p = codexPlan(root, []); return !p.problem && p.changed; } catch { return false; }
+}
+export function registerCodexHooks({ root, apply }) {
+  const rec = JSON.parse(readIf(root, MANIFEST)?.toString('utf8') ?? 'null');
+  if (rec?.generation !== 'reboot') return { result: 'NOT_INSTALLED' };
+  const recorded = rec.codexHooks?.entries || [], p = codexPlan(root, recorded);
+  if (p.problem) return { result: `NOT PROTECTED: ${p.problem}`, wrote: false };
+  const out = { result: p.changed ? (apply ? 'REGISTERED' : 'WILL_REGISTER') : 'ALREADY_REGISTERED', added: p.added, wrote: !!(apply && p.changed), trust: CODEX_TRUST_NOTE };
+  if (apply) {
+    if (p.changed) { mkdirSync(dirname(join(root, CODEX_HOOKS)), { recursive: true }); writeFileSync(join(root, CODEX_HOOKS), p.text); }
+    writeFileSync(join(root, MANIFEST), JSON.stringify({ ...rec, codexHooks: { file: CODEX_HOOKS, entries: ownedEntries(recorded, p.entries) } }, null, 2) + '\n');
+  }
+  return out;
 }
 
 export function install({ bundle, root, apply, retireLegacy, config, methodology, out = console.log, writeFile = writeFileSync, renameFile = renameSync, restoreFile = (keep, f) => (keep ? renameSync(keep, f) : rmSync(f, { force: true })) }) {
@@ -363,10 +415,12 @@ export function install({ bundle, root, apply, retireLegacy, config, methodology
   const recordedHooks = Array.isArray(oldRecord?.settingsHooks?.entries) ? oldRecord.settingsHooks.entries : [];
   const settingsProblem = pathProblem(root, SETTINGS) || (() => { try { return lstatSync(join(root, SETTINGS)).isFile() ? null : 'exists and is not a regular file'; } catch { return null; } })();
   const sp = settingsProblem ? { problem: `${SETTINGS}: ${settingsProblem}; LDL did not touch it` } : planSettings(readIf(root, SETTINGS)?.toString('utf8') ?? null, recordedHooks);
-  const touched = [...Object.keys(payload), MANIFEST, 'CLAUDE.md', 'AGENTS.md', ...(sp.changed ? [SETTINGS] : []), ...(manifest.kind === 'legacy' ? manifest.files.map((f) => f.dest) : [])].filter((x) => safeRel(x));
+  const recordedCodex = Array.isArray(oldRecord?.codexHooks?.entries) ? oldRecord.codexHooks.entries : [];
+  const cx = codexPlan(root, recordedCodex);
+  const touched = [...Object.keys(payload), MANIFEST, 'CLAUDE.md', 'AGENTS.md', ...(sp.changed ? [SETTINGS] : []), ...(cx.changed ? [CODEX_HOOKS] : []), ...(manifest.kind === 'legacy' ? manifest.files.map((f) => f.dest) : [])].filter((x) => safeRel(x));
   // Issue #381: a dirty path is not the consumer's edit when its bytes are exactly what this install would write (an earlier run was interrupted after renaming it, or the new manifest of this same version is already there). Overwriting identical
   // bytes loses nothing, so re-running the same command completes an interrupted install without a git cleanup. Any other dirt (a different byte, an unlisted file, a quoted odd path) still stops the install.
-  const explained = (line) => { const rel = line.replace(/^\s*\S+\s+/, ''); const cur = readIf(root, rel); if (!cur) return false; if (payload[rel]) return cur.equals(payload[rel]); if (rel === MANIFEST) { try { const r = JSON.parse(cur.toString('utf8')); return r.version === meta.version && r.sourceRevision === meta.sourceRevision;  } catch { return false; } } if (rel === 'CLAUDE.md') return /^@\.ldl\/CONSUMER\.md\s*$/m.test(cur.toString('utf8')); if (rel === 'AGENTS.md') { const a = planAgents(cur); return !a.problem && !a.changed; } return false; }; // the last two: this install would write nothing there
+  const explained = (line) => { const rel = line.replace(/^\s*\S+\s+/, ''); const cur = readIf(root, rel); if (!cur) return false; if (rel === CODEX_HOOKS) return !cx.problem && !cx.changed; if (payload[rel]) return cur.equals(payload[rel]); if (rel === MANIFEST) { try { const r = JSON.parse(cur.toString('utf8')); return r.version === meta.version && r.sourceRevision === meta.sourceRevision;  } catch { return false; } } if (rel === 'CLAUDE.md') return /^@\.ldl\/CONSUMER\.md\s*$/m.test(cur.toString('utf8')); if (rel === 'AGENTS.md') { const a = planAgents(cur); return !a.problem && !a.changed; } return false; }; // the last two: this install would write nothing there
   const dirty = git(root, '--literal-pathspecs', 'status', '--porcelain', '-uall', '--', ...touched).split('\n').filter(Boolean).filter((l) => !explained(l));
   if (dirty.length) throw new Error(`uncommitted changes in paths this installer touches; commit or stash first:\n${dirty.join('\n')}`);
   const p = plan({ payload, manifest, disk: (r) => readIf(root, r), retireLegacy, problem: (r) => pathProblem(root, r) || (() => { try { return lstatSync(join(root, r)).isFile() ? null : 'exists and is not a regular file'; } catch { return null; } })() });
@@ -378,7 +432,9 @@ export function install({ bundle, root, apply, retireLegacy, config, methodology
   if (ap.problem) p.conflicts.push({ dest: 'AGENTS.md', why: ap.problem });
   const report = { agents: { result: ap.result ?? 'CONFLICT', changed: !!ap.changed }, version: meta.version, sourceRevision: meta.sourceRevision, prerequisites: prerequisites(), installed: manifest.kind === 'none' ? null : { generation: manifest.kind, revision: manifest.revision, files: manifest.files.length }, ...p,
     settings: sp.problem ? { result: `NOT PROTECTED: ${sp.problem}`, wrote: false }
-      : { result: sp.changed ? 'WILL_REGISTER' : 'ALREADY_REGISTERED', added: sp.added, alreadyPresent: sp.present, restored: sp.restored, reformatted: !!sp.reformatted, ...(sp.reformatted ? { settingsAfter: sp.text } : {}), note: 'Registration only; E3 (a session actually invoking the hook) is not shown by install or verify.' } };
+      : { result: sp.changed ? 'WILL_REGISTER' : 'ALREADY_REGISTERED', added: sp.added, alreadyPresent: sp.present, restored: sp.restored, reformatted: !!sp.reformatted, ...(sp.reformatted ? { settingsAfter: sp.text } : {}), note: 'Registration only; E3 (a session actually invoking the hook) is not shown by install or verify.' },
+    codex: cx.problem ? { result: `NOT PROTECTED: ${cx.problem}`, wrote: false }
+      : { result: cx.changed ? 'WILL_REGISTER' : 'ALREADY_REGISTERED', added: cx.added, alreadyPresent: cx.present, restored: cx.restored, reformatted: !!cx.reformatted, ...(cx.reformatted ? { hooksAfter: cx.text } : {}), trust: CODEX_TRUST_NOTE } };
   for (const rel of ['CLAUDE.md', ...(manifest.kind === 'legacy' ? [prevPath] : [])]) { // every other write target is validated here, before anything is written
     const why = pathProblem(root, rel) || (() => { try { return lstatSync(join(root, rel)).isFile() ? null : 'exists and is not a regular file'; } catch { return null; } })();
     if (why) p.conflicts.push({ dest: rel, why });
@@ -395,7 +451,9 @@ export function install({ bundle, root, apply, retireLegacy, config, methodology
   const written = [], queue = [];
   const write = (rel, buf) => { queue.push({ rel, buf }); };
   for (const a of p.actions) if (a.op !== 'unchanged' && a.dest !== MANIFEST) write(a.dest, payload[a.dest]);
-  const ownedHooks = [...recordedHooks, ...(sp.entries || []).filter((w) => !recordedHooks.some((r) => r.event === w.event && r.matcher === w.matcher && r.command === w.command))].map(({ event, matcher, command }) => ({ event, matcher, command }));
+  const ownedHooks = ownedEntries(recordedHooks, sp.entries || []);
+  // The record's presence says Codex registration was offered; when it could not be done, an earlier record is kept and none is invented.
+  const codexRecord = cx.problem ? oldRecord?.codexHooks : { file: CODEX_HOOKS, entries: ownedEntries(recordedCodex, cx.entries || []) };
   if (manifest.kind === 'legacy') write(prevPath, Buffer.from(oldText));
   for (const d of retired) queue.push({ rel: d, retire: true });
   if (ap.changed) write('AGENTS.md', Buffer.from(ap.text));
@@ -409,17 +467,18 @@ export function install({ bundle, root, apply, retireLegacy, config, methodology
   const record = { schema: 2, generation: 'reboot', status: meta.status, version: meta.version, sourceRevision: meta.sourceRevision, sourceDate: meta.sourceDate, installedAt: new Date().toISOString(), files: managed,
     supersedes: manifest.kind === 'none' ? null : { generation: manifest.kind, revision: manifest.revision, manifestSha256: sha256(Buffer.from(oldText)), managedFiles: manifest.files.length },
     legacy: manifest.kind === 'legacy' ? { retired, retained } : (manifest.kind === 'reboot' && oldRecord?.legacy) || null, capabilities: meta.capabilities,
-    settingsHooks: ownedHooks.length ? { file: SETTINGS, entries: ownedHooks } : null };
+    settingsHooks: ownedHooks.length ? { file: SETTINGS, entries: ownedHooks } : null, ...(codexRecord ? { codexHooks: codexRecord } : {}) };
   // Issue #454: an unchanged installation must leave the repository unchanged. The record differs from the installed one only by its timestamp and its
   // `supersedes` block when nothing it describes moved, so it is rewritten only when its meaning changes or when this run writes anything else.
   const meaning = (r) => { const { installedAt, supersedes, ...rest } = r; return JSON.stringify(rest); };
-  const manifestUnchanged = manifest.kind === 'reboot' && oldRecord && meaning(oldRecord) === meaning(record) && queue.length === 0 && !sp.changed;
+  const manifestUnchanged = manifest.kind === 'reboot' && oldRecord && meaning(oldRecord) === meaning(record) && queue.length === 0 && !sp.changed && !cx.changed;
   if (!manifestUnchanged) write(MANIFEST, Buffer.from(JSON.stringify(record, null, 2) + '\n'));
   // Issue #381: the guard is registered after every file it needs and the manifest exist, so an interrupted install leaves either no registered guard or a complete one. Registered earlier, the guard held the recovery itself (re-running the installer, verify, tests) while no work was identified.
   if (sp.changed) write(SETTINGS, Buffer.from(sp.text));
+  if (cx.changed) write(CODEX_HOOKS, Buffer.from(cx.text));
   // Rename order is what keeps a half-finished upgrade enforcing: everything the guard imports lands first, then the guard core, then the launcher, then the manifest, then the registration. A new core never meets a missing new dependency
   // (it would fail to load and degrade to the blanket "guard defect" hold), and old and new launcher/core halves only meet through the stable export surface. Array.sort is stable, so every other file keeps its order.
-  const rank = (q) => (q.rel === SETTINGS ? 3 : q.rel === MANIFEST ? 2 : GUARD_FILES.includes(q.rel) ? 1 : 0);
+  const rank = (q) => (q.rel === SETTINGS || q.rel === CODEX_HOOKS ? 3 : q.rel === MANIFEST ? 2 : GUARD_FILES.includes(q.rel) ? 1 : 0);
   queue.sort((a, b) => rank(a) - rank(b) || GUARD_FILES.indexOf(a.rel) - GUARD_FILES.indexOf(b.rel));
   // A private staging directory per run (mkdtemp): nothing else is ever removed, so a consumer directory that happens to be named like a staging area, a staging directory left by a killed run, and a concurrent legitimate install keep their data.
   const ldlDir = join(root, '.ldl'), madeLdl = !existsSync(ldlDir);
@@ -449,8 +508,8 @@ export function install({ bundle, root, apply, retireLegacy, config, methodology
   let seeded = null; if (methodology === 'repo') seeded = seedMethodology({ bundle, root });
   const wf = existsSync(join(root, '.github/workflows/ldl-sync.yml')) ? '.github/workflows/ldl-sync.yml still exists (old sync; it cannot succeed against current LDL). The installer does not touch .github/: retire it in a reviewed change.' : null;
   // The exact files this run changed or added, as one literal command (no substitution), so staging needs no hand-built list and nothing that is not LDL's. Unchanged files are already committed, or are the owner's.
-  const stageNames = [...new Set([...p.actions.filter((a) => a.op !== 'unchanged').map((a) => a.dest), ...(manifestUnchanged ? [] : [MANIFEST]), ...(manifest.kind === 'legacy' ? [prevPath] : []), ...(seeded ? seeded.written.map((n) => `${METHODOLOGY_DIR}/${n}`) : []), ...(ap.changed ? ['AGENTS.md'] : []), ...(claudeNote ? ['CLAUDE.md'] : []), ...(sp.changed ? [SETTINGS] : [])])].sort();
-  out(JSON.stringify({ result: 'APPLIED', stage: stageNames.length ? `git add -- ${stageNames.join(' ')}` : null, changed: stageNames.length > 0, ...report, settings: { ...report.settings, ...(sp.problem ? {} : { result: sp.changed ? 'REGISTERED' : 'ALREADY_REGISTERED', wrote: !!sp.changed }) }, retired, retained, agents: { result: ap.result, changed: !!ap.changed }, claude: claudeNote, workflow: wf, ...(seeded ? { methodology: seeded } : {}), next: ['git diff --stat', 'node .ldl/ldl.mjs verify --route session', 'commit on a branch (stage exactly the files listed above), push it and open a pull request into the default branch', 'the repository owner merges that pull request: LDL is NOT operational until then', 'from the default branch, run node .ldl/ldl.mjs verify --route session and want operational: YES before any Issue is prepared'] }, null, 1));
+  const stageNames = [...new Set([...p.actions.filter((a) => a.op !== 'unchanged').map((a) => a.dest), ...(manifestUnchanged ? [] : [MANIFEST]), ...(manifest.kind === 'legacy' ? [prevPath] : []), ...(seeded ? seeded.written.map((n) => `${METHODOLOGY_DIR}/${n}`) : []), ...(ap.changed ? ['AGENTS.md'] : []), ...(claudeNote ? ['CLAUDE.md'] : []), ...(sp.changed ? [SETTINGS] : []), ...(cx.changed ? [CODEX_HOOKS] : [])])].sort();
+  out(JSON.stringify({ result: 'APPLIED', stage: stageNames.length ? `git add -- ${stageNames.join(' ')}` : null, changed: stageNames.length > 0, ...report, settings: { ...report.settings, ...(sp.problem ? {} : { result: sp.changed ? 'REGISTERED' : 'ALREADY_REGISTERED', wrote: !!sp.changed }) }, codex: { ...report.codex, ...(cx.problem ? {} : { result: cx.changed ? 'REGISTERED' : 'ALREADY_REGISTERED', wrote: !!cx.changed }) }, retired, retained, agents: { result: ap.result, changed: !!ap.changed }, claude: claudeNote, workflow: wf, ...(seeded ? { methodology: seeded } : {}), next: ['git diff --stat', ...(cx.problem ? [] : [`Codex users, on each machine: ${CODEX_TRUST_NOTE}`]), 'node .ldl/ldl.mjs verify --route session', 'commit on a branch (stage exactly the files listed above), push it and open a pull request into the default branch', 'the repository owner merges that pull request: LDL is NOT operational until then', 'from the default branch, run node .ldl/ldl.mjs verify --route session and want operational: YES before any Issue is prepared'] }, null, 1));
   return 0;
 }
 
@@ -479,7 +538,7 @@ export function integrationState(root, { probeRemote = true } = {}) {
   const live = (...a) => { try { return execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 10000 }).trim(); } catch { return null; } };
   if (g('rev-parse', '--is-inside-work-tree') !== 'true') return { state: 'UNKNOWN', operational: 'UNKNOWN', detail: 'this folder is not a git working tree, so LDL cannot tell which branch a session starts from', next: 'Install into a git repository, merge the install into its default branch, then run verify there.' };
   const branch = g('symbolic-ref', '--quiet', '--short', 'HEAD');
-  let paths = [MANIFEST, 'AGENTS.md', 'CLAUDE.md', SETTINGS];
+  let paths = [MANIFEST, 'AGENTS.md', 'CLAUDE.md', SETTINGS, CODEX_HOOKS];
   try { paths = [...new Set([...JSON.parse(readFileSync(join(root, MANIFEST), 'utf8')).files.map((f) => f.dest), ...paths])]; } catch { /* the manifest is judged by verify */ }
   const dirty = g('status', '--porcelain', '--untracked-files=all', '--', ...paths.filter((p) => safeRel(p)));
   let def = g('symbolic-ref', '--quiet', '--short', 'refs/remotes/origin/HEAD')?.replace(/^origin\//, '') || null, defFrom = def ? 'origin/HEAD (local)' : null;
@@ -517,11 +576,11 @@ export async function verify({ root, out = console.log, probes, route = 'driver'
   const sessionMissing = [!pre.nodeOk && 'node >= 22', !pre.git && 'git', !pre.gh && 'gh (authenticated repository access required)', pre.ghPaged === 'incompatible' && 'gh paged reads (lacks `gh api --paginate --jq`; update gh or put a newer gh earlier on PATH)'].filter(Boolean);
   const selectedMissing = route === 'session' ? sessionMissing : pre.missing;
   const instructionsConfigured = route === 'session' ? agentsPointer : claudeImport;
-  const readiness = { route, instructionsConfigured, missing: selectedMissing, prerequisitesPresent: !selectedMissing.length,
+  const readiness = { route, codexTrust: CODEX_TRUST_NOTE, instructionsConfigured, missing: selectedMissing, prerequisitesPresent: !selectedMissing.length,
     operationalExecution: 'NOT_EXERCISED', instructionDiscovery: 'NOT_OBSERVED',
     session: { instructionsConfigured: agentsPointer, missing: sessionMissing, requiresClaude: false },
     driver: { instructionsConfigured: claudeImport, missing: pre.missing, requiresClaude: true },
-    protection: { session: 'NOT_PROTECTED: automatic session-led protection is not delivered here; manual claim is not automatic enforcement', driver: protection.result, e1: 'NOT_EVALUATED: fixture tests are separate evidence', e2: 'driver hook configuration only', e3: 'NOT_EXERCISED by this verification' } };
+    protection: { session: `NOT_PROTECTED until Codex trust is confirmed with \`node lib/codex-hooks.mjs check\`; Codex registration: ${protection.codex.result}`, driver: protection.result, e1: 'NOT_EVALUATED: fixture tests are separate evidence', e2: 'driver hook configuration only', e3: 'NOT_EXERCISED by this verification' } };
   const ok = !bad.length && loadable && pre.nodeOk && instructionsConfigured;
   const integration = integrationState(root);
   out(JSON.stringify({ result: ok ? (!selectedMissing.length ? 'INSTALLED_AND_LOADABLE' : 'INSTALLED_PREREQUISITES_MISSING') : 'FAILED',
@@ -894,18 +953,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
     else if (cmd === 'install') { process.exitCode = installCli(B, root, flags); if (flags.apply && !process.exitCode) { const u = checkForUpdates({ root }); if (u.setting === 'on') console.error(u.message); } }
     else if (cmd === 'unregister-hooks') {
-      const rec = JSON.parse(readIf(root, MANIFEST)?.toString('utf8') ?? 'null'); const text = readIf(root, SETTINGS)?.toString('utf8');
-      const r = rec?.settingsHooks?.entries?.length && text ? removeRecordedHooks(text, rec.settingsHooks.entries) : { removed: [], changed: false };
-      if (r.problem) throw new Error(r.problem);
-      if (r.changed && flags.apply) { writeFileSync(join(root, SETTINGS), r.text); rec.settingsHooks = null; writeFileSync(join(root, MANIFEST), JSON.stringify(rec, null, 2) + '\n'); }
-      console.log(JSON.stringify({ result: r.changed ? (flags.apply ? 'REMOVED' : 'DRY_RUN') : 'NOTHING_TO_REMOVE', removed: r.removed, note: 'Only entries LDL recorded as its own are removed.' }, null, 1));
+      const rec = JSON.parse(readIf(root, MANIFEST)?.toString('utf8') ?? 'null');
+      const removed = []; let changed = false;
+      for (const [file, key, kept] of [[SETTINGS, 'settingsHooks', null], [CODEX_HOOKS, 'codexHooks', { file: CODEX_HOOKS, entries: [] }]]) {
+        const text = readIf(root, file)?.toString('utf8');
+        const r = rec?.[key]?.entries?.length && text ? removeRecordedHooks(text, rec[key].entries, file) : { removed: [], changed: false };
+        if (r.problem) throw new Error(r.problem);
+        removed.push(...r.removed.map((e) => (file === SETTINGS ? e : `codex:${e}`)));
+        // The emptied Codex record stays, so that the updater's catch-up for this same release does not add back what the owner removed. A later release registers again.
+        if (r.changed) { changed = true; if (flags.apply) { writeFileSync(join(root, file), r.text); rec[key] = kept; } }
+      }
+      if (changed && flags.apply) writeFileSync(join(root, MANIFEST), JSON.stringify(rec, null, 2) + '\n');
+      console.log(JSON.stringify({ result: changed ? (flags.apply ? 'REMOVED' : 'DRY_RUN') : 'NOTHING_TO_REMOVE', removed, note: 'Only entries LDL recorded as its own are removed.' }, null, 1));
     }
+    else if (cmd === 'register-codex-hooks') { const r = registerCodexHooks({ root, apply: !!flags.apply }); console.log(JSON.stringify(r, null, 1)); process.exitCode = /^NOT/.test(r.result) ? 1 : 0; }
     else if (cmd === 'verify') process.exitCode = await verify({ root, route: flags.route ?? 'driver' });
     else if (cmd === 'start') {
       if (!process.stdin.isTTY || !process.stdout.isTTY) { console.error('`start` is interactive and needs a terminal; nothing was written. For scripted use: node <this file> install --dest DIR [--apply], then node .ldl/ldl.mjs verify --dest DIR (see `help`).'); process.exitCode = 2; }
       else { const t = terminal(); try { process.exitCode = await start({ bundle: B, bundleDir: ownDir, installerFile: ownFile, ask: t.ask, pressKey: t.pressKey }); } finally { t.close(); } }
     }
     else if (cmd === 'help' || cmd === undefined || flags.help) { console.log((BUNDLE ? '' : 'You are running the installer from the LDL repository download: double-click INSTALL/Install-LDL.bat (sh INSTALL/Install-LDL.bat elsewhere), or run node dist/installer.mjs start. Nothing needs to be built or checked first. The rest of this text describes the single-file form of the installer.\n\n') + GUIDE(BUNDLE?.meta)); }
-    else { console.error('usage: node <this file> help | start | inspect | install [--dest DIR] [--apply] [--retire-legacy] [--methodology none|external|repo [--methodology-dir DIR]] | methodology --export DIR | verify [--dest DIR] | unregister-hooks [--dest DIR] [--apply]'); process.exitCode = 2; }
+    else { console.error('usage: node <this file> help | start | inspect | install [--dest DIR] [--apply] [--retire-legacy] [--methodology none|external|repo [--methodology-dir DIR]] | methodology --export DIR | verify [--dest DIR] | unregister-hooks [--dest DIR] [--apply] | register-codex-hooks [--dest DIR] [--apply]'); process.exitCode = 2; }
   } catch (e) { console.error(`[ldl-install] ${e.message}`); process.exitCode = 1; }
 }

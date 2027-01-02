@@ -40,6 +40,9 @@ Committing this file is your standing authorization for qualified releases of th
 3. Commit `.ldl/update-policy.json` with the mode you want. If `check` answers `UNKNOWN_LINEAGE`, add `migrateFrom` with your exact installed version.
 4. Run the workflow once by hand and read its summary.
 
+## Codex hooks
+The registration in `.codex/hooks.json` is made by the installer that applies a release. An update from a release that predates it is applied by the older installer, so the next updater run proposes (or lands) one further change that adds it. After `unregister-hooks`, the updater does not add them back while the installed release is unchanged; applying a later release registers the hooks of both hosts again, so run `unregister-hooks` again after it if you still want them off. Codex asks you to trust new or changed hooks before it runs them (`node lib/codex-hooks.mjs check`).
+
 ## Commands
 ```
 node .ldl/update.mjs status          # installed version and policy; offline
